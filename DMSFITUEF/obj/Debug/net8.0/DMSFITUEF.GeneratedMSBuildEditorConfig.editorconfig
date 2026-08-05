@@ -1,0 +1,655 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = DMSFITUEF
+build_property.RootNamespace = DMSFITUEF
+build_property.ProjectDir = D:\backup\DAO TAO\DAO TAO 2024-2025\HK1\NCKH\DETAINCKH\DMSFITUEF\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\backup\DAO TAO\DAO TAO 2024-2025\HK1\NCKH\DETAINCKH\DMSFITUEF
+build_property._RazorSourceGeneratorDebug = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxBY2Nlc3NEZW5pZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/ConfirmEmail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxDb25maXJtRW1haWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/ConfirmEmailChange.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxDb25maXJtRW1haWxDaGFuZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/ExternalLogin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxFeHRlcm5hbExvZ2luLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/ForgotPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxGb3Jnb3RQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/ForgotPasswordConfirmation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxGb3Jnb3RQYXNzd29yZENvbmZpcm1hdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Lockout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxMb2Nrb3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/LoginWith2fa.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxMb2dpbldpdGgyZmEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/LoginWithRecoveryCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxMb2dpbldpdGhSZWNvdmVyeUNvZGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Logout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxMb2dvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/ChangePassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcQ2hhbmdlUGFzc3dvcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/DeletePersonalData.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcRGVsZXRlUGVyc29uYWxEYXRhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/Disable2fa.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcRGlzYWJsZTJmYS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/DownloadPersonalData.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcRG93bmxvYWRQZXJzb25hbERhdGEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/Email.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcRW1haWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/EnableAuthenticator.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcRW5hYmxlQXV0aGVudGljYXRvci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/ExternalLogins.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcRXh0ZXJuYWxMb2dpbnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/GenerateRecoveryCodes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcR2VuZXJhdGVSZWNvdmVyeUNvZGVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/PersonalData.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcUGVyc29uYWxEYXRhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/ResetAuthenticator.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcUmVzZXRBdXRoZW50aWNhdG9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/SetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcU2V0UGFzc3dvcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/ShowRecoveryCodes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcU2hvd1JlY292ZXJ5Q29kZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/TwoFactorAuthentication.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcVHdvRmFjdG9yQXV0aGVudGljYXRpb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcX0xheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/_ManageNav.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcX01hbmFnZU5hdi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/_StatusMessage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcX1N0YXR1c01lc3NhZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Manage/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxNYW5hZ2VcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/RegisterConfirmation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxSZWdpc3RlckNvbmZpcm1hdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/ResendEmailConfirmation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxSZXNlbmRFbWFpbENvbmZpcm1hdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/ResetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxSZXNldFBhc3N3b3JkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/ResetPasswordConfirmation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxSZXNldFBhc3N3b3JkQ29uZmlybWF0aW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/_StatusMessage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxfU3RhdHVzTWVzc2FnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Account/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxfVmlld0ltcG9ydHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcRXJyb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZhbGlkYXRpb25TY3JpcHRzUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Areas/Identity/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/AccountClient/ResetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudENsaWVudFxSZXNldFBhc3N3b3JkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Admin/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Admin/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Admin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Admin/ResetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUmVzZXRQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/CaHoc/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FIb2NcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/CaHoc/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FIb2NcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/CaHoc/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FIb2NcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/CapThu/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FwVGh1XENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/CapThu/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FwVGh1XEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/CapThu/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FwVGh1XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/ChungChi/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2h1bmdDaGlcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/ChungChi/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2h1bmdDaGlcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/ChungChi/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2h1bmdDaGlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/DangKyLichDayGiangVien/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuZ0t5TGljaERheUdpYW5nVmllblxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/DangKyLichDayGiangVien/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuZ0t5TGljaERheUdpYW5nVmllblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/DangKyLichDay/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuZ0t5TGljaERheVxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/DangKyLichDay/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuZ0t5TGljaERheVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/DangKyLichDay/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuZ0t5TGljaERheVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/DangKyMonDay/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuZ0t5TW9uRGF5XENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/DangKyMonDay/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuZ0t5TW9uRGF5XEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/DangKyMonDay/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuZ0t5TW9uRGF5XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Demo/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVtb1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/DotMoiGiangs/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG90TW9pR2lhbmdzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/DotMoiGiangs/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG90TW9pR2lhbmdzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/DotMoiGiangs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG90TW9pR2lhbmdzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/DotMoiGiangs/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG90TW9pR2lhbmdzXF9Gb3JtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienChungChi/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuQ2h1bmdDaGlcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienChungChi/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuQ2h1bmdDaGlcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienChungChi/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuQ2h1bmdDaGlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienDeXuat/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuRGVYdWF0XENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienDeXuat/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuRGVYdWF0XERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienDeXuat/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuRGVYdWF0XEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienDeXuat/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuRGVYdWF0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienDKMonDay/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuREtNb25EYXlcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienDKMonDay/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuREtNb25EYXlcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienDKMonDay/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuREtNb25EYXlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienMonHoc/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuTW9uSG9jXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienMonHoc/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuTW9uSG9jXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienMonHoc/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuTW9uSG9jXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienNganh/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuTmdhbmhcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienNganh/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuTmdhbmhcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienNganh/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuTmdhbmhcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangViens/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangViens/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangViens/IndexDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuc1xJbmRleERldGFpbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangViens/IndexLichSu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuc1xJbmRleExpY2hTdS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangViens/_DetailsLopHocPhan.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuc1xfRGV0YWlsc0xvcEhvY1BoYW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVienTaiLieu/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuVGFpTGlldVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVien/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVien/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/GiangVien/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lhbmdWaWVuXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HinhThucThiMonHoc/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSGluaFRodWNUaGlNb25Ib2NcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HinhThucThiMonHoc/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSGluaFRodWNUaGlNb25Ib2NcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HinhThucThiMonHoc/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSGluaFRodWNUaGlNb25Ib2NcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HinhThucThiMonHoc/_ConfigTable.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSGluaFRodWNUaGlNb25Ib2NcX0NvbmZpZ1RhYmxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HinhThucThi/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSGluaFRodWNUaGlcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HinhThucThi/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSGluaFRodWNUaGlcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HinhThucThi/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSGluaFRodWNUaGlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HocKy/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9jS3lcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HocKy/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9jS3lcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HocKy/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9jS3lcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HocKy/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9jS3lcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HocKy/HocKyPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9jS3lcSG9jS3lQYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HocKy/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9jS3lcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HocVi/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9jVmlcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HocVi/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9jVmlcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/HocVi/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9jVmlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Home/IndexLanhDao.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleExhbmhEYW8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Home/ThongBaoLoi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxUaG9uZ0Jhb0xvaS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/ImportTKBMoiGiang/ChonGiangVien.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW1wb3J0VEtCTW9pR2lhbmdcQ2hvbkdpYW5nVmllbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/ImportTKBMoiGiang/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW1wb3J0VEtCTW9pR2lhbmdcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/ImportTKBMoiGiang/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW1wb3J0VEtCTW9pR2lhbmdcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/ImportTKBMoiGiang/KetQuaImport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW1wb3J0VEtCTW9pR2lhbmdcS2V0UXVhSW1wb3J0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/KhoaHoc/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2hvYUhvY1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/KhoaHoc/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2hvYUhvY1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/KhoaHoc/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2hvYUhvY1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/KinhNghiemGiangDay/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2luaE5naGllbUdpYW5nRGF5XENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/KinhNghiemGiangDay/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2luaE5naGllbUdpYW5nRGF5XEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/KinhNghiemGiangDay/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2luaE5naGllbUdpYW5nRGF5XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/LoaiChungChi/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9haUNodW5nQ2hpXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/LoaiChungChi/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9haUNodW5nQ2hpXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/LoaiChungChi/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9haUNodW5nQ2hpXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/LoaiTaiLieu/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9haVRhaUxpZXVcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/LoaiTaiLieu/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9haVRhaUxpZXVcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/LoaiTaiLieu/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9haVRhaUxpZXVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/MonHoc/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9uSG9jXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/MonHoc/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9uSG9jXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/MonHoc/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9uSG9jXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Nganh/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmdhbmhcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Nganh/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmdhbmhcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Nganh/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmdhbmhcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/NhomHocPhan/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhvbUhvY1BoYW5cQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/NhomHocPhan/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhvbUhvY1BoYW5cRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/NhomHocPhan/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhvbUhvY1BoYW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/PhuLucHopDong/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGh1THVjSG9wRG9uZ1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/QuanTriPhuTrachMoiGiang/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXVhblRyaVBodVRyYWNoTW9pR2lhbmdcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/QuanTriPhuTrachMoiGiang/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXVhblRyaVBodVRyYWNoTW9pR2lhbmdcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/QuanTriPhuTrachMoiGiang/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXVhblRyaVBodVRyYWNoTW9pR2lhbmdcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Shared/_LoginPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Mb2dpblBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/SlideMonHoc/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2xpZGVNb25Ib2NcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/SlideMonHoc/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2xpZGVNb25Ib2NcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/SlideMonHoc/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2xpZGVNb25Ib2NcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/TaiLieuMonHoc/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpTGlldU1vbkhvY1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/TaiLieuMonHoc/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpTGlldU1vbkhvY1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/TaiLieuMonHoc/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpTGlldU1vbkhvY1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/ThongKeMoiGiang/ThongKePhanCong.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGhvbmdLZU1vaUdpYW5nXFRob25nS2VQaGFuQ29uZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-kwn9uv5pd4
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Shared/_LayoutGiangVien.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRHaWFuZ1ZpZW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-1jxjkza52h
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Shared/_LayoutV1.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRWMS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = b-sjq60n3zvq
+
+[D:/backup/DAO TAO/DAO TAO 2024-2025/HK1/NCKH/DETAINCKH/DMSFITUEF/Views/Shared/_Layout_Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRfTG9naW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-un9fumapzu

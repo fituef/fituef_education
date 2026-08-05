@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - FIT UEF</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background: linear-gradient(135deg, #004aad, #0077c8);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        input,
+        select,
+        textarea,
+        button,
+        .btn,
+        .form-control {
+            border-radius: 0 !important;
+        }
+
+        .text-danger {
+            font-size: 13px;
+        }
+
+        .validation-summary-errors {
+            border-left: 5px solid #dc3545;
+            background: #f8d7da;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            color: #721c24;
+        }
+
+        a {
+            color: #005baa;
+        }
+
+            a:hover {
+                color: #003f7d;
+                text-decoration: none;
+            }
+    </style>
+
+    @RenderSection("Styles", required: false)
+</head>
+
+<body>
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

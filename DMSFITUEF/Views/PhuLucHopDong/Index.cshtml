@@ -1,0 +1,214 @@
+﻿@model List<DMSFITUEF.Models.phuluchopdong.PlhdGiangVienExportVm>
+
+@{
+    ViewBag.Title = "XUẤT PHỤ LỤC HỢP ĐỒNG";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var hocKys = ViewBag.HocKys as List<SelectListItem> ?? new List<SelectListItem>();
+    var dotPhuLucList = ViewBag.DotPhuLucList as List<SelectListItem> ?? new List<SelectListItem>();
+    int? maHocKy = ViewBag.MaHocKy as int?;
+    int stt = 1;
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .btn, .form-control {
+        border-radius: 0 !important;
+    }
+
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+        }
+
+    .table th,
+    .table td {
+        vertical-align: middle !important;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        XUẤT PHỤ LỤC HỢP ĐỒNG MỜI GIẢNG
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-warning">
+                    @TempData["Error"]
+                </div>
+            }
+
+            <div class="md-card">
+                <div class="md-card-toolbar">
+                    <h3 class="md-card-toolbar-heading-text">
+                        DANH SÁCH GIẢNG VIÊN XUẤT PHỤ LỤC HỢP ĐỒNG
+                    </h3>
+                </div>
+
+                <div class="md-card-content">
+
+                    <div class="panel-heading clearfix" style="margin-top:-10px;margin-bottom:15px">
+                        <div class="input-group pull-right">
+                            <form method="get" asp-action="Index" class="form-inline" style="width:100%">
+                                <div class="form-group mr-2">
+                                    <label class="mr-2 mb-0"><strong>HỌC KỲ</strong></label>
+                                    <select id="maHocKy" name="maHocKy" class="form-control" required>
+                                        <option value="">-- Chọn học kỳ --</option>
+                                        @foreach (var hk in hocKys)
+                                        {
+                                            <option value="@hk.Value" selected="@hk.Selected">@hk.Text</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="form-group mr-2">
+                                    <label class="mr-2 mb-0"><strong>ĐỢT</strong></label>
+                                    <select id="maDotPhuLuc" name="maDotPhuLuc" class="form-control" required>
+                                        <option value="">-- Chọn đợt phụ lục --</option>
+                                        @foreach (var dot in dotPhuLucList)
+                                        {
+                                            <option value="@dot.Value" selected="@dot.Selected">@dot.Text</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-success mr-1">
+                                    XEM DANH SÁCH
+                                </button>
+
+                                <a asp-action="Index" class="btn btn-warning">
+                                    LÀM MỚI
+                                </a>
+                            </form>
+                        </div>
+                    </div>
+
+                    @if (maHocKy.HasValue && Model.Any())
+                    {
+                        <div class="mb-3">
+                            <form method="post" asp-action="Export" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="maHocKy" value="@maHocKy" />
+                                <input type="hidden" name="maDotPhuLuc" value="@ViewBag.MaDotPhuLuc" />
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fa fa-download"></i> EXPORT TẤT CẢ PLHĐ
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="uk-overflow-container">
+                            <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+                                <thead>
+                                    <tr id="hdtb">
+                                        <th style="width:60px; text-align:center">#</th>
+                                        <th>MÃ GV</th>
+                                        <th>HỌ TÊN GIẢNG VIÊN</th>
+                                        <th>HỌC HÀM / HỌC VỊ</th>
+                                        <th style="text-align:center">SỐ LỚP PHÂN CÔNG</th>
+                                        <th style="text-align:center">TỔNG SỐ TIẾT</th>
+                                        <th style="width:170px; text-align:center">THAO TÁC</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td style="text-align:center">@stt</td>
+                                            <td>@item.MaGV</td>
+                                            <td>@item.HoTen</td>
+                                            <td>@item.HocHamHocVi</td>
+                                            <td style="text-align:center">@item.SoLopPhanCong</td>
+                                            <td style="text-align:center">@item.TongSoTiet</td>
+                                            <td style="text-align:center">
+                                                <form method="post" asp-action="Export" class="d-inline">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="maHocKy" value="@item.MaHocKy" />
+                                                    <input type="hidden" name="maGV" value="@item.MaGV" />
+                                                    <input type="hidden" name="maDotPhuLuc" value="@ViewBag.MaDotPhuLuc" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-primary">
+                                                        <i class="fa fa-file-word-o"></i> EXPORT
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+
+                                        stt++;
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else if (maHocKy.HasValue)
+                    {
+                        <div class="alert alert-info mb-0">
+                            CHƯA CÓ GIẢNG VIÊN NÀO ĐƯỢC PHÂN CÔNG TRONG HỌC KỲ NÀY.
+                        </div>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#maHocKy').on('change', function () {
+                const maHocKy = $(this).val();
+                const $dot = $('#maDotPhuLuc');
+
+                $dot.empty();
+                $dot.append('<option value="">-- Đang tải... --</option>');
+
+                if (!maHocKy) {
+                    $dot.empty();
+                    $dot.append('<option value="">-- Chọn đợt phụ lục --</option>');
+                    return;
+                }
+
+                $.get('/PhuLucHopDong/GetDotPhuLucByHocKy', { maHocKy: maHocKy })
+                    .done(function (data) {
+                        $dot.empty();
+                        $dot.append('<option value="">-- Chọn đợt phụ lục --</option>');
+
+                        $.each(data, function (index, item) {
+                            $dot.append(
+                                $('<option></option>')
+                                    .val(item.value)
+                                    .text(item.text)
+                            );
+                        });
+
+                        if (data.length === 1) {
+                            $dot.val(data[0].value);
+                        }
+                    })
+                    .fail(function () {
+                        $dot.empty();
+                        $dot.append('<option value="">-- Không tải được đợt phụ lục --</option>');
+                    });
+            });
+        });
+    </script>
+}

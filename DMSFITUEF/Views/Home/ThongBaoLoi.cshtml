@@ -1,0 +1,132 @@
+﻿@{
+    ViewBag.Title = "THÔNG BÁO LỖI";
+    Layout = "~/Views/Shared/_LayoutGiangVien.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+<style>
+
+    html, body {
+        height: 100%;
+    }
+
+    #page_content {
+        min-height: calc(100vh - 80px);
+    }
+
+    #page_content_inner {
+        min-height: calc(100vh - 120px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .error-box {
+        width: 100%;
+        max-width: 720px;
+        background: #fff;
+        border: 1px solid #dee2e6;
+        box-shadow: 0 3px 15px rgba(0,0,0,.08);
+        padding: 50px 40px;
+        text-align: center;
+    }
+
+    .error-icon {
+        font-size: 70px;
+        color: #dc3545;
+        margin-bottom: 20px;
+    }
+
+    .error-title {
+        font-size: 30px;
+        font-weight: 700;
+        color: #dc3545;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+    }
+
+    .error-text {
+        font-size: 16px;
+        color: #666;
+        line-height: 28px;
+        margin-bottom: 35px;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        min-width: 150px;
+        margin: 0 5px;
+    }
+
+    input,
+    select,
+    textarea,
+    button,
+    .form-control {
+        border-radius: 0 !important;
+    }
+</style>
+
+<div id="page_content">
+    <div id="page_content_inner">
+
+        <div class="error-box">
+
+            <div class="error-icon">
+                <i class="fa fa-exclamation-triangle"></i>
+            </div>
+
+            <div class="error-title">
+               
+                @if (!string.IsNullOrWhiteSpace(ViewBag.ErrorMessage))
+                {
+                    @ViewBag.NotAvalibale
+                }
+                else
+                {
+                    <text>
+                        ĐÃ XẢY RA LỖI
+                    </text>
+                }
+                
+            </div>
+
+            <div class="error-text">
+
+                @if (!string.IsNullOrWhiteSpace(ViewBag.ErrorMessage))
+                {
+                    @ViewBag.ErrorMessage
+                }
+                else
+                {
+                    <text>
+                        Hệ thống đang gặp sự cố trong quá trình xử lý yêu cầu.<br />
+                        Vui lòng thử lại sau hoặc liên hệ quản trị viên nếu lỗi vẫn tiếp tục xảy ra.
+                    </text>
+                }
+
+            </div>
+
+            <div>
+
+                <button type="button"
+                        class="btn btn-warning"
+                        onclick="history.back();">
+                    <i class="fa fa-arrow-left"></i>
+                    QUAY LẠI
+                </button>
+
+                <a href="/"
+                   class="btn btn-primary">
+                    <i class="fa fa-home"></i>
+                    VỀ TRANG CHỦ
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

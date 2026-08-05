@@ -1,0 +1,374 @@
+﻿@model IEnumerable<DMSFITUEF.Models.moigiang.DotMoiGiang>
+
+@{
+    ViewBag.Title = "QUẢN LÝ ĐỢT MỜI GIẢNG";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var tuKhoa = ViewBag.TuKhoa as string;
+    var maHocKy = ViewBag.MaHocKy;
+    int stt = 1;
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .btn, .form-control {
+        border-radius: 0 !important;
+    }
+
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+        }
+
+    .table th,
+    .table td {
+        vertical-align: middle !important;
+    }
+
+    .badge-status {
+        min-width: 100px;
+        display: inline-block;
+        padding: 6px 10px;
+    }
+</style>
+
+<div id="page_content">
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible auto-close-alert fade show">
+                    @TempData["Success"]
+                    <button type="button" class="close" data-dismiss="alert">
+                        <span>&times;</span>
+                    </button>
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible auto-close-alert fade show">
+                    @TempData["Error"]
+                    <button type="button" class="close" data-dismiss="alert">
+                        <span>&times;</span>
+                    </button>
+                </div>
+            }
+
+            <div class="md-card">
+                <div class="md-card-toolbar">
+                    <div class="md-card-toolbar-actions">
+                        <a asp-action="Create" class="btn btn-success btn-sm">
+                            <i class="fa fa-plus"></i> THÊM MỚI
+                        </a>
+                    </div>
+
+                    <h3 class="md-card-toolbar-heading-text">
+                        QUẢN LÝ ĐỢT MỜI GIẢNG
+                    </h3>
+                </div>
+
+                <div class="md-card-content">
+
+                    <div class="panel-heading clearfix" style="margin-top:-10px; margin-bottom:15px">
+                        <form method="get" asp-action="Index">
+                            <div class="row">
+
+                                <div class="col-md-4">
+                                    <label class="font-weight-bold">HỌC KỲ</label>
+                                    <select name="maHocKy" class="form-control" asp-items="ViewBag.HocKys">
+                                        <option value="">-- Tất cả học kỳ --</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-5">
+                                    <label class="font-weight-bold">TỪ KHÓA</label>
+                                    <input type="text"
+                                           name="tuKhoa"
+                                           value="@tuKhoa"
+                                           class="form-control"
+                                           placeholder="Tên đợt, trưởng đơn vị, hiệu trưởng..." />
+                                </div>
+
+                                <div class="col-md-3 d-flex align-items-end">
+                                    <button type="submit" class="btn btn-success mr-1">
+                                        <i class="fa fa-search"></i> LỌC
+                                    </button>
+
+                                    <a asp-action="Index" class="btn btn-warning">
+                                        <i class="fa fa-refresh"></i> LÀM MỚI
+                                    </a>
+                                    <a asp-action="Index"
+                                       asp-route-showDeleted="true"
+                                       class="btn btn-outline-danger">
+                                        <i class="fa fa-trash"></i> Xem đã xóa tạm
+                                    </a>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="badge badge-info p-2">
+                            TỔNG SỐ ĐỢT: @(Model?.Count() ?? 0)
+                        </span>
+                    </div>
+
+                    <div class="uk-overflow-container">
+                        <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+                            <thead>
+                                <tr id="hdtb">
+                                    <th style="width:60px; text-align:center">#</th>
+                                    <th style="width:100px">HỌC KỲ</th>
+                                    <th>TÊN ĐỢT</th>
+                                    <th style="width:160px">TRƯỞNG ĐƠN VỊ</th>
+                                    <th style="width:160px">HIỆU TRƯỞNG</th>
+                                    <th style="width:120px; text-align:center">NGÀY KÝ PL</th>
+                                    <th style="width:130px; text-align:center">NGÀY NỘP ĐỀ</th>
+                                    <th style="width:110px; text-align:center">BIỂU MẪU</th>
+                                    <th style="width:140px; text-align:center">TRẠNG THÁI</th>
+                                    <th style="width:230px; text-align:center">THAO TÁC</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @if (Model == null || !Model.Any())
+                                {
+                                    <tr>
+                                        <td colspan="11" class="text-center text-muted py-4">
+                                            KHÔNG CÓ DỮ LIỆU.
+                                        </td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        <tr style="background-color: @if (item.TrangThai == 0){@Html.Raw("yellow");}">
+                                            <td class="text-center">@stt</td>
+
+                                            <td>
+                                                @if (item.HocKy != null)
+                                                {
+                                                    <span>@item.HocKy.TenHocKy - @item.HocKy.NamHoc</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Chưa xác định</span>
+                                                }
+                                            </td>
+
+                                            <td>
+                                                <strong>@item.TenDot</strong>
+
+                                                @if (!string.IsNullOrWhiteSpace(item.GhiChu))
+                                                {
+                                                    <div class="small text-muted mt-1">
+                                                        @item.GhiChu
+                                                    </div>
+                                                }
+                                            </td>
+
+                                            <td>@item.TruongDonVi</td>
+                                            <td>@item.HieuTruong</td>
+
+                                            <td class="text-center">
+                                                @(item.NgayKyPhuLuc?.ToString("dd/MM/yyyy") ?? "-")
+                                            </td>
+
+                                            <td class="text-center">
+                                                @(item.NgayNopDeThi?.ToString("dd/MM/yyyy") ?? "-")
+                                            </td>
+
+                                            <td class="text-center">
+                                                @if (!string.IsNullOrWhiteSpace(item.TemplateFilePath))
+                                                {
+                                                    <a href="@item.TemplateFilePath"
+                                                       target="_blank"
+                                                       class="btn btn-sm btn-outline-primary"
+                                                       title="Xem biểu mẫu">
+                                                        <i class="fa fa-file-word-o"></i>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge badge-danger">Chưa có</span>
+                                                }
+                                            </td>
+
+                                            <td class="text-center">
+                                                @if (item.IsCompleted)
+                                                {
+                                                    <span class="badge badge-primary badge-status">
+                                                        Đã hoàn thành
+                                                    </span>
+                                                }
+                                                else if (item.IsActive)
+                                                {
+                                                    <span class="badge badge-success badge-status">
+                                                        Đang sử dụng
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge badge-warning badge-status">
+                                                        Chưa kích hoạt
+                                                    </span>
+                                                }
+                                            </td>
+
+                                            <td class="text-center">
+                                                @if(item.TrangThai ==1)
+                                                {
+                                                    <a asp-action="Edit"
+                                                       asp-route-id="@item.Id"
+                                                       class="btn btn-sm btn-info"
+                                                       title="Cập nhật">
+                                                        <i class="fa fa-edit"></i>
+                                                    </a>
+
+                                                    @if (!item.IsCompleted && !item.IsActive)
+                                                    {
+                                                        <form asp-action="SetActive" asp-route-id="@item.Id"
+                                                              method="post" class="d-inline form-confirm"
+                                                              data-title="Kích hoạt đợt mời giảng?"
+                                                              data-text="Đợt này sẽ được dùng khi xuất phụ lục hợp đồng."
+                                                              data-icon="question"
+                                                              data-confirm-button="Kích hoạt">
+                                                            @Html.AntiForgeryToken()
+                                                            <button type="submit" class="btn btn-sm btn-success">
+                                                                <i class="fa fa-check"></i>
+                                                            </button>
+                                                        </form>
+                                                    }
+
+                                                    @if (!item.IsCompleted)
+                                                    {
+                                                        <form asp-action="Complete" asp-route-id="@item.Id"
+                                                              method="post" class="d-inline form-confirm"
+                                                              data-title="Hoàn thành đợt mời giảng?"
+                                                              data-text="Sau khi hoàn thành, đợt này sẽ không thể chỉnh sửa hoặc kích hoạt lại."
+                                                              data-icon="warning"
+                                                              data-confirm-button="Hoàn thành">
+                                                            @Html.AntiForgeryToken()
+                                                            <button type="submit" class="btn btn-sm btn-warning">
+                                                                <i class="fa fa-flag-checkered"></i>
+                                                            </button>
+                                                        </form>
+                                                    }
+                                                    else
+                                                    {
+                                                        <form asp-action="Reactivate" asp-route-id="@item.Id"
+                                                              method="post" class="d-inline form-confirm"
+                                                              data-title="Kích hoạt lại đợt mời giảng?"
+                                                              data-text="Đợt này sẽ được mở lại và đặt làm đợt đang sử dụng."
+                                                              data-icon="question"
+                                                              data-confirm-button="Kích hoạt lại">
+                                                            @Html.AntiForgeryToken()
+
+                                                            <button type="submit" class="btn btn-sm btn-success">
+                                                                <i class="fa fa-undo"></i>
+                                                            </button>
+                                                        </form>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <p>DỮ LIỆU ẨN</p>
+                                                }
+
+                                               @if(item.TrangThai ==1)
+                                                {
+                                                    <form asp-action="Delete" asp-route-id="@item.Id"
+                                                          method="post" class="d-inline form-confirm"
+                                                          data-title="Xóa tạm đợt mời giảng?"
+                                                          data-text="Đợt này sẽ được ẩn khỏi danh sách chính và có thể khôi phục lại."
+                                                          data-icon="warning"
+                                                          data-confirm-button="Xóa tạm">
+                                                        @Html.AntiForgeryToken()
+
+                                                        <button type="submit" class="btn btn-sm btn-danger">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                }
+                                                else
+                                                {
+                                                    <form asp-action="Restore" asp-route-id="@item.Id"
+                                                          method="post" class="d-inline form-confirm"
+                                                          data-title="Khôi phục đợt mời giảng?"
+                                                          data-text="Đợt này sẽ được hiển thị lại trong danh sách quản lý."
+                                                          data-icon="question"
+                                                          data-confirm-button="Khôi phục">
+                                                        @Html.AntiForgeryToken()
+
+                                                        <button type="submit" class="btn btn-sm btn-success">
+                                                            <i class="fa fa-undo"></i>
+                                                        </button>
+                                                    </form>
+                                                }
+                                            </td>
+                                        </tr>
+
+                                        stt++;
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    $(document).ready(function () {
+        setTimeout(function () {
+            $(".auto-close-alert").alert('close');
+        }, 3000);
+    });
+</script>
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".form-confirm").forEach(function (form) {
+                form.addEventListener("submit", function (e) {
+                    e.preventDefault();
+
+                    Swal.fire({
+                        title: form.dataset.title || "Xác nhận thao tác?",
+                        text: form.dataset.text || "",
+                        icon: form.dataset.icon || "warning",
+                        showCancelButton: true,
+                        confirmButtonText: form.dataset.confirmButton || "Đồng ý",
+                        cancelButtonText: "Hủy",
+                        reverseButtons: true
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            form.submit();
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+}

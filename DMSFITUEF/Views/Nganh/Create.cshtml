@@ -1,0 +1,163 @@
+﻿@model DMSFITUEF.Models.Academic.Nganh
+
+@{
+    ViewBag.Title = "THÊM MỚI NGÀNH ĐÀO TẠO";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+
+        .validation-summary ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+</style>
+
+<div id="page_content">
+    <br />
+    <h2 class="heading_b" style="text-align:center">
+        THÊM MỚI NGÀNH ĐÀO TẠO
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content">
+
+                    <form action="/nganh/Create" method="post" id="MHF">
+                        @Html.AntiForgeryToken()
+
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger validation-summary">
+                                <i class="material-icons"
+                                   style="vertical-align:middle; margin-right:6px">
+                                    error_outline
+                                </i>
+                                <strong>Không thể lưu dữ liệu:</strong>
+                                @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                            </div>
+                        }
+
+                        <div class="modalForm">
+
+                            <!-- Mã ngành -->
+                            <div class="form-group">
+                                <div class="uk-input-group" style="width:100%">
+                                    <label for="MaNganh">MÃ NGÀNH</label>
+                                    <div class="md-input-wrapper">
+                                        <input required
+                                               type="text"
+                                               name="MaNganh"
+                                               id="MaNganh"
+                                               value="@Model?.MaNganh"
+                                               class="form-control"
+                                               placeholder="Ví dụ: 7480201" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tên ngành -->
+                            <div class="form-group">
+                                <div class="uk-input-group" style="width:100%">
+                                    <label for="TenNganh">TÊN NGÀNH</label>
+                                    <div class="md-input-wrapper">
+                                        <input required
+                                               type="text"
+                                               name="TenNganh"
+                                               id="TenNganh"
+                                               value="@Model?.TenNganh"
+                                               class="form-control"
+                                               placeholder="Nhập tên ngành đào tạo" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mô tả -->
+                            <div class="form-group">
+                                <div class="uk-input-group" style="width:100%">
+                                    <label for="MoTa">MÔ TẢ</label>
+                                    <div class="md-input-wrapper">
+                                        <textarea name="MoTa"
+                                                  id="MoTa"
+                                                  rows="3"
+                                                  class="form-control"
+                                                  placeholder="Mô tả tổng quan ngành">@Model?.MoTa</textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Trạng thái -->
+                            <div class="form-group">
+                                <div class="uk-input-group" style="width:100%">
+                                    <label for="TrangThai">TRẠNG THÁI</label>
+                                    <div class="md-input-wrapper">
+                                        <select name="TrangThai"
+                                                id="TrangThai"
+                                                class="form-control w-100"
+                                                required>
+                                            <option value="1" selected>Hoạt động</option>
+                                            <option value="0">Tạm ngưng</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="uk-modal-footer uk-text-right">
+                            <button type="button" class="btn btn-success" id="btnConfirmCreate">
+                                LƯU MỚI
+                            </button>
+                            <a href="/nganh" class="btn btn-primary">
+                                QUAY LẠI
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    $("#btnConfirmCreate").on("click", function () {
+
+        Swal.fire({
+            title: "Xác nhận thêm mới",
+            text: "Bạn có chắc chắn muốn tạo ngành đào tạo này?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Xác nhận",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "#009688",
+            cancelButtonColor: "#d33",
+            heightAuto: false,
+            scrollbarPadding: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $("#btnConfirmCreate")
+                    .prop("disabled", true)
+                    .text("ĐANG LƯU...");
+                document.getElementById("MHF").submit();
+            }
+        });
+    });
+</script>

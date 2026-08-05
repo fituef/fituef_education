@@ -1,0 +1,376 @@
+﻿@model IEnumerable<DMSFITUEF.Models.Academic.NhomHocPhan>
+
+@{
+    ViewBag.Title = "QUẢN LÝ NHÓM HỌC PHẦN";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int stt = (ViewBag.CurrentPage - 1) * ViewBag.PageSize;
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+        }
+
+    .pagination {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .pagination .page-item {
+            margin: 0 3px;
+        }
+
+        .pagination .page-link {
+            all: unset !important;
+            display: inline-flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            min-width: 28px !important;
+            height: 36px !important;
+            border: 1px solid #dee2e6 !important;
+            background: #fff !important;
+            color: #007bff !important;
+            cursor: pointer;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #009688 !important;
+            border-color: #009688 !important;
+            color: #fff !important;
+        }
+
+    .bg-warning-light {
+        background: #fff8e1 !important;
+    }
+
+</style>
+
+<div id="page_content">
+
+    @Html.AntiForgeryToken()
+
+    <div class="uk-grid" style="margin-top:10px">
+        <div class="uk-width-1-1">
+
+            <div class="md-card">
+
+                <!-- HEADER -->
+                <div class="md-card-toolbar">
+
+                    <div class="md-card-toolbar-actions">
+                        <a href="/NhomHocPhan/Create">
+                            <i class="md-icon material-icons uk-text-success"></i>
+                        </a>
+                    </div>
+
+                    <h3 class="md-card-toolbar-heading-text">
+                        QUẢN LÝ NHÓM HỌC PHẦN
+                    </h3>
+
+                </div>
+
+                <div class="md-card-content">
+
+                    <!-- FILTER -->
+                    <div class="panel-heading clearfix" style="margin-top:-10px;margin-bottom:5px">
+                        <div class="input-group pull-right">
+
+                            <form class="form-inline" method="get" style="width:100%">
+
+                                <div class="form-group mr-2" style="width:35%">
+                                    <input class="form-control"
+                                           type="search"
+                                           name="TuKhoa"
+                                           value="@ViewBag.TuKhoa"
+                                           placeholder="Nhập tên nhóm..."
+                                           style="width:100%" />
+                                </div>
+
+                                <div class="form-group mr-2">
+                                    @Html.DropDownList(
+                                             "MaKhoa",
+                                             (SelectList)ViewBag.KhoaHocList,
+                                             "-- Khóa học --",
+                                             new { @class = "form-control" })
+                                </div>
+
+                                <div class="form-group mr-2">
+                                    <select name="TrangThai" id="FilterTrangThai" class="form-control">
+                                        <option value="">-- Trạng thái --</option>
+                                        <option value="1">Hoạt động</option>
+                                        <option value="0">Tạm ngưng</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-success mr-1">TÌM KIẾM</button>
+
+                                <a href="/NhomHocPhan" class="btn btn-warning">TẤT CẢ</a>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                    <!-- TABLE -->
+                    <div class="uk-overflow-container">
+
+                        <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+
+                            <thead>
+                                <tr id="hdtb">
+                                    <th style="text-align:center">STT</th>
+                                    <th style="text-align:center">KHÓA HỌC</th>
+                                    <th>TÊN NHÓM</th>
+                                    <th>MÔ TẢ</th>
+                                    <th style="text-align:center">SỐ MÔN</th>
+                                    <th style="text-align:center">TRẠNG THÁI</th>
+                                    <th style="text-align:center">#</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @if (Model.Any())
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        stt++;
+
+                                        var totalDict = ViewBag.TotalMonTheoKhoa
+                                        as Dictionary<int, int>;
+
+                                        int totalMonKhoa = 0;
+
+                                        if (totalDict != null && item.MaKhoa != 0 && totalDict.ContainsKey(item.MaKhoa))
+                                        {
+                                            totalMonKhoa = totalDict[item.MaKhoa];
+                                        }
+
+                                        double percent = totalMonKhoa == 0
+                                        ? 0
+                                        : Math.Round((double)item.MonHocs.Count * 100 / totalMonKhoa, 1);
+
+                                        <tr  class="@(item.MonHocs.Count==0?"bg-warning-light":"")">
+
+                                            <td style="text-align:center">@stt</td>
+                                            <td style="text-align:center">@item.KhoaHoc?.TenKhoa</td>
+                                            <td>@item.TenNhom</td>
+                                            <td>@item.MoTa</td>
+                                            <td style="text-align:center">
+                                                @if (item.MonHocs.Count > 0)
+                                                {
+                                                    <a style="color:darkcyan!important"  href="/MonHoc?MaKhoa=@item.MaKhoa&NhomHocPhanId=@item.Id">
+
+                                                        @item.MonHocs.Count Môn  (<span style="color:#009688; font-weight:600">
+                                                            @percent %)
+
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <span style="color:#999">0</span>
+                                                }
+                                            </td> 
+                                            <td style="text-align:center">
+                                                @(item.TrangThai == 1
+                                                    ? Html.Raw("<span style='color:#009688'>HOẠT ĐỘNG</span>")
+                                                    : Html.Raw("<span style='color:darkred'>TẠM NGƯNG</span>"))
+                                            </td>
+
+                                            <td align="center">
+                                                <a href="/NhomHocPhan/Edit/@item.Id">
+                                                    <i class="md-icon material-icons uk-text-success"></i>
+                                                </a>
+
+                                                <a href="javascript:void(0)"
+                                                   class="@(item.TrangThai==1?"btn-delete":"btn-activate")"
+                                                   data-id="@item.Id">
+
+                                                    <i class="md-icon material-icons @(item.TrangThai==1?"uk-text-danger":"uk-text-success")">
+                                                        @(item.TrangThai == 1 ? "delete" : "replay")
+                                                    </i>
+
+                                                </a>
+                                            </td>
+
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="7">KHÔNG CÓ DỮ LIỆU</td>
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                        <!-- PAGINATION PPP -->
+                        <div class="pagination-container">
+
+                            @{
+                                int totalPage = (int)Math.Ceiling((double)ViewBag.TotalRecord / ViewBag.PageSize);
+                                int currentPage = ViewBag.CurrentPage;
+                            }
+
+                            @if (totalPage > 1)
+                            {
+                                <ul class="pagination justify-content-center">
+
+                                    <li class="page-item @(currentPage<=1?"disabled":"")">
+                                        <a class="page-link"
+                                           href="@Url.Action("Index", new {
+page=currentPage-1,
+TuKhoa=ViewBag.TuKhoa,
+TrangThai=ViewBag.TrangThai,
+MaKhoa=ViewBag.MaKhoa
+})">«</a>
+                                    </li>
+
+                                    @for (int i = 1; i <= totalPage; i++)
+                                    {
+                                        <li class="page-item @(i==currentPage?"active":"")">
+                                            <a class="page-link"
+                                               href="@Url.Action("Index", new {
+page=i,
+TuKhoa=ViewBag.TuKhoa,
+TrangThai=ViewBag.TrangThai,
+MaKhoa=ViewBag.MaKhoa
+})">@i</a>
+                                        </li>
+                                    }
+
+                                    <li class="page-item @(currentPage>=totalPage?"disabled":"")">
+                                        <a class="page-link"
+                                           href="@Url.Action("Index", new {
+page=currentPage+1,
+TuKhoa=ViewBag.TuKhoa,
+TrangThai=ViewBag.TrangThai,
+MaKhoa=ViewBag.MaKhoa
+})">»</a>
+                                    </li>
+
+                                </ul>
+                            }
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast"
+     style="display:none; position:fixed; top:20px; right:20px;
+padding:10px 15px; color:#fff; z-index:9999">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+
+    (function () {
+
+        const trangThai = "@ViewBag.TrangThai";
+        const trangThaiSelect = document.getElementById("FilterTrangThai");
+
+        if (trangThaiSelect && trangThai !== "") {
+            trangThaiSelect.value = trangThai;
+        }
+
+    })();
+
+    function showToast(msg, ok = true) {
+
+        const t = $("#toast");
+
+        t.text(msg)
+            .css("background", ok ? "#28a745" : "#dc3545")
+            .fadeIn(200);
+
+        setTimeout(() => t.fadeOut(300), 2500);
+
+    }
+
+    $(document).on("click", ".btn-delete,.btn-activate", function () {
+
+        const btn = $(this);
+        const id = btn.data("id");
+        const isDelete = btn.hasClass("btn-delete");
+        const newStatus = isDelete ? 0 : 1;
+
+        Swal.fire({
+            title: "Xác nhận",
+            text: isDelete ? "Tạm ngưng nhóm học phần?" : "Kích hoạt lại nhóm học phần?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Đồng ý",
+            cancelButtonText: "Hủy"
+        }).then((result) => {
+
+            if (!result.isConfirmed) return;
+
+            $.ajax({
+                url: "/NhomHocPhan/Delete",
+                type: "POST",
+                data: {
+                    id: id,
+                    status: newStatus,
+                    __RequestVerificationToken:
+                        $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function (res) {
+
+                    if (res.success) {
+
+                        showToast(res.message);
+
+                        const row = btn.closest("tr");
+
+                        if (newStatus === 0)
+                            row.find("td:eq(5)").html('<span style="color:darkred">TẠM NGƯNG</span>');
+                        else
+                            row.find("td:eq(5)").html('<span style="color:#009688">HOẠT ĐỘNG</span>');
+
+                        if (newStatus === 0) {
+                            btn.removeClass("btn-delete")
+                                .addClass("btn-activate")
+                                .html('<i class="md-icon material-icons uk-text-success">replay</i>');
+                        }
+                        else {
+                            btn.removeClass("btn-activate")
+                                .addClass("btn-delete")
+                                .html('<i class="md-icon material-icons uk-text-danger">delete</i>');
+                        }
+
+                    }
+                    else showToast(res.message, false);
+
+                }
+            });
+
+        });
+
+    });
+</script>

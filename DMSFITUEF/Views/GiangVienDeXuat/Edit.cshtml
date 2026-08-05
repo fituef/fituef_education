@@ -1,0 +1,125 @@
+﻿@model DMSFITUEF.Models.GiangVienClient.DeXuatGiangVien
+
+@{
+    ViewBag.Title = "CẬP NHẬT ĐỀ XUẤT";
+    Layout = "~/Views/Shared/_LayoutGiangVien.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .btn, .form-control, textarea {
+        border-radius: 0 !important;
+    }
+
+    textarea {
+        min-height: 160px;
+    }
+
+    .warning-box {
+        font-weight: 600;
+        border-left: 5px solid #ffc107;
+        background-color: #fff3cd;
+        color: #856404;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="uk-grid" style="margin-top:10px">
+    <div class="uk-width-1-1">
+        <div class="md-card">
+            <div class="md-card-toolbar">
+                <h3 class="md-card-toolbar-heading-text">
+                    CẬP NHẬT ĐỀ XUẤT
+                </h3>
+            </div>
+
+            <div class="md-card-content">
+
+                <div class="warning-box">
+                    Chỉ có thể cập nhật đề xuất khi chưa được phản hồi.
+                </div>
+
+                <form action="/giang-vien/de-xuat/cap-nhat" method="post" id="MHF">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <div class="form-group">
+                        <label>Học kỳ <span class="text-danger">*</span></label>
+                        <select asp-for="HocKyId" asp-items="ViewBag.HocKyId" class="form-control">
+                            <option value="">-- Chọn học kỳ --</option>
+                        </select>
+                        <span asp-validation-for="HocKyId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Ngành đề xuất <span class="text-danger">*</span></label>
+                        <select asp-for="MaNganh" asp-items="ViewBag.MaNganh" class="form-control">
+                            <option value="">-- Chọn ngành --</option>
+                        </select>
+                        <span asp-validation-for="MaNganh" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Danh mục đề xuất <span class="text-danger">*</span></label>
+                        <select asp-for="DanhMucDeXuatId" asp-items="ViewBag.DanhMucDeXuatId" class="form-control">
+                            <option value="">-- Chọn danh mục --</option>
+                        </select>
+                        <span asp-validation-for="DanhMucDeXuatId" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tiêu đề <span class="text-danger">*</span></label>
+                        <input asp-for="TieuDe" class="form-control" />
+                        <span asp-validation-for="TieuDe" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nội dung đề xuất <span class="text-danger">*</span></label>
+                        <textarea asp-for="NoiDung" class="form-control"></textarea>
+                        <span asp-validation-for="NoiDung" class="text-danger"></span>
+                    </div>
+
+                    <div class="text-right">
+                        <a href="/giang-vien/de-xuat" class="btn btn-primary">
+                            QUAY LẠI
+                        </a>
+                        <button type="button" id="btnConfirmCreate" class="btn btn-success">CẬP NHẬT</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+         
+        $(document).ready(function () {
+
+            $("#btnConfirmCreate").on("click", function () {
+                Swal.fire({
+                    title: "Xác nhận cập nhật",
+                    text: "Bạn có chắc chắn muốn thực hiện không?",
+                    icon: "question",
+                    showCancelButton: true,
+                    confirmButtonText: "Xác nhận",
+                    cancelButtonText: "Hủy",
+                    confirmButtonColor: "#009688",
+                    cancelButtonColor: "#d33",
+                    heightAuto: false,
+                    scrollbarPadding: false
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $("#btnConfirmCreate")
+                            .prop("disabled", true)
+                            .text("ĐANG LƯU...");
+                        $("#MHF").submit();
+                    }
+                });
+            }); 
+        });
+    </script>
+}

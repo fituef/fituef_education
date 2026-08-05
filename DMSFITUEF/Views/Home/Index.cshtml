@@ -1,0 +1,357 @@
+﻿@model DMSFITUEF.Models.HomeDashboard.HomeDashboardViewModel
+@using DMSFITUEF.Data 
+
+@{
+    ViewBag.Title = "TRANG CHỦ";
+    Layout = "~/Views/Shared/_LayoutGiangVien.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .btn, .form-control, textarea {
+        border-radius: 0 !important;
+    }
+
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+        }
+
+    .info-box {
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        border-left: 4px solid #009688;
+        padding: 18px;
+        margin-bottom: 15px;
+        min-height: 95px;
+        display: flex;
+        align-items: center;
+    }
+
+    .info-icon {
+        width: 55px;
+        height: 55px;
+        min-width: 55px;
+        border-radius: 50%;
+        background: #e9f7f5;
+        color: #009688;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-right: 15px;
+    }
+
+        .info-icon i {
+            font-size: 28px;
+        }
+
+    .info-title {
+        font-size: 12px;
+        color: #888;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+    }
+
+    .info-value {
+        font-size: 18px;
+        color: #333;
+        font-weight: 700;
+    }
+
+    .info-sub {
+        font-size: 13px;
+        color: #666;
+        margin-top: 3px;
+    }
+
+    .dashboard-section-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #333;
+        text-transform: uppercase;
+        margin: 10px 0 15px;
+        border-left: 4px solid #009688;
+        padding-left: 10px;
+    }
+
+    .stat-box {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        padding: 16px;
+        margin-bottom: 15px;
+        min-height: 120px;
+        display: flex;
+        align-items: center;
+    }
+
+    .stat-icon {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+        border-radius: 50%;
+        background: #e9f7f5;
+        color: #009688;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+    }
+
+        .stat-icon i {
+            font-size: 30px;
+        }
+
+    .stat-content {
+        flex: 1;
+    }
+
+    .stat-label {
+        font-size: 12px;
+        color: #777;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .stat-number {
+        font-size: 30px;
+        font-weight: 800;
+        color: #009688;
+        line-height: 1.1;
+    }
+
+    .box-card {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        margin-top: 15px;
+    }
+
+    .box-card-header {
+        padding: 12px 15px;
+        border-bottom: 1px solid #e5e5e5;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #333;
+        background: #fafafa;
+    }
+
+    .box-card-body {
+        padding: 15px;
+    }
+
+    .table th,
+    .table td {
+        vertical-align: middle !important;
+    }
+
+    .empty-data {
+        text-align: center;
+        color: #777;
+        font-style: italic;
+    }
+</style>
+
+<div id="page_content" style="margin:0 20px">
+    <div class="uk-grid" style="margin-top:10px">
+        <div class="uk-width-1-1">
+
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="info-box">
+                        <div class="info-icon">
+                            <i class="material-icons">person</i>
+                        </div>
+                        <div>
+                            <div class="info-sub">Xin chào!</div>
+                            <div class="info-value">@Model.HoTenNguoiDung</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="info-box">
+                        <div class="info-icon">
+                            <i class="material-icons">verified_user</i>
+                        </div>
+                        <div>
+                            <div class="info-title">Vai trò</div>
+                            <div class="info-value">@RoleHelper.GetRoleNames(Model.VaiTro)</div>
+                            <div class="info-sub">Quyền hiện tại</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="info-box">
+                        <div class="info-icon">
+                            <i class="material-icons">event</i>
+                        </div>
+                        <div>
+                            <div class="info-title">Học kỳ</div>
+                            <div class="info-value">@Model.HocKyHienTai</div>
+                            <div class="info-sub">Dữ liệu đang xem</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="info-box">
+                        <div class="info-icon">
+                            <i class="material-icons">announcement</i>
+                        </div>
+                        <div>
+                            <div class="info-title">Đợt mời giảng</div>
+                            <div class="info-value">@Model.DotMoiGiangDangMo</div>
+                            <div class="info-sub">Đợt đang mở</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-section-title">
+                Tổng quan giảng viên
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 col-sm-6">
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="material-icons">assignment</i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Môn đã đăng ký</div>
+                            <div class="stat-number">@Model.TongDangKyMonDay</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6">
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="material-icons">book</i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Môn khác nhau</div>
+                            <div class="stat-number">@Model.TongMonHoc</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6">
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="material-icons">class</i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Lớp được phân công</div>
+                            <div class="stat-number">@Model.TongLopDaPhanCong</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box-card">
+                <div class="box-card-header">
+                    Môn đã đăng ký dạy
+                </div>
+
+                <div class="box-card-body">
+                    <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+                        <thead>
+                            <tr id="hdtb">
+                                <th style="text-align:center; width:140px;">Mã môn</th>
+                                <th>Tên môn</th>
+                                <th style="text-align:center; width:180px;">Số năm kinh nghiệm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.MonDaDangKy != null && Model.MonDaDangKy.Any())
+                            {
+                                foreach (var item in Model.MonDaDangKy)
+                                {
+                                    <tr>
+                                        <td style="text-align:center">@item.MaMon</td>
+                                        <td>@item.TenMon</td>
+                                        <td style="text-align:center">@item.SoNamKinhNghiem</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="empty-data">
+                                        KHÔNG CÓ DỮ LIỆU
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <a href="../giang-vien/dang-ky-mon-day/danh-sach" class="btn btn-primary">
+                        XEM TẤT CẢ MÔN ĐĂNG KÝ
+                    </a>
+                </div>
+            </div>
+
+            <div class="box-card">
+                <div class="box-card-header">
+                    Lớp được phân công
+                </div>
+
+                <div class="box-card-body">
+                    <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+                        <thead>
+                            <tr id="hdtb">
+                                <th style="text-align:center; width:140px;">Mã môn</th>
+                                <th>Tên môn</th>
+                                <th style="text-align:center; width:120px;">Nhóm/Tổ</th>
+                                <th style="text-align:center; width:180px;">Lớp</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.LopDaPhanCongGanDay != null && Model.LopDaPhanCongGanDay.Any())
+                            {
+                                foreach (var item in Model.LopDaPhanCongGanDay)
+                                {
+                                    <tr>
+                                        <td style="text-align:center">@item.MaMH</td>
+                                        <td>@item.TenMH</td>
+                                        <td style="text-align:center">@item.NhomTo</td>
+                                        <td style="text-align:center">@item.TenLop</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="empty-data">
+                                        KHÔNG CÓ DỮ LIỆU
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <a href="/giang-vien/lich-su-giang-day" class="btn btn-success">
+                        XEM TẤT CẢ LỚP ĐƯỢC PHÂN CÔNG
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

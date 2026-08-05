@@ -1,0 +1,142 @@
+﻿@model DMSFITUEF.Models.Academic.HocVi
+
+@{
+    ViewBag.Title = "THÊM MỚI HỌC VỊ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn {
+        border-radius: 0px !important;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+    <h2 class="heading_b" style="text-align:center">
+        THÊM MỚI HỌC VỊ
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content">
+
+                    <form action="/hocvi/create"
+                          method="post"
+                          id="HocViForm">
+
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="modalForm">
+
+                            <!-- Mã học vị -->
+                            <div class="form-group">
+                                <div class="uk-input-group" style="width:100%">
+                                    <label for="MaHocVi">MÃ HỌC VỊ</label>
+                                    <div class="md-input-wrapper">
+                                        <input required
+                                               type="text"
+                                               name="MaHV"
+                                               id="MaHV"
+                                               placeholder="VD: TS, PGS, GS"
+                                               class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tên học vị -->
+                            <div class="form-group">
+                                <div class="uk-input-group" style="width:100%">
+                                    <label for="TenHocVi">TÊN HỌC VỊ</label>
+                                    <div class="md-input-wrapper">
+                                        <input required
+                                               type="text"
+                                               name="TenHocVi"
+                                               id="TenHocVi"
+                                               placeholder="VD: Tiến sĩ"
+                                               class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mô tả -->
+                            <div class="form-group">
+                                <div class="uk-input-group" style="width:100%">
+                                    <label for="Mota">MÔ TẢ</label>
+                                    <div class="md-input-wrapper">
+                                        <textarea name="Mota"
+                                                  id="Mota"
+                                                  rows="3"
+                                                  placeholder="Mô tả học vị"
+                                                  class="form-control"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Trạng thái -->
+                            <div class="form-group">
+                                <div class="uk-input-group" style="width:100%">
+                                    <label for="TrangThai">TRẠNG THÁI</label>
+                                    <div class="md-input-wrapper">
+                                        <select name="TrangThai"
+                                                id="TrangThai"
+                                                class="form-control"
+                                                required>
+                                            <option value="1" selected>Hoạt động</option>
+                                            <option value="0">Tạm ngưng</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="uk-modal-footer uk-text-right">
+                            <button type="submit"
+                                    class="btn btn-success"
+                                    id="btnSubmit">
+                                LƯU MỚI
+                            </button>
+
+                            <a href="/hocvi"
+                               class="btn btn-primary">
+                                QUAY LẠI
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    // 🔐 Confirm trước khi submit
+    $("#HocViForm").on("submit", function (e) {
+
+        e.preventDefault(); // ⛔ chặn submit mặc định
+
+        Swal.fire({
+            title: "Xác nhận",
+            text: "Bạn có chắc chắn muốn thêm mới học vị này?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Xác nhận",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "#009688",
+            cancelButtonColor: "#d33",
+            heightAuto: false,
+            scrollbarPadding: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit(); // ✅ chỉ submit khi xác nhận
+            }
+        });
+    });
+</script>

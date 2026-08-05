@@ -1,0 +1,238 @@
+﻿@model DMSFITUEF.Models.ViewModels.UserEditVM
+
+@{
+    ViewBag.Title = "CẬP NHẬT NGƯỜI DÙNG";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+
+    .role-box {
+        border: 1px solid #ced4da;
+        padding: 12px;
+        min-height: 60px;
+        background: #fff;
+    }
+
+    .role-item {
+        display: inline-block;
+        margin-right: 18px;
+        margin-bottom: 10px;
+    }
+
+        .role-item label {
+            margin-left: 4px;
+            margin-bottom: 0;
+            font-weight: normal;
+        }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        CẬP NHẬT NGƯỜI DÙNG
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto !important">
+                    <div class="modalForm">
+                        <form action="/Admin/Edit" method="post" id="MHF">
+                            @Html.AntiForgeryToken()
+                            @Html.HiddenFor(m => m.Id)
+
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div class="alert alert-danger validation-summary">
+                                    <strong>Không thể lưu dữ liệu:</strong>
+                                    @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                                </div>
+                            }
+
+                            <div class="row">
+                                <!-- CỘT TRÁI -->
+                                <div class="col-md-6">
+                                    <!-- GIẢNG VIÊN -->
+                                    <div class="form-group">
+                                        <label>GIẢNG VIÊN</label>
+                                        @Html.DropDownListFor(
+                                                 m => m.SelectedMaGV,
+                                                 Model.GiangVienOptions,
+                                                 "-- Chọn giảng viên --",
+                                                 new { @class = "form-control", @id = "SelectedMaGV" })
+                                        @Html.ValidationMessageFor(m => m.SelectedMaGV, "", new { @class = "text-danger" })
+                                    </div>
+                                    <!-- TÊN ĐĂNG NHẬP -->
+                                    <div class="form-group">
+                                        <label>TÊN ĐĂNG NHẬP</label>
+                                        <input required
+                                               type="text"
+                                               id="UserName"
+                                               name="UserName"
+                                               value="@Model?.UserName"
+                                               class="form-control"
+                                               placeholder="Nhập tên đăng nhập..." />
+                                        @Html.ValidationMessageFor(m => m.UserName, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    <!-- SỐ ĐIỆN THOẠI -->
+                                    <div class="form-group">
+                                        <label>SỐ ĐIỆN THOẠI</label>
+                                        <input type="text"
+                                               id="PhoneNumber"
+                                               name="PhoneNumber"
+                                               value="@Model?.PhoneNumber"
+                                               class="form-control"
+                                               placeholder="Nhập số điện thoại..." />
+                                        @Html.ValidationMessageFor(m => m.PhoneNumber, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    
+                                </div>
+
+                                <!-- CỘT PHẢI -->
+                                <div class="col-md-6">
+                                    <!-- EMAIL -->
+                                    <div class="form-group">
+                                        <label>EMAIL</label>
+                                        <input required
+                                               type="email"
+                                               id="Email"
+                                               name="Email"
+                                               value="@Model?.Email"
+                                               class="form-control"
+                                               placeholder="Nhập email..." />
+                                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    <!-- TRẠNG THÁI -->
+                                    <div class="form-group">
+                                        <label>TRẠNG THÁI</label>
+                                        <select name="IsLocked" id="IsLocked" class="form-control" required>
+                                            @if (Model != null && Model.IsLocked)
+                                            {
+                                                <option value="false">Hoạt động</option>
+                                                <option value="true" selected>Đã khóa</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="false" selected>Hoạt động</option>
+                                                <option value="true">Đã khóa</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PHÂN QUYỀN -->
+                            <div class="form-group mt-3">
+                                <label>PHÂN QUYỀN</label>
+                                <div class="role-box">
+                                    @if (Model.RoleOptions != null && Model.RoleOptions.Any())
+                                    {
+                                        var i = 0;
+                                        foreach (var role in Model.RoleOptions)
+                                        {
+                                            var roleId = "role_" + i;
+                                            <div class="role-item">
+                                                <input type="checkbox"
+                                                       id="@roleId"
+                                                       name="SelectedRoleIds"
+                                                       value="@role.Value"
+                                                @(role.Selected ? "checked=\"checked\"" : "") />
+                                                <label for="@roleId">@role.Text</label>
+                                            </div>
+                                            i++;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span>Chưa có quyền trong hệ thống.</span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="uk-modal-footer uk-text-right"
+                                 style="max-width:100%; margin:0 auto !important; background:none; border:none">
+
+                                <button type="button" class="btn btn-success" id="btnConfirmEdit">
+                                    CẬP NHẬT
+                                </button>
+
+                                <a href="/Admin" class="btn btn-primary">
+                                    QUAY LẠI
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    let isDirty = false;
+    let allowLeave = false;
+
+    $("#btnConfirmEdit").on("click", function () {
+        Swal.fire({
+            title: "Xác nhận cập nhật",
+            text: "Bạn có chắc chắn muốn cập nhật tài khoản người dùng?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Xác nhận",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "#009688",
+            cancelButtonColor: "#d33",
+            heightAuto: false,
+            scrollbarPadding: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                allowLeave = true;
+                $("#btnConfirmEdit")
+                    .prop("disabled", true)
+                    .text("ĐANG LƯU...");
+                $("#MHF").submit();
+            }
+        });
+    });
+
+    $("#UserName, #Email, #PhoneNumber, #SelectedMaGV, #IsLocked").on("input change", function () {
+        isDirty = true;
+    });
+
+    $("input, textarea, select").on("change input", function () {
+        isDirty = true;
+    });
+
+    window.onbeforeunload = function () {
+        if (allowLeave) return;
+
+        if (isDirty) {
+            return "Bạn có thay đổi chưa lưu.";
+        }
+    };
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

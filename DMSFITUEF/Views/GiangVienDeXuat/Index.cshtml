@@ -1,0 +1,339 @@
+﻿@model IEnumerable<DMSFITUEF.Models.GiangVienClient.DeXuatGiangVien>
+
+@{
+    ViewBag.Title = "ĐỀ XUẤT CỦA TÔI";
+    Layout = "~/Views/Shared/_LayoutGiangVien.cshtml";
+
+    var hocKyList = ViewBag.HocKyList as List<DMSFITUEF.Models.Academic.HocKy>;
+    var danhMucList = ViewBag.DanhMucList as List<DMSFITUEF.Models.GiangVienClient.DanhMucDeXuat>;
+
+    int currentPage = ViewBag.Page ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    int pageSize = ViewBag.PageSize ?? 5;
+
+    int stt = ((currentPage - 1) * pageSize);
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .btn, .form-control, textarea {
+        border-radius: 0 !important;
+    }
+
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+        }
+
+    .status {
+        display: inline-block;
+        padding: 5px 10px;
+        font-size: 13px;
+        font-weight: 600;
+        min-width: 105px;
+        text-align: center;
+    }
+
+    .status-wait {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-replied {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .status-closed {
+        background: #e2e3e5;
+        color: #383d41;
+    }
+
+    .empty-data {
+        text-align: center;
+        color: #777;
+        font-style: italic;
+    }
+
+    .proposal-title {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .success-box {
+        font-weight: 600;
+        border-left: 5px solid #28a745;
+        background-color: #d4edda;
+        color: #155724;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+
+    .filter-box {
+        border: 1px solid #dee2e6;
+        padding: 15px;
+        margin-bottom: 15px;
+        background: #fafafa;
+    }
+
+    .pagination {
+        margin-top: 15px;
+        justify-content: center;
+    }
+
+    .pagination .page-link {
+        color: #009688;
+        min-width: 38px;
+        text-align: center;
+    }
+
+    .pagination .page-item.active .page-link {
+        background-color: #009688;
+        border-color: #009688;
+    }
+
+    .pagination .page-link i {
+        vertical-align: middle;
+    }
+</style>
+
+<div class="uk-grid" style="margin-top:10px">
+    <div class="uk-width-1-1">
+        <div class="md-card">
+            <div class="md-card-toolbar">
+                <div class="md-card-toolbar-actions">
+                    <a href="/giang-vien/de-xuat/them-moi" title="Tạo đề xuất">
+                        <i class="md-icon material-icons uk-text-success"></i>
+                    </a>
+                </div>
+
+                <h3 class="md-card-toolbar-heading-text">
+                    ĐỀ XUẤT CỦA TÔI
+                </h3>
+            </div>
+
+            <div class="md-card-content">
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="success-box">
+                        @TempData["Success"]
+                    </div>
+                }
+
+                <div class="filter-box">
+                    <form method="get" action="/giang-vien/de-xuat">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label>HỌC KỲ</label>
+                                <select name="hocKyId" class="form-control">
+                                    <option value="">-- Tất cả học kỳ --</option>
+                                    @if (hocKyList != null)
+                                    {
+                                        foreach (var hk in hocKyList)
+                                        {
+                                            <option value="@hk.Id" selected="@(ViewBag.HocKyId == hk.Id)">
+                                                @hk.TenHocKy - @hk.NamHoc
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label>LOẠI ĐỀ XUẤT</label>
+                                <select name="danhMucId" class="form-control">
+                                    <option value="">-- Tất cả loại đề xuất --</option>
+                                    @if (danhMucList != null)
+                                    {
+                                        foreach (var dm in danhMucList)
+                                        {
+                                            <option value="@dm.Id" selected="@(ViewBag.DanhMucId == dm.Id)">
+                                                @dm.TenDanhMuc
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label>TỪ KHÓA</label>
+                                <input type="text"
+                                       name="keyword"
+                                       value="@ViewBag.Keyword"
+                                       class="form-control"
+                                       placeholder="Tìm tiêu đề, nội dung, phản hồi..." />
+                            </div>
+
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="submit" class="btn btn-success mr-2">
+                                    TÌM KIẾM 
+                                </button>
+
+                                <a href="/giang-vien/de-xuat" class="btn btn-warning">
+                                    TẤT CẢ
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="uk-overflow-container">
+                    <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+                        <thead>
+                            <tr id="hdtb">
+                                <th style="text-align:center; width:60px;">STT</th>
+                                <th style="width:180px;">HỌC KỲ</th>
+                                <th style="width:180px;">DANH MỤC</th>
+                                <th>TIÊU ĐỀ</th>
+                                <th style="text-align:center; width:160px;">NGÀY GỬI</th>
+                                <th style="width:180px;">NGÀNH</th>
+                                <th style="width:180px;">NGƯỜI XỬ LÝ</th>
+                                <th style="text-align:center; width:140px;">TRẠNG THÁI</th>
+                                <th style="text-align:center; width:120px;">#</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var item in Model)
+                                {
+                                    stt++;
+
+                                    <tr>
+                                        <td style="text-align:center">@stt</td>
+                                        <td>
+                                            @item.HocKy?.TenHocKy
+                                            @if (item.HocKy != null)
+                                            {
+                                                <span> - @item.HocKy.NamHoc</span>
+                                            }
+                                        </td>
+                                        <td>@item.DanhMucDeXuat?.TenDanhMuc</td>
+                                        <td>
+                                            <span class="proposal-title">@item.TieuDe</span>
+                                        </td>
+                                        <td style="text-align:center">
+                                            @item.NgayGui.ToString("dd/MM/yyyy HH:mm")
+                                        </td>
+                                        <td>@item.Nganh?.TenNganh</td>
+                                        <td>
+                                            @if (item.CapXuLy == 1)
+                                            {
+                                                <span>@item.GiangVienPhuTrachXuLy?.HoTen</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-danger font-weight-bold">Khoa</span>
+                                            }
+                                        </td>
+                                        <td style="text-align:center">
+                                            @if (item.TrangThai == 1)
+                                            {
+                                                <span class="status status-wait">Chờ phản hồi</span>
+                                            }
+                                            else if (item.TrangThai == 2)
+                                            {
+                                                <span class="status status-replied">Đã phản hồi</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="status status-closed">Đã đóng</span>
+                                            }
+                                        </td>
+                                        <td style="text-align:center">
+                                            <a href="/giang-vien/de-xuat/chi-tiet/@item.Id" title="Xem chi tiết">
+                                                <i class="md-icon material-icons uk-text-primary"></i>
+                                            </a>
+
+                                            @if (item.TrangThai == 1 && string.IsNullOrWhiteSpace(item.PhanHoi) && item.HocKy != null && item.HocKy.HienTai == true)
+                                            {
+                                                <a href="/giang-vien/de-xuat/cap-nhat/@item.Id" title="Cập nhật">
+                                                    <i class="md-icon material-icons uk-text-warning"></i>
+                                                </a>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="7" class="empty-data">
+                                        CHƯA CÓ ĐỀ XUẤT NÀO
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @if (totalPages > 1)
+                {
+                    <nav>
+                        <ul class="pagination justify-content-center">
+
+                            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                                <a class="page-link"
+                                   title="Trang đầu"
+                                   href="/giang-vien/de-xuat?page=1&hocKyId=@ViewBag.HocKyId&danhMucId=@ViewBag.DanhMucId&keyword=@ViewBag.Keyword">
+                                    «
+                                </a>
+                            </li>
+
+                            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                                <a class="page-link"
+                                   title="Trang trước"
+                                   href="/giang-vien/de-xuat?page=@(currentPage - 1)&hocKyId=@ViewBag.HocKyId&danhMucId=@ViewBag.DanhMucId&keyword=@ViewBag.Keyword">
+                                    ‹
+                                </a>
+                            </li>
+
+                            @for (int i = 1; i <= totalPages; i++)
+                            {
+                                <li class="page-item @(i == currentPage ? "active" : "")">
+                                    <a class="page-link"
+                                       href="/giang-vien/de-xuat?page=@i&hocKyId=@ViewBag.HocKyId&danhMucId=@ViewBag.DanhMucId&keyword=@ViewBag.Keyword">
+                                        @i
+                                    </a>
+                                </li>
+                            }
+
+                            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                                <a class="page-link"
+                                   title="Trang sau"
+                                   href="/giang-vien/de-xuat?page=@(currentPage + 1)&hocKyId=@ViewBag.HocKyId&danhMucId=@ViewBag.DanhMucId&keyword=@ViewBag.Keyword">
+                                    ›
+                                </a>
+                            </li>
+
+                            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                                <a class="page-link"
+                                   title="Trang cuối"
+                                   href="/giang-vien/de-xuat?page=@totalPages&hocKyId=@ViewBag.HocKyId&danhMucId=@ViewBag.DanhMucId&keyword=@ViewBag.Keyword">
+                                    »
+                                </a>
+                            </li>
+
+                        </ul>
+                    </nav>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

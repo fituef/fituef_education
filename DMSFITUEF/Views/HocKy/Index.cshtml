@@ -1,0 +1,457 @@
+﻿@model IEnumerable<DMSFITUEF.Models.Academic.HocKy>
+@{
+    ViewBag.Title = "QUẢN LÝ HỌC KỲ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int stt = (ViewBag.CurrentPage - 1) * ViewBag.PageSize;
+}
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+<style>
+    td a .md-btn {
+    }
+
+    .k-widget.k-multiselect.k-header {
+        margin-top: 10px;
+    }
+
+    select {
+        max-width: 150px !important;
+    }
+
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    .k-widget.k-multiselect.k-header {
+        margin-top: 10px;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb > th {
+        color: white;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+    td.uk-tr-active {
+        background-color: #009688;
+        border: 2px solid #009688 !important;
+        color: white;
+    }
+
+    .md-input-wrapper select {
+        width: 100% !important;
+    }
+
+    .pagination {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .pagination li {
+            float: none !important;
+        }
+
+        .pagination .page-item {
+            margin: 0 3px;
+        }
+
+        .pagination .page-link {
+            all: unset !important; /* QUAN TRỌNG: reset toàn bộ CSS theme */
+            display: inline-flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            min-width: 28px !important;
+            height: 36px !important;
+            padding: 0 3px !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            border-radius: 4px !important;
+            border: 1px solid #dee2e6 !important;
+            background-color: #fff !important;
+            color: #007bff !important;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #009688 !important;
+            border-color: #009688 !important;
+            color: #fff !important;
+        }
+
+        .pagination .page-item.disabled .page-link {
+            color: #ccc !important;
+            pointer-events: none;
+            background-color: #f8f9fa !important;
+            border-color: #dee2e6 !important;
+        }
+
+        .pagination .page-item:not(.active):not(.disabled) .page-link:hover {
+            background-color: #f1f1f1 !important;
+            color: #009688 !important;
+            transform: scale(1.05);
+        }
+</style>
+<div id="page_content">
+    @Html.AntiForgeryToken()
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-toolbar">
+                    <div class="md-card-toolbar-actions">
+                        <i class="md-icon material-icons md-card-fullscreen-activate uk-text-primary">&#xE5D0;</i> 
+                        <a href="/hoc-ky/them-moi"><i class="md-icon material-icons uk-text-success"></i></a>
+                    </div>
+                    <h3 class="md-card-toolbar-heading-text">
+                        QUẢN LÝ HỌC KỲ
+                    </h3>
+                </div>
+                <div class="md-card-content">
+                    <div class="panel-heading clearfix" style="margin-top:-10px !important; margin-bottom:5px !important">
+                        <div class="input-group pull-right">
+                            <form class="form-inline"
+                                  action="/hoc-ky/danh-sach"
+                                  method="get"
+                                  style="width:100%">
+
+                                <!-- Năm học -->
+                                <div class="form-group mr-2" style="">
+                                    <select name="NamHoc"
+                                            id="FilterNamHoc"
+                                            class="form-control"
+                                            style="width:100%">
+                                        <option value="">-- Năm học --</option>
+                                    </select>
+                                </div>
+
+                                <!-- Từ khóa -->
+                                <div class="form-group mr-2" style="width:40%">
+                                    <input class="form-control"
+                                           type="search"
+                                           name="TuKhoa"
+                                           value="@ViewBag.TuKhoa"
+                                           placeholder="Nhập tên học kỳ hoặc năm học..."
+                                           style="width:100%" />
+                                </div>
+                                <div class="form-group mr-2">
+                                    <select name="TrangThai"
+                                            id="FilterTrangThai"
+                                            class="form-control"
+                                            style="width:100%">
+                                        <option value="">-- Trạng thái --</option>
+                                        <option value="1">Hoạt động</option>
+                                        <option value="0">Tạm ngưng</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-success mr-1">
+                                        TÌM KIẾM
+                                    </button>
+
+                                    <a href="/hoc-ky/danh-sach" class="btn btn-warning">
+                                        TẤT CẢ
+                                    </a>
+                                </div>
+                                
+                            </form>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="uk-overflow-container">
+                            <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+                                <thead>
+                                    <tr id="hdtb">
+                                        <th style="text-align:center">STT</th>
+                                        <th>
+                                           TÊN HỌC KỲ
+                                        </th>
+                                        <th style="text-align:center">
+                                            NĂM HỌC
+                                        </th>
+                                        <th style="text-align:center">
+                                            NGÀY TẠO
+                                        </th>
+                                        <th style="text-align:center">
+                                            NGÀY CẬP NHẬT
+                                        </th>  
+                                        <th style="text-align:center">
+                                            HK HIỆN TẠI
+                                        </th>
+                                        <th style="text-align:center">
+                                            HOÀN THÀNH HK
+                                        </th>
+                                        <th style="text-align:center">
+                                            TRẠNG THÁI
+                                        </th>
+                                        <th style="text-align:center">#</th>
+                                    </tr>
+                                     
+                                </thead>
+                                <tbody id="SetData">
+                                    @if(Model.Count() !=0)
+                                    {
+                                        @foreach (var item in Model)
+                                        {
+                                            { stt++; }
+                                            <tr>
+                                                <td style="text-align:center">
+                                                    @stt
+                                                </td>
+                                                <td>
+                                                    @Html.DisplayFor(modelItem => item.TenHocKy)
+                                                </td>
+                                                <td style="text-align:center">
+                                                    @Html.DisplayFor(modelItem => item.NamHoc)
+                                                </td>
+                                                <td style="text-align:center">
+                                                    @string.Format("{0:dd/MM/yyyy}", item.NgayTao)
+                                                </td>
+                                                <td style="text-align:center">
+                                                    @(item.NgayCapNhat.ToString("dd/MM/yyyy"))
+                                                </td>
+                                                <td style="text-align:center">
+                                                    @if (item.HienTai == true)
+                                                    {
+                                                        <i class="md-icon material-icons uk-text-success">check_circle</i>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a title="Click để thay đổi" href="/hoc-ky/xac-dinh-hoc-ky-hien-tai/@item.Id"><i class="md-icon material-icons uk-text-danger">close</i></a>
+                                                    }
+                                                </td>
+                                                <td style="text-align:center">
+                                                    @if (item.HoanThanh == true)
+                                                    {
+                                                        <a title="Click để thay đổi" href="/hoc-ky/hoan-thanh-hoc-ky/@item.Id"><span style="color:darkred"><i class="md-icon material-icons uk-text-success">check_circle</i></span></a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a title="Click để thay đổi" href="/hoc-ky/hoan-thanh-hoc-ky/@item.Id"><span style="color:darkred"><i class="md-icon material-icons uk-text-danger">close</i></span></a>
+                                                    }
+                                                </td>
+                                               
+                                                <td style="text-align:center">
+                                                    @if (item.TrangThai == 1)
+                                                    {
+                                                        <span style="color:#009688">HOẠT ĐỘNG</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span style="color:darkred">TẠM NGƯNG</span>
+                                                    }
+                                                </td>
+                                                <td align="center" class="uk-text-nowrap">
+                                                    <input type="hidden" class="DeleteID" value="@item.Id" />
+                                                    <a href="/hoc-ky/cap-nhat/@item.Id"><i class="md-icon material-icons uk-text-success"></i></a> 
+                                                    <a href="javascript:void(0)"
+                                                       class="@(item.TrangThai == 1 ? "btn-delete" : "btn-activate")"
+                                                       data-id="@item.Id"
+                                                       title="@(item.TrangThai == 1 ? "Tạm ngưng" : "Kích hoạt lại")">
+                                                        @if (item.TrangThai == 1)
+                                                        {
+                                                            <i class="md-icon material-icons uk-text-danger">delete</i>
+                                                        }
+                                                        else
+                                                        {
+                                                            <i class="md-icon material-icons uk-text-success">replay</i>
+                                                        }
+                                                    </a>
+                                                </td> 
+                                            </tr>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="8">KHÔNG CÓ DỮ LIỆU</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            <div class="pagination-container">
+                                @{
+                                    int totalPage = (int)Math.Ceiling(
+                                    (double)ViewBag.TotalRecord / ViewBag.PageSize
+                                    );
+                                    int currentPage = ViewBag.CurrentPage;
+                                }
+
+                                @if (totalPage > 1)
+                                {
+                                    <ul class="pagination justify-content-center">
+
+                                        <!-- Previous -->
+                                        <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                                            <a class="page-link"
+                                               href="?page=@(currentPage - 1)&NamHoc=@ViewBag.NamHoc&TuKhoa=@ViewBag.TuKhoa&TrangThai=@ViewBag.TrangThai">
+                                                «
+                                            </a>
+                                        </li>
+
+                                        @for (int i = 1; i <= totalPage; i++)
+                                        {
+                                            <li class="page-item @(i == currentPage ? "active" : "")">
+                                                <a class="page-link"
+                                                   href="?page=@i&NamHoc=@ViewBag.NamHoc&TuKhoa=@ViewBag.TuKhoa&TrangThai=@ViewBag.TrangThai">
+                                                    @i
+                                                </a>
+                                            </li>
+                                        }
+
+                                        <!-- Next -->
+                                        <li class="page-item @(currentPage == totalPage ? "disabled" : "")">
+                                            <a class="page-link"
+                                               href="?page=@(currentPage + 1)&NamHoc=@ViewBag.NamHoc&TuKhoa=@ViewBag.TuKhoa&TrangThai=@ViewBag.TrangThai">
+                                                »
+                                            </a>
+                                        </li>
+                                    </ul>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast"
+     style="display:none; position:fixed; top:20px; right:20px;
+            padding:10px 15px; color:#fff; z-index:9999">
+</div>
+
+<script>
+    function showToast(msg, ok = true) {
+        const t = $("#toast");
+        t.text(msg)
+            .css("background", ok ? "#28a745" : "#dc3545")
+            .fadeIn(200);
+        setTimeout(() => t.fadeOut(300), 2500);
+    }
+</script>
+ 
+ 
+<script>
+    (function () {
+        const select = document.getElementById("FilterNamHoc");
+        if (!select) return;
+
+        const firstYear = 2000;                       // năm bắt đầu
+        const currentYear = new Date().getFullYear(); // năm hiện tại
+        const selected = "@ViewBag.NamHoc";
+
+        for (let startYear = currentYear; startYear >= firstYear; startYear--) {
+            const endYear = startYear + 1;
+            const value = `${startYear}-${endYear}`;
+
+            const option = document.createElement("option");
+            option.value = value;
+            option.text = value;
+
+            if (value === selected) {
+                option.selected = true;
+            }
+
+            select.appendChild(option);
+
+
+            const trangThai = "@ViewBag.TrangThai";
+            const trangThaiSelect = document.getElementById("FilterTrangThai");
+
+            if (trangThaiSelect && trangThai !== "") {
+                trangThaiSelect.value = trangThai;
+            }
+        }
+    })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    $(document).on("click", ".btn-delete, .btn-activate", function () {
+
+        const btn = $(this);
+        const id = btn.data("id");
+        const isDelete = btn.hasClass("btn-delete");
+
+        const newStatus = isDelete ? 0 : 1;
+        const confirmMsg = isDelete
+            ? "Bạn có chắc chắn muốn tạm ngưng học kỳ này?"
+            : "Bạn có chắc chắn muốn kích hoạt lại học kỳ này?";
+
+        Swal.fire({
+            title: "Xác nhận",
+            text: confirmMsg,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Xác nhận",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "#009688",
+            cancelButtonColor: "#d33",
+
+            /* 🔒 FIX KHÔNG LỆCH GIAO DIỆN */
+            heightAuto: false,
+            scrollbarPadding: false
+        }).then((result) => {
+
+            if (!result.isConfirmed) return; // ❌ KHÔNG xác nhận → KHÔNG làm gì
+
+            $.ajax({
+                url: "/hoc-ky/xoa",
+                type: "POST",
+                data: {
+                    id: id,
+                    status: newStatus,
+                    __RequestVerificationToken:
+                        $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function (res) {
+                    if (res.success) {
+
+                        showToast(res.message);
+
+                        const row = btn.closest("tr");
+
+                        // 1️⃣ ĐỔI TEXT TRẠNG THÁI
+                        if (newStatus === 0) {
+                            row.find("td:eq(7)").html(
+                                '<span style="color:darkred">TẠM NGƯNG</span>'
+                            );
+                        } else {
+                            row.find("td:eq(7)").html(
+                                '<span style="color:#009688">HOẠT ĐỘNG</span>'
+                            );
+                        }
+
+                        // 2️⃣ ĐỔI ICON + CLASS
+                        if (newStatus === 0) {
+                            btn
+                                .removeClass("btn-delete")
+                                .addClass("btn-activate")
+                                .attr("title", "Kích hoạt lại")
+                                .html('<i class="md-icon material-icons uk-text-success">replay</i>');
+                        } else {
+                            btn
+                                .removeClass("btn-activate")
+                                .addClass("btn-delete")
+                                .attr("title", "Tạm ngưng")
+                                .html('<i class="md-icon material-icons uk-text-danger">delete</i>');
+                        }
+
+                    } else {
+                        showToast(res.message, false);
+                    }
+                },
+                error: function () {
+                    showToast("Có lỗi xảy ra.", false);
+                }
+            });
+        });
+    });
+</script>

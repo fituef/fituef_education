@@ -1,0 +1,343 @@
+﻿@model IEnumerable<DMSFITUEF.Models.PhuTrachMoiGiang>
+
+@{
+    ViewBag.Title = "PHỤ TRÁCH MỜI GIẢNG";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var dotList = ViewBag.DotMoiGiangList as List<DMSFITUEF.Models.moigiang.DotMoiGiang>;
+    var nganhList = ViewBag.NganhList as List<DMSFITUEF.Models.Academic.Nganh>;
+
+    int currentPage = ViewBag.Page ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    int pageSize = ViewBag.PageSize ?? 5;
+    int stt = ((currentPage - 1) * pageSize);
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .btn, .form-control, textarea {
+        border-radius: 0 !important;
+    }
+
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+        }
+
+    .filter-box {
+        border: 1px solid #dee2e6;
+        background: #fafafa;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    .success-box {
+        font-weight: 600;
+        border-left: 5px solid #28a745;
+        background-color: #d4edda;
+        color: #155724;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+
+    .error-box {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+
+    .status-active {
+        display: inline-block;
+        background: #d4edda;
+        color: #155724;
+        padding: 5px 10px;
+        font-size: 13px;
+        font-weight: 600;
+        min-width: 120px;
+        text-align: center;
+    }
+
+    .status-inactive {
+        display: inline-block;
+        background: #e2e3e5;
+        color: #383d41;
+        padding: 5px 10px;
+        font-size: 13px;
+        font-weight: 600;
+        min-width: 120px;
+        text-align: center;
+    }
+
+    .empty-data {
+        text-align: center;
+        color: #777;
+        font-style: italic;
+    }
+
+    .pagination {
+        margin-top: 15px;
+        justify-content: center;
+    }
+
+        .pagination .page-link {
+            color: #009688;
+            min-width: 38px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #009688;
+            border-color: #009688;
+            color: white;
+        }
+</style>
+
+<div class="uk-grid" style="margin-top:10px">
+    <div class="uk-width-1-1">
+        <div class="md-card">
+
+            <div class="md-card-toolbar">
+                <div class="md-card-toolbar-actions">
+                    <a href="/quan-tri/phu-trach-moi-giang/them-moi" title="Thêm phụ trách mời giảng">
+                        <i class="md-icon material-icons uk-text-success"></i>
+                    </a>
+                </div>
+
+                <h3 class="md-card-toolbar-heading-text">
+                    PHỤ TRÁCH MỜI GIẢNG
+                </h3>
+            </div>
+
+            <div class="md-card-content">
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="success-box">@TempData["Success"]</div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="error-box">@TempData["Error"]</div>
+                }
+
+                <div class="filter-box">
+                    <form method="get" action="/quan-tri/phu-trach-moi-giang">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label>Đợt mời giảng</label>
+                                <select name="dotMoiGiangId" class="form-control">
+                                    <option value="">-- Tất cả đợt --</option>
+                                    @if (dotList != null)
+                                    {
+                                        foreach (var dot in dotList)
+                                        {
+                                            <option value="@dot.Id" selected="@(ViewBag.DotMoiGiangId == dot.Id)">
+                                                @dot.TenDot
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label>Ngành</label>
+                                <select name="maNganh" class="form-control">
+                                    <option value="">-- Tất cả ngành --</option>
+                                    @if (nganhList != null)
+                                    {
+                                        foreach (var n in nganhList)
+                                        {
+                                            <option value="@n.MaNganh" selected="@(ViewBag.MaNganh == n.MaNganh)">
+                                                @n.TenNganh
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label>Từ khóa</label>
+                                <input type="text"
+                                       name="keyword"
+                                       value="@ViewBag.Keyword"
+                                       class="form-control"
+                                       placeholder="Tìm giảng viên, ngành, đợt..." />
+                            </div>
+
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="submit" class="btn btn-primary mr-1">Lọc</button>
+                                <a href="/quan-tri/phu-trach-moi-giang" class="btn btn-secondary">Reset</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="uk-overflow-container">
+                    <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+                        <thead>
+                            <tr id="hdtb">
+                                <th style="text-align:center;width:60px">STT</th>
+                                <th>ĐỢT MỜI GIẢNG</th>
+                                <th>NGÀNH</th>
+                                <th>GIẢNG VIÊN PHỤ TRÁCH</th>
+                                <th style="text-align:center;width:150px">TRẠNG THÁI</th>
+                                <th style="text-align:center;width:110px">#</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var item in Model)
+                                {
+                                    stt++;
+
+                                    <tr>
+                                        <td style="text-align:center">@stt</td>
+
+                                        <td>@item.DotMoiGiang?.TenDot</td>
+
+                                        <td>@item.Nganh?.TenNganh</td>
+
+                                        <td>
+                                            <strong>@item.GiangVienPhuTrach?.HoTen</strong><br />
+                                            <small class="text-muted">@item.MaGVPhuTrach</small>
+                                        </td>
+
+                                        <td style="text-align:center">
+                                            @if (item.IsActive)
+                                            {
+                                                <span class="status-active">Đang phụ trách</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="status-inactive">Ngưng phụ trách</span>
+                                            }
+                                        </td>
+
+                                        <td style="text-align:center">
+                                            <a href="/quan-tri/phu-trach-moi-giang/cap-nhat/@item.Id" title="Cập nhật">
+                                                <i class="md-icon material-icons uk-text-warning"></i>
+                                            </a>
+
+                                            @if (item.IsActive)
+                                            {
+                                                <form method="post"
+                                                      action="/quan-tri/phu-trach-moi-giang/xoa/@item.Id"
+                                                      style="display:inline"
+                                                      class="frm-delete">
+                                                    @Html.AntiForgeryToken()
+
+                                                    <button type="submit" class="btn btn-link p-0" title="Ngưng phụ trách">
+                                                        <i class="md-icon material-icons uk-text-danger"></i>
+                                                    </button>
+                                                </form>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="6" class="empty-data">
+                                        CHƯA CÓ DỮ LIỆU PHỤ TRÁCH MỜI GIẢNG
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @if (totalPages > 1)
+                {
+                    <nav>
+                        <ul class="pagination">
+                            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                                <a class="page-link"
+                                   href="/quan-tri/phu-trach-moi-giang?page=1&dotMoiGiangId=@ViewBag.DotMoiGiangId&maNganh=@ViewBag.MaNganh&keyword=@ViewBag.Keyword">
+                                    «
+                                </a>
+                            </li>
+
+                            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                                <a class="page-link"
+                                   href="/quan-tri/phu-trach-moi-giang?page=@(currentPage - 1)&dotMoiGiangId=@ViewBag.DotMoiGiangId&maNganh=@ViewBag.MaNganh&keyword=@ViewBag.Keyword">
+                                    ‹
+                                </a>
+                            </li>
+
+                            @for (int i = 1; i <= totalPages; i++)
+                            {
+                                <li class="page-item @(i == currentPage ? "active" : "")">
+                                    <a class="page-link"
+                                       href="/quan-tri/phu-trach-moi-giang?page=@i&dotMoiGiangId=@ViewBag.DotMoiGiangId&maNganh=@ViewBag.MaNganh&keyword=@ViewBag.Keyword">
+                                        @i
+                                    </a>
+                                </li>
+                            }
+
+                            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                                <a class="page-link"
+                                   href="/quan-tri/phu-trach-moi-giang?page=@(currentPage + 1)&dotMoiGiangId=@ViewBag.DotMoiGiangId&maNganh=@ViewBag.MaNganh&keyword=@ViewBag.Keyword">
+                                    ›
+                                </a>
+                            </li>
+
+                            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                                <a class="page-link"
+                                   href="/quan-tri/phu-trach-moi-giang?page=@totalPages&dotMoiGiangId=@ViewBag.DotMoiGiangId&maNganh=@ViewBag.MaNganh&keyword=@ViewBag.Keyword">
+                                    »
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $('.frm-delete').on('submit', function (e) {
+            e.preventDefault();
+
+            var form = this;
+
+            Swal.fire({
+                title: 'Xác nhận ngưng phụ trách?',
+                text: 'Người phụ trách này sẽ không còn được phân công xử lý đề xuất của ngành trong đợt này.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#009688',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Đồng ý',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+            });
+        });
+    </script>
+}

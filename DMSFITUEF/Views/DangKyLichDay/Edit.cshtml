@@ -1,0 +1,99 @@
+﻿@model DMSFITUEF.Models.moigiang.DangKyLichDay
+
+@{
+    ViewBag.Title = "CẬP NHẬT ĐĂNG KÝ LỊCH DẠY";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn, textarea {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        CẬP NHẬT ĐĂNG KÝ LỊCH DẠY
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto !important">
+                    <form action="/DangKyLichDay/Edit/@Model.Id" method="post" id="DKLD">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.Id)
+
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger validation-summary">
+                                <strong>Không thể lưu dữ liệu:</strong>
+                                @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                            </div>
+                        }
+
+                        <div class="form-group">
+                            <label>GIẢNG VIÊN</label>
+                            @Html.DropDownListFor(m => m.MaGV, ViewBag.GiangVienList as SelectList, "-- Chọn giảng viên --", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.MaGV, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>HỌC KỲ</label>
+                            @Html.DropDownListFor(m => m.MaHocKy, ViewBag.HocKyList as SelectList, "-- Chọn học kỳ --", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.MaHocKy, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>CẶP THỨ</label>
+                            @Html.DropDownListFor(m => m.CapThuId, ViewBag.CapThuList as SelectList, "-- Chọn cặp thứ --", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.CapThuId, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>CA HỌC</label>
+                            @Html.DropDownListFor(m => m.CaHocId, ViewBag.CaHocList as SelectList, "-- Chọn ca học --", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.CaHocId, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>GHI CHÚ</label>
+                            @Html.TextAreaFor(m => m.GhiChu, new { @class = "form-control", @rows = "4" })
+                            @Html.ValidationMessageFor(m => m.GhiChu, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>TRẠNG THÁI</label>
+                            <select name="TrangThai" class="form-control">
+                                <option value="1" selected="@(Model.TrangThai==1)">Hoạt động</option>
+                                <option value="0" selected="@(Model.TrangThai==0)">Tạm ngưng</option>
+                            </select>
+                        </div>
+
+                        <div class="text-right">
+                            <button type="submit" class="btn btn-success">CẬP NHẬT</button>
+                            <a href="/DangKyLichDay" class="btn btn-primary">QUAY LẠI</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

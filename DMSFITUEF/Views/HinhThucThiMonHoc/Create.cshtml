@@ -1,0 +1,155 @@
+﻿@model DMSFITUEF.Models.exam.HinhThucThiMonHoc
+
+@{
+    ViewBag.Title = "THÊM CẤU HÌNH HÌNH THỨC THI";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .btn {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+    <h2 class="heading_b" style="text-align:center">
+        THÊM CẤU HÌNH HÌNH THỨC THI MÔN HỌC
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                  <div class="md-card-content" style="max-width:80%; margin:0 auto !important">
+                    <div class="modalForm">
+                        <form action="/HinhThucThiMonHoc/Create" method="post" id="MHF">
+                            @Html.AntiForgeryToken()
+
+                            @Html.ValidationSummary(true, "", new { @class = "validation-summary" })
+
+                            <!-- KHÓA HỌC -->
+                            <div class="form-group">
+                                <label>KHÓA HỌC</label>
+                                @Html.DropDownList("IdKhoaHoc",
+                                         (SelectList)ViewBag.KhoaHocList,
+                                         "-- Chọn khóa --",
+                                         new { @class = "form-control", id = "ddlKhoaHoc" })
+                            </div>
+
+                            <!-- MÔN -->
+                            <div class="form-group">
+                                <label>MÔN HỌC</label>
+                                <select name="MaMon" id="ddlMonHoc" class="form-control" required>
+                                    <option value="">-- Chọn môn --</option>
+                                </select>
+                            </div>
+
+                            <!-- LOẠI -->
+                            <div class="form-group">
+                                <label>LOẠI ĐÁNH GIÁ</label>
+                                <input type="text"
+                                       name="TenHinhThuc"
+                                       class="form-control"
+                                       placeholder="Ví dụ: Giữa kỳ" required />
+                            </div>
+
+                            <!-- HÌNH THỨC THI -->
+                            <div class="form-group">
+                                <label>HÌNH THỨC THI</label>
+                                @Html.DropDownList("MaHinhThucThi",
+                                         (SelectList)ViewBag.HinhThucList,
+                                         "-- Chọn hình thức --",
+                                         new { @class = "form-control" })
+                            </div>
+
+                            <!-- TRỌNG SỐ -->
+                            <div class="form-group">
+                                <label>TRỌNG SỐ (%)</label>
+                                <input type="number"
+                                       name="TrongSo"
+                                       class="form-control"
+                                       min="5"
+                                       step="5"
+                                       value="5"
+                                       required />
+                            </div>
+
+                            <!-- TRẠNG THÁI -->
+                            <div class="form-group">
+                                <label>TRẠNG THÁI</label>
+                                <select name="TrangThai" class="form-control">
+                                    <option value="1">Hoạt động</option>
+                                    <option value="0">Tạm ngưng</option>
+                                </select>
+                            </div>
+
+                            <div class="uk-modal-footer uk-text-right" style="max-width:100%; margin:0 auto !important; background:none; border:none">
+                                <button type="button" class="btn btn-success" id="btnSave">
+                                    LƯU
+                                </button>
+                                <a href="/HinhThucThiMonHoc" class="btn btn-primary">QUAY LẠI</a>
+                            </div>
+
+                        </form>
+
+                      </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    $("#btnSave").click(function () {
+
+        Swal.fire({
+            title: "Xác nhận",
+            text: "Lưu cấu hình?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Lưu"
+        }).then((r) => {
+            if (r.isConfirmed) {
+                $("#MHF").submit();
+            }
+        });
+
+    });
+</script>
+
+<script>
+    $("#ddlKhoaHoc").change(function () {
+
+        let id = $(this).val();
+
+        $("#ddlMonHoc").empty();
+        $("#ddlMonHoc").append('<option value="">-- Chọn môn --</option>');
+
+        if (id === "") return;
+
+        $.get("/HinhThucThiMonHoc/GetMonByKhoaForCreate", { idKhoaHoc: id }, function (data) {
+
+            $.each(data, function (i, item) {
+                $("#ddlMonHoc").append(
+                    `<option value="${item.maMon}">${item.tenMon}</option>`
+                );
+            });
+
+        });
+
+    });
+</script>

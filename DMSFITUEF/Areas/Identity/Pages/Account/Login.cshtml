@@ -1,0 +1,269 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "ĐĂNG NHẬP HỆ THỐNG";
+    Layout = "~/Views/Shared/_Layout_Login.cshtml";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #004aad, #0077c8);
+    }
+
+    .fit-login-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+    }
+
+    .fit-login-box {
+        width: 900px;
+        min-height: 520px;
+        background: #fff;
+        display: flex;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    }
+
+    .fit-login-left {
+        width: 45%;
+        background: #f5f8ff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        text-align: center;
+        border-right: 1px solid #e5e5e5;
+    }
+
+        .fit-login-left img {
+            width: 230px;
+            margin-bottom: 25px;
+        }
+
+        .fit-login-left h2 {
+            color: #005baa;
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .fit-login-left p {
+            color: #555;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+    .fit-login-right {
+        width: 55%;
+        padding: 55px 60px;
+    }
+
+        .fit-login-right h3 {
+            margin: 0 0 10px;
+            color: #005baa;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+    .fit-subtitle {
+        color: #777;
+        margin-bottom: 30px;
+        font-size: 14px;
+    }
+
+    .form-group-login {
+        margin-bottom: 20px;
+    }
+
+        .form-group-login label {
+            display: block;
+            margin-bottom: 7px;
+            color: #333;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group-login input {
+            width: 100%;
+            height: 44px;
+            border: 1px solid #ccc;
+            padding: 0 12px;
+            font-size: 14px;
+            border-radius: 0;
+            outline: none;
+        }
+
+            .form-group-login input:focus {
+                border-color: #005baa;
+                box-shadow: none;
+            }
+
+    .fit-login-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+        .fit-login-options label {
+            font-weight: normal;
+            margin-bottom: 0;
+        }
+
+    .btn-fit-login {
+        width: 100%;
+        height: 45px;
+        background: #005baa;
+        color: #fff;
+        border: none;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        text-transform: uppercase;
+        border-radius: 0;
+    }
+
+        .btn-fit-login:hover {
+            background: #004080;
+            color: #fff;
+        }
+
+    .fit-forgot-link {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #005baa;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .fit-footer-text {
+        margin-top: 25px;
+        text-align: center;
+        font-size: 13px;
+        color: #777;
+    }
+
+    .validation-summary-errors {
+        border-left: 5px solid #dc3545;
+        background: #f8d7da;
+        padding: 10px 15px;
+        margin-bottom: 20px;
+        color: #721c24;
+    }
+
+    @@media (max-width: 768px) {
+        .fit-login-box {
+            width: 100%;
+            flex-direction: column;
+        }
+
+        .fit-login-left,
+        .fit-login-right {
+            width: 100%;
+        }
+
+        .fit-login-right {
+            padding: 35px 25px;
+        }
+    }
+
+    .fit-logo-circle {
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: #ffffff;
+        padding: 6px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        border: 4px solid rgba(255,255,255,0.7);
+    }
+
+        .fit-logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+</style>
+
+<div id="page_content">
+    <div class="fit-login-wrapper">
+        <div class="fit-login-box">
+
+            <div class="fit-login-left">
+                <img class="fit-logo-circle" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUT1Urvzd2XGYfZl_C_r5umHAbiXctdYgcmw&s" alt="FIT UEF Logo" />
+
+                <h2>FIT UEF</h2>
+                <p>Faculty of Information Technology</p>
+            </div>
+
+            <div class="fit-login-right">
+                <form id="account" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <h3 style="text-align:center">ĐĂNG NHẬP HỆ THỐNG</h3>
+                    <div style="text-align:center" class="fit-subtitle">
+                        Vui lòng nhập tài khoản để tiếp tục
+                    </div>
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                    <div class="form-group-login">
+                        <label asp-for="Input.Email">Email</label>
+                        <input asp-for="Input.Email"
+                               class="form-control"
+                               autocomplete="username"
+                               aria-required="true"
+                               placeholder="name@example.com" />
+                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group-login">
+                        <label asp-for="Input.Password">Mật khẩu</label>
+                        <input asp-for="Input.Password"
+                               class="form-control"
+                               autocomplete="current-password"
+                               aria-required="true"
+                               placeholder="Nhập mật khẩu" />
+                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="fit-login-options">
+                        <label asp-for="Input.RememberMe">
+                            <input class="form-check-input" asp-for="Input.RememberMe" />
+                            @Html.DisplayNameFor(m => m.Input.RememberMe)
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-fit-login">
+                        Đăng nhập
+                    </button>
+
+                    <a id="forgot-password"
+                       asp-page="./ForgotPassword"
+                       class="fit-forgot-link">
+                        Quên mật khẩu?
+                    </a>
+
+                    <div class="fit-footer-text">
+                        © 2026 Faculty of Information Technology - UEF
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

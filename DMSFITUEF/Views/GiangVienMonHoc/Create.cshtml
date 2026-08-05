@@ -1,0 +1,208 @@
+﻿@model DMSFITUEF.Models.GiangVienClient.GiangVienMonHoc
+
+@{
+    ViewBag.Title = "THÊM MỚI GIẢNG VIÊN - MÔN HỌC";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    string selectedMaGV = ViewBag.SelectedMaGV ?? "";
+    string selectedMaNganh = ViewBag.SelectedMaNganh ?? "";
+}
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+<style>
+    .select2-container--default .select2-selection--single .select2-selection__placeholder {
+        color: black !important;
+    }
+
+    .select2-container--default .select2-selection--single {
+        border: 1px solid #aaa;
+        border-radius: 0px !important;
+    }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 38px !important;
+        }
+
+    .select2-container .select2-selection--single {
+        height: 38px !important;
+    }
+</style>
+<div id="page_content">
+    <br />
+    <h2 class="heading_b" style="text-align:center">THÊM MỚI GIẢNG VIÊN - MÔN HỌC</h2>
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto !important">
+                    <form action="/GiangVienMonHoc/Create" method="post" id="MHF">
+                        @Html.AntiForgeryToken()
+
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger">
+                                @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                            </div>
+                        }
+                        <div class="form-group">
+                            <label>GIẢNG VIÊN</label>
+                            @Html.DropDownListFor(m => m.MaGV, ViewBag.GiangVienList as SelectList, "-- Chọn giảng viên --", new { @class = "form-control select2", @id = "MaGV" })
+                        </div>
+                        <div class="form-group">
+                            <label>NGÀNH</label>
+                            @Html.DropDownList(
+                                     "MaNganh",
+                                     ViewBag.NganhList as SelectList,
+                                     "-- Chọn ngành --",
+                                     new
+                                     {
+                                         @class = "form-control select2",
+                                         @id = "MaNganh"
+                                     })
+                        </div>
+
+                        <div class="form-group">
+                            <label>MÔN HỌC</label>
+                            @Html.DropDownListFor(m => m.MaMon, ViewBag.MonHocList as SelectList, "-- Chọn môn học --", new { @class = "form-control select2", @id = "MaMon" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>TRẠNG THÁI</label>
+                            <select name="TrangThai" class="form-control">
+                                <option value="1" selected>Hoạt động</option>
+                                <option value="0">Tạm ngưng</option>
+                            </select>
+                        </div>
+
+                        <div class="text-right">
+                            <button type="button" id="btnConfirmCreate" class="btn btn-success">LƯU MỚI</button>
+                            <a href="/GiangVienMonHoc" class="btn btn-primary">QUAY LẠI</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        function loadNganhByGiangVien(selectedValue = null) {
+            let maGV = $("#MaGV").val();
+            let ddl = $("#MaNganh");
+            ddl.empty();
+            ddl.append('<option value="">-- Chọn ngành --</option>');
+            $("#MaMon").empty().append('<option value="">-- Chọn môn học --</option>');
+
+            if (!maGV) return;
+
+            $.get('/GiangVienMonHoc/GetNganhByGiangVien', { maGV: maGV }, function (res) {
+                $.each(res, function (index, item) {
+                    if (selectedValue && selectedValue === item.value)
+                        ddl.append('<option value="' + item.value + '" selected>' + item.text + '</option>');
+                    else
+                        ddl.append('<option value="' + item.value + '">' + item.text + '</option>');
+                });
+            });
+        }
+
+        function loadMonHocByNganh(selectedValue = null) {
+            let maNganh = $("#MaNganh").val();
+            let ddl = $("#MaMon");
+            ddl.empty();
+            ddl.append('<option value="">-- Chọn môn học --</option>');
+
+            if (!maNganh) return;
+
+            $.get('/GiangVienMonHoc/GetMonHocByNganh', { maNganh: maNganh }, function (res) {
+                $.each(res, function (index, item) {
+                    if (selectedValue && selectedValue === item.value)
+                        ddl.append('<option value="' + item.value + '" selected>' + item.text + '</option>');
+                    else
+                        ddl.append('<option value="' + item.value + '">' + item.text + '</option>');
+                });
+            });
+        }
+
+        $(document).ready(function () {
+            const selectedMaGV = "@selectedMaGV";
+            const selectedMaNganh = "@selectedMaNganh";
+            const selectedMaMon = "@Model.MaMon";
+
+            if (selectedMaGV !== "") {
+                $("#MaGV").val(selectedMaGV);
+                loadNganhByGiangVien(selectedMaNganh);
+
+                if (selectedMaNganh !== "") {
+                    setTimeout(function () {
+                        $("#MaNganh").val(selectedMaNganh);
+                        loadMonHocByNganh(selectedMaMon);
+                    }, 300);
+                }
+            }
+
+            $("#btnConfirmCreate").on("click", function () {
+                Swal.fire({
+                    title: "Xác nhận thêm mới",
+                    text: "Bạn có chắc chắn muốn thực hiện không?",
+                    icon: "question",
+                    showCancelButton: true,
+                    confirmButtonText: "Xác nhận",
+                    cancelButtonText: "Hủy",
+                    confirmButtonColor: "#009688",
+                    cancelButtonColor: "#d33",
+                    heightAuto: false,
+                    scrollbarPadding: false
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $("#btnConfirmCreate")
+                            .prop("disabled", true)
+                            .text("ĐANG LƯU...");
+
+                        $("#MHF").submit();
+                    }
+                });
+            });
+
+        });
+
+        $("#MaGV").on("change", function () {
+            loadNganhByGiangVien();
+        });
+
+        $("#MaNganh").on("change", function () {
+            loadMonHocByNganh();
+        }); 
+            $(function () {
+                $('#MaNganh').select2({
+                    width: '100%',
+                    placeholder: "-- Chọn ngành --",
+                    allowClear: true
+                });
+            });
+    </script>
+     
+    <script>
+
+        
+
+        $(function () {
+            $('#MaMon').select2({
+                width: '100%',
+                placeholder: "-- Chọn môn --",
+                allowClear: true
+            });
+        });
+    </script>
+    <script>
+        $(function () {
+            $('#MaGV').select2({
+                width: '100%',
+                placeholder: "-- Chọn giảng viên --",
+                allowClear: true
+            });
+        });
+    </script>
+} 

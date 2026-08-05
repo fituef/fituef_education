@@ -1,0 +1,830 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\controllers\\accountclientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:controllers\\accountclientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\controllers\\giangviencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:controllers\\giangviencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\controllers\\clients\\giangvienscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:controllers\\clients\\giangvienscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\giangvientailieu\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\giangvientailieu\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\controllers\\clients\\giangvientailieucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:controllers\\clients\\giangvientailieucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\quantriphutrachmoigiang\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\quantriphutrachmoigiang\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\giangviennganh\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\giangviennganh\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\giangvienmonhoc\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\giangvienmonhoc\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\controllers\\moigiangs\\quantriphutrachmoigiangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:controllers\\moigiangs\\quantriphutrachmoigiangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\controllers\\giangvienmonhoccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:controllers\\giangvienmonhoccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\quantriphutrachmoigiang\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\quantriphutrachmoigiang\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\quantriphutrachmoigiang\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\quantriphutrachmoigiang\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\controllers\\clients\\giangviendexuatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:controllers\\clients\\giangviendexuatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\giangviendexuat\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\giangviendexuat\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\giangviendexuat\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\giangviendexuat\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\models\\giangvienclient\\giangviennganh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:models\\giangvienclient\\giangviennganh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\giangviendexuat\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\giangviendexuat\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\models\\giangvienclient\\dexuatgiangvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:models\\giangvienclient\\dexuatgiangvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\models\\phutrachmoigiang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:models\\phutrachmoigiang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\models\\giangvienclient\\danhmucdexuat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:models\\giangvienclient\\danhmucdexuat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\migrations\\20260623082658_updatedexuat3.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:migrations\\20260623082658_updatedexuat3.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\giangvienmonhoc\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\giangvienmonhoc\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\controllers\\clients\\giangviendkmondaycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:controllers\\clients\\giangviendkmondaycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\accountclient\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\accountclient\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\models\\viewmodels\\resetpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:models\\viewmodels\\resetpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\models\\emails\\mailtemaplate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:models\\emails\\mailtemaplate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\models\\emails\\passwordresettoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:models\\emails\\passwordresettoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\data\\helper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:data\\helper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\models\\emails\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:models\\emails\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\models\\emails\\iemailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:models\\emails\\iemailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\models\\emails\\emailsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:models\\emails\\emailsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\admin\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\admin\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\controllers\\moigiangs\\dotmoigiangscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:controllers\\moigiangs\\dotmoigiangscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\shared\\_layoutgiangvien.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\shared\\_layoutgiangvien.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\controllers\\plhd\\phuluchopdongcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:controllers\\plhd\\phuluchopdongcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\views\\home\\indexlanhdao.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:views\\home\\indexlanhdao.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\controllers\\importtkbmoigiangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:controllers\\importtkbmoigiangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\data\\tkbmoigiangrowdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:data\\tkbmoigiangrowdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\data\\rolehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:data\\rolehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\migrations\\20260620041612_inittokentable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:migrations\\20260620041612_inittokentable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\migrations\\20260623093502_updatedexuat5.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:migrations\\20260623093502_updatedexuat5.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|d:\\backup\\dao tao\\dao tao 2024-2025\\hk1\\nckh\\detainckh\\dmsfituef\\migrations\\20260623084800_createdexuatgiangvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FF1221F-A20D-4983-9A68-EC86774DAF49}|DMSFITUEF.csproj|solutionrelative:migrations\\20260623084800_createdexuatgiangvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 213,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "GiangVienDeXuatController.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\Clients\\GiangVienDeXuatController.cs",
+              "RelativeDocumentMoniker": "Controllers\\Clients\\GiangVienDeXuatController.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\Clients\\GiangVienDeXuatController.cs",
+              "RelativeToolTip": "Controllers\\Clients\\GiangVienDeXuatController.cs",
+              "ViewState": "AQIAAAYAAAAAAAAAAAAAAA0AAAAVAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T03:28:33.06Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\GiangVienDeXuat\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\GiangVienDeXuat\\Edit.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\GiangVienDeXuat\\Edit.cshtml",
+              "RelativeToolTip": "Views\\GiangVienDeXuat\\Edit.cshtml",
+              "ViewState": "AQIAAFEAAAAAAAAAAAAAAFIAAABMAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-23T04:53:40.053Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "QuanTriPhuTrachMoiGiangController.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\MoiGiangs\\QuanTriPhuTrachMoiGiangController.cs",
+              "RelativeDocumentMoniker": "Controllers\\MoiGiangs\\QuanTriPhuTrachMoiGiangController.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\MoiGiangs\\QuanTriPhuTrachMoiGiangController.cs",
+              "RelativeToolTip": "Controllers\\MoiGiangs\\QuanTriPhuTrachMoiGiangController.cs",
+              "ViewState": "AQIAAE4AAAAAAAAAAIAywFYAAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T15:33:27.831Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\GiangVienMonHoc\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\GiangVienMonHoc\\Index.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\GiangVienMonHoc\\Index.cshtml",
+              "RelativeToolTip": "Views\\GiangVienMonHoc\\Index.cshtml",
+              "ViewState": "AQIAAAkAAAAAAAAAAAAAABMAAAAMAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-23T15:57:26.313Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\QuanTriPhuTrachMoiGiang\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\QuanTriPhuTrachMoiGiang\\Create.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\QuanTriPhuTrachMoiGiang\\Create.cshtml",
+              "RelativeToolTip": "Views\\QuanTriPhuTrachMoiGiang\\Create.cshtml",
+              "ViewState": "AQIAADAAAAAAAAAAAAAAAEEAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-23T15:47:46.192Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AccountClientController.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\AccountClientController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountClientController.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\AccountClientController.cs",
+              "RelativeToolTip": "Controllers\\AccountClientController.cs",
+              "ViewState": "AQIAAF0AAAAAAAAAAAAIwAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-05T14:15:24.795Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GiangVienController.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\GiangVienController.cs",
+              "RelativeDocumentMoniker": "Controllers\\GiangVienController.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\GiangVienController.cs",
+              "RelativeToolTip": "Controllers\\GiangVienController.cs",
+              "ViewState": "AQIAACIAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-05T14:14:48.652Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\GiangVienTaiLieu\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\GiangVienTaiLieu\\Index.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\GiangVienTaiLieu\\Index.cshtml",
+              "RelativeToolTip": "Views\\GiangVienTaiLieu\\Index.cshtml",
+              "ViewState": "AQIAAFABAAAAAAAAAAAAAG4BAABlAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-24T07:23:35.172Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminController.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Controllers\\AdminController.cs",
+              "ViewState": "AQIAAKEBAAAAAAAAAAAhwKkBAAAbAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-20T03:26:31.449Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\GiangVienNganh\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\GiangVienNganh\\Create.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\GiangVienNganh\\Create.cshtml",
+              "RelativeToolTip": "Views\\GiangVienNganh\\Create.cshtml",
+              "ViewState": "AQIAACEAAAAAAAAAAAAAADMAAABHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-23T16:01:06.154Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "GiangVienMonHocController.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\GiangVienMonHocController.cs",
+              "RelativeDocumentMoniker": "Controllers\\GiangVienMonHocController.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\GiangVienMonHocController.cs",
+              "RelativeToolTip": "Controllers\\GiangVienMonHocController.cs",
+              "ViewState": "AQIAAGcAAAAAAAAAAAAuwHcAAAAPAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T15:57:16.012Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GiangViensController.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\Clients\\GiangViensController.cs",
+              "RelativeDocumentMoniker": "Controllers\\Clients\\GiangViensController.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\Clients\\GiangViensController.cs",
+              "RelativeToolTip": "Controllers\\Clients\\GiangViensController.cs",
+              "ViewState": "AQIAABYAAAAAAAAAAAAowAwAAAAoAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-19T10:28:57.417Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "GiangVienTaiLieuController.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\Clients\\GiangVienTaiLieuController.cs",
+              "RelativeDocumentMoniker": "Controllers\\Clients\\GiangVienTaiLieuController.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\Clients\\GiangVienTaiLieuController.cs",
+              "RelativeToolTip": "Controllers\\Clients\\GiangVienTaiLieuController.cs",
+              "ViewState": "AQIAADwBAAAAAAAAAAAAAFYBAABAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-24T07:21:57.95Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\QuanTriPhuTrachMoiGiang\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\QuanTriPhuTrachMoiGiang\\Edit.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\QuanTriPhuTrachMoiGiang\\Edit.cshtml",
+              "RelativeToolTip": "Views\\QuanTriPhuTrachMoiGiang\\Edit.cshtml",
+              "ViewState": "AQIAACQAAAAAAAAAAAAAAAAAAAAXAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-23T15:49:02.791Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\QuanTriPhuTrachMoiGiang\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\QuanTriPhuTrachMoiGiang\\Index.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\QuanTriPhuTrachMoiGiang\\Index.cshtml",
+              "RelativeToolTip": "Views\\QuanTriPhuTrachMoiGiang\\Index.cshtml",
+              "ViewState": "AQIAABUAAAAAAAAAAAAAAAcAAABHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-23T15:37:20.027Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "20260623093502_updatedexuat5.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Migrations\\20260623093502_updatedexuat5.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260623093502_updatedexuat5.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Migrations\\20260623093502_updatedexuat5.cs",
+              "RelativeToolTip": "Migrations\\20260623093502_updatedexuat5.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T09:35:04.746Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "20260623084800_CreateDeXuatGiangVien.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Migrations\\20260623084800_CreateDeXuatGiangVien.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260623084800_CreateDeXuatGiangVien.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Migrations\\20260623084800_CreateDeXuatGiangVien.cs",
+              "RelativeToolTip": "Migrations\\20260623084800_CreateDeXuatGiangVien.cs",
+              "ViewState": "AQIAAF4AAAAAAAAAAAAowJIAAAApAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T08:48:00.646Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "PhuTrachMoiGiang.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\PhuTrachMoiGiang.cs",
+              "RelativeDocumentMoniker": "Models\\PhuTrachMoiGiang.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\PhuTrachMoiGiang.cs",
+              "RelativeToolTip": "Models\\PhuTrachMoiGiang.cs",
+              "ViewState": "AQIAABkAAAAAAAAAAAAAACIAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T08:44:53.292Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "20260623082658_UpdateDeXuat3.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Migrations\\20260623082658_UpdateDeXuat3.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260623082658_UpdateDeXuat3.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Migrations\\20260623082658_UpdateDeXuat3.cs",
+              "RelativeToolTip": "Migrations\\20260623082658_UpdateDeXuat3.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAGQAAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T08:26:58.518Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "GiangVienNganh.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\GiangVienClient\\GiangVienNganh.cs",
+              "RelativeDocumentMoniker": "Models\\GiangVienClient\\GiangVienNganh.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\GiangVienClient\\GiangVienNganh.cs",
+              "RelativeToolTip": "Models\\GiangVienClient\\GiangVienNganh.cs",
+              "ViewState": "AQIAAAYAAAAAAAAAAAAAABEAAAAZAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T07:22:46.471Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\GiangVienMonHoc\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\GiangVienMonHoc\\Edit.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\GiangVienMonHoc\\Edit.cshtml",
+              "RelativeToolTip": "Views\\GiangVienMonHoc\\Edit.cshtml",
+              "ViewState": "AQIAAFEAAAAAAAAAAAAAAGUAAABxAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-23T05:14:38.794Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\GiangVienDeXuat\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\GiangVienDeXuat\\Details.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\GiangVienDeXuat\\Details.cshtml",
+              "RelativeToolTip": "Views\\GiangVienDeXuat\\Details.cshtml",
+              "ViewState": "AQIAAJcBAAAAAAAAAAAIwKgBAAAoAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-23T04:12:36.162Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\GiangVienDeXuat\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\GiangVienDeXuat\\Index.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\GiangVienDeXuat\\Index.cshtml",
+              "RelativeToolTip": "Views\\GiangVienDeXuat\\Index.cshtml",
+              "ViewState": "AQIAANsAAAAAAAAAAAAwwOsAAAAaAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-23T03:31:51.107Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "DeXuatGiangVien.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\GiangVienClient\\DeXuatGiangVien.cs",
+              "RelativeDocumentMoniker": "Models\\GiangVienClient\\DeXuatGiangVien.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\GiangVienClient\\DeXuatGiangVien.cs",
+              "RelativeToolTip": "Models\\GiangVienClient\\DeXuatGiangVien.cs",
+              "ViewState": "AQIAAEQAAAAAAAAAAAAIwFMAAAAhAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T03:22:50.802Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DanhMucDeXuat.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\GiangVienClient\\DanhMucDeXuat.cs",
+              "RelativeDocumentMoniker": "Models\\GiangVienClient\\DanhMucDeXuat.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\GiangVienClient\\DanhMucDeXuat.cs",
+              "RelativeToolTip": "Models\\GiangVienClient\\DanhMucDeXuat.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAUAAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T03:18:52.582Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ResetPassword.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\AccountClient\\ResetPassword.cshtml",
+              "RelativeDocumentMoniker": "Views\\AccountClient\\ResetPassword.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\AccountClient\\ResetPassword.cshtml",
+              "RelativeToolTip": "Views\\AccountClient\\ResetPassword.cshtml",
+              "ViewState": "AQIAAEcAAAAAAAAAAAAswDMAAABGAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-20T04:32:48.499Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ResetPasswordViewModel.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\ViewModels\\ResetPasswordViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\ViewModels\\ResetPasswordViewModel.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\ViewModels\\ResetPasswordViewModel.cs",
+              "RelativeToolTip": "Models\\ViewModels\\ResetPasswordViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAuwAQAAAARAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-20T04:23:03.358Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "20260620041612_initTokenTable.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Migrations\\20260620041612_initTokenTable.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260620041612_initTokenTable.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Migrations\\20260620041612_initTokenTable.cs",
+              "RelativeToolTip": "Migrations\\20260620041612_initTokenTable.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAcAAAAWAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-20T04:16:13.554Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
+              "ViewState": "AQIAADUAAAAAAAAAAEBAwEAAAAAeAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-20T04:05:22.151Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Helper.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Data\\Helper.cs",
+              "RelativeDocumentMoniker": "Data\\Helper.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Data\\Helper.cs",
+              "RelativeToolTip": "Data\\Helper.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAACgAAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-20T04:03:46.415Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "PasswordResetToken.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\Emails\\PasswordResetToken.cs",
+              "RelativeDocumentMoniker": "Models\\Emails\\PasswordResetToken.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\Emails\\PasswordResetToken.cs",
+              "RelativeToolTip": "Models\\Emails\\PasswordResetToken.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAQAAAAjAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-20T04:03:16.789Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "MailTemaplate.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\Emails\\MailTemaplate.cs",
+              "RelativeDocumentMoniker": "Models\\Emails\\MailTemaplate.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\Emails\\MailTemaplate.cs",
+              "RelativeToolTip": "Models\\Emails\\MailTemaplate.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAIAAAAeAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-20T04:00:09.286Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AQIAABMAAAAAAAAAAAAAACMAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-20T03:52:44.052Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "EmailService.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\Emails\\EmailService.cs",
+              "RelativeDocumentMoniker": "Models\\Emails\\EmailService.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\Emails\\EmailService.cs",
+              "RelativeToolTip": "Models\\Emails\\EmailService.cs",
+              "ViewState": "AQIAAC8AAAAAAAAAAAAAAAMAAAAOAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-20T03:51:51.974Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "IEmailService.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\Emails\\IEmailService.cs",
+              "RelativeDocumentMoniker": "Models\\Emails\\IEmailService.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\Emails\\IEmailService.cs",
+              "RelativeToolTip": "Models\\Emails\\IEmailService.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAUAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-20T03:51:29.357Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "EmailSettings.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\Emails\\EmailSettings.cs",
+              "RelativeDocumentMoniker": "Models\\Emails\\EmailSettings.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Models\\Emails\\EmailSettings.cs",
+              "RelativeToolTip": "Models\\Emails\\EmailSettings.cs",
+              "ViewState": "AQIAAAYAAAAAAAAAAAAywAsAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-20T03:50:55.975Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AQIAAAEAAAAAAAAAAAAmwBIAAAADAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-06-20T03:34:44.869Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "ResetPassword.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\Admin\\ResetPassword.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\ResetPassword.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\Admin\\ResetPassword.cshtml",
+              "RelativeToolTip": "Views\\Admin\\ResetPassword.cshtml",
+              "ViewState": "AQIAABsAAAAAAAAAAAAAACQAAABCAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-20T03:33:14.725Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\Admin\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Index.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\Admin\\Index.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Index.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAPYAAAA5AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-20T03:32:51.05Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AQIAAG4BAAAAAAAAAAAxwIMBAAAUAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-19T10:54:09.562Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "ImportTKBMoiGiangController.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\ImportTKBMoiGiangController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ImportTKBMoiGiangController.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\ImportTKBMoiGiangController.cs",
+              "RelativeToolTip": "Controllers\\ImportTKBMoiGiangController.cs",
+              "ViewState": "AQIAAEcEAAAAAAAAAAAuwEwEAAAMAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-19T10:23:37.016Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "PhuLucHopDongController.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\PLHD\\PhuLucHopDongController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PLHD\\PhuLucHopDongController.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\PLHD\\PhuLucHopDongController.cs",
+              "RelativeToolTip": "Controllers\\PLHD\\PhuLucHopDongController.cs",
+              "ViewState": "AQIAAMgAAAAAAAAAAAAmwNwAAAAiAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-19T10:22:49.553Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "GiangVienDKMonDayController.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\Clients\\GiangVienDKMonDayController.cs",
+              "RelativeDocumentMoniker": "Controllers\\Clients\\GiangVienDKMonDayController.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\Clients\\GiangVienDKMonDayController.cs",
+              "RelativeToolTip": "Controllers\\Clients\\GiangVienDKMonDayController.cs",
+              "ViewState": "AQIAAAoAAAAAAAAAAAAswBkAAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-19T10:22:49.577Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "DotMoiGiangsController.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\MoiGiangs\\DotMoiGiangsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\MoiGiangs\\DotMoiGiangsController.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\MoiGiangs\\DotMoiGiangsController.cs",
+              "RelativeToolTip": "Controllers\\MoiGiangs\\DotMoiGiangsController.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAABSAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-19T10:22:38.068Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "TKBMoiGiangRowDto.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Data\\TKBMoiGiangRowDto.cs",
+              "RelativeDocumentMoniker": "Data\\TKBMoiGiangRowDto.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Data\\TKBMoiGiangRowDto.cs",
+              "RelativeToolTip": "Data\\TKBMoiGiangRowDto.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-19T10:22:31.122Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AQIAAFoAAAAAAAAAAAAIwGcAAAAeAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-19T10:09:16.063Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "IndexLanhDao.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\Home\\IndexLanhDao.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\IndexLanhDao.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\Home\\IndexLanhDao.cshtml",
+              "RelativeToolTip": "Views\\Home\\IndexLanhDao.cshtml",
+              "ViewState": "AQIAAH8BAAAAAAAAAAAwwJsBAABEAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-19T09:52:00.105Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "RoleHelper.cs",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Data\\RoleHelper.cs",
+              "RelativeDocumentMoniker": "Data\\RoleHelper.cs",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Data\\RoleHelper.cs",
+              "RelativeToolTip": "Data\\RoleHelper.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAEIAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-19T09:49:17.513Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AQIAAKgAAAAAAAAAAAAAALQAAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-19T09:46:57.44Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "_LayoutGiangVien.cshtml",
+              "DocumentMoniker": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\Shared\\_LayoutGiangVien.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_LayoutGiangVien.cshtml",
+              "ToolTip": "D:\\backup\\DAO TAO\\DAO TAO 2024-2025\\HK1\\NCKH\\DETAINCKH\\DMSFITUEF\\Views\\Shared\\_LayoutGiangVien.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_LayoutGiangVien.cshtml",
+              "ViewState": "AQIAACAAAAAAAAAAAAAxwPEAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-19T09:42:00.715Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

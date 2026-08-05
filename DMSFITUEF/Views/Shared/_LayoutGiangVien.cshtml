@@ -1,0 +1,307 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="msapplication-tap-highlight" content="no" />
+    <title>@ViewBag.Title</title>
+
+    <link rel="icon" type="image/png" href="/Content/img/favicon-16x16.png" sizes="16x16">
+    <link rel="icon" type="image/png" href="/Content/img/favicon-32x32.png" sizes="32x32">
+
+    <link rel="stylesheet" href="/Content/bower_components/kendo-ui/styles/kendo.common-material.min.css" />
+    <link rel="stylesheet" href="/Content/bower_components/kendo-ui/styles/kendo.material.min.css" />
+    <link rel="stylesheet" href="/Content/bower_components/uikit/css/uikit.almost-flat.min.css" media="all">
+    <link rel="stylesheet" href="/Content/icons/flags/flags.min.css" media="all">
+    <link rel="stylesheet" href="/Content/css/main.min.css" media="all">
+    <link href="/Content/css/UEFNotify.css" rel="stylesheet" />
+    <link href="/Content/css/StyleLoaderUEF.css" rel="stylesheet" />
+    <link href="/Content/datatable/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <link href="~/cssmobile.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+    <style>
+        html, body {
+            height: 100%;
+        }
+
+            body.sidebar_main_swipe {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+        .app-main-content {
+            flex: 1 0 auto;
+        }
+
+        textarea {
+            background: white;
+            resize: none !important;
+        }
+
+        input, select, button, .md-btn, .btn, textarea {
+            border-radius: 0 !important;
+        }
+
+        li {
+            border: 1px solid #bbb1b11f;
+        }
+
+        .md-card .md-card-toolbar-heading-text {
+            font-size: 20px !important;
+        }
+
+        .table td, .table th {
+            padding: 0.4rem !important;
+            vertical-align: middle !important;
+        }
+
+        .form-control:disabled, .form-control[readonly] {
+            background-color: #f7f7f7 !important;
+        }
+
+        .disabled {
+            pointer-events: none;
+            cursor: default;
+            color: gray;
+            text-decoration: none;
+        }
+
+        .app-footer {
+            margin-top: auto;
+            padding: 12px 20px;
+            background: #ffffff;
+            border-top: 1px solid #e0e0e0;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .app-footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu_section ul li.active_menu > a {
+            background: #e8f5f4;
+        }
+
+            .menu_section ul li.active_menu > a .menu_title {
+                color: #009688 !important;
+                font-weight: 700;
+            }
+
+        .lecturer-system-title {
+            margin-top: 8px;
+            margin-left: 36px;
+            font-weight: bold;
+            color: white;
+            font-size: 20px;
+        }
+
+        @@media (max-width: 960px) {
+            .app-footer {
+                margin-left: 0;
+                text-align: center;
+            }
+
+            .app-footer-content {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+    </style>
+</head>
+<body class="sidebar_main_swipe">
+    @{
+        var currentPath = Context.Request.Path.Value?.ToLower() ?? "";
+        Func<string, string> activeClass = (url) =>
+        currentPath.StartsWith(url.ToLower()) ? "active_menu" : "";
+    }
+
+    <header id="header_main">
+        <div class="header_main_content">
+            <nav class="uk-navbar">
+                <a href="#" id="sidebar_main_toggle" class="sSwitch sSwitch_left">
+                    <span class="sSwitchIcon"></span>
+                </a>
+
+                <a href="#" id="sidebar_secondary_toggle" class="sSwitch sSwitch_right sidebar_secondary_check">
+                    <span class="sSwitchIcon"></span>
+                </a>
+
+                <div class="lecturer-system-title">
+                    HỆ THỐNG QUẢN LÝ GIẢNG DẠY GIẢNG VIÊN
+                </div>
+
+                <div class="uk-navbar-flip" style="margin-top:-40px">
+                    <ul class="uk-navbar-nav user_actions">
+                        <li data-uk-dropdown="{mode:'click',pos:'bottom-right'}">
+                            <a href="#" class="user_action_image">
+                                <img class="md-user-image" src="@User.FindFirst("Img")?.Value" alt="" />
+                            </a>
+                            <div class="uk-dropdown uk-dropdown-small" style="min-width:255px">
+                                <ul class="uk-nav js-uk-prevent">
+                                    <li>
+                                        <a href="#">
+                                            Xin chào! @User.FindFirst("FullName")?.Value 
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/Identity/Account/Logout">Thoát</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div> 
+    </header>
+
+    <aside id="sidebar_main">
+        <div class="sidebar_main_header" style="background:none; padding:2px; height:190px; text-align:center">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs2YSQkKUnRHnLz234Ebpfr6Abx9LyuLEZSGuk6g8J3-LkFlSNA_0I31kI&s=10" alt="UEF Logo" />
+        </div>
+
+        <div class="menu_section" style="margin-top:-20px">
+            <ul>
+                <li class="@activeClass("/")" title="Trang chủ">
+                    <a href="/" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/home.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title" style="color:#212121">TRANG CHỦ</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/giang-vien/dang-ky-mon-day")" title="Đăng ký môn giảng dạy">
+                    <a href="/giang-vien/dang-ky-mon-day/danh-sach" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/subject.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">ĐĂNG KÝ MÔN DẠY</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/giang-vien/dang-ky-lich-day")" title="Đăng ký lịch giảng dạy">
+                    <a href="/giang-vien/lich-dang-ky" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/hocky.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">ĐĂNG KÝ LỊCH DẠY</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/giang-vien/lich-su-giang-day")" title="Lịch sử giảng dạy">
+                    <a href="/giang-vien/lich-su-giang-day" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/report.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">LỊCH SỬ GIẢNG DẠY</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/giang-vien/lich-day-hien-tai")" title="Lịch dạy hiện tại">
+                    <a href="/giang-vien/lich-day" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/Education.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">LỊCH DẠY HIỆN TẠI</span>
+                    </a>
+                </li> 
+                <li class="@activeClass("/giang-vien/tai-lieu-hoc-tap")" title="Lịch dạy hiện tại">
+                    <a href="/giang-vien/tai-lieu-hoc-tap" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/book.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">TÀI LIỆU HỌC TẬP</span>
+                    </a>
+                </li>
+                <li class="@activeClass("/giang-vien/lich-day-hien-tai")" title="Lịch dạy hiện tại">
+                    <a href="/giang-vien/tai-lieu-hoc-tap" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/event.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">FEEDBACK</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <div class="app-main-content">
+        @RenderBody()
+    </div>
+
+    <footer class="app-footer">
+        <div class="app-footer-content">
+            <div>
+                <strong>KHOA CÔNG NGHỆ THÔNG TIN - UEF</strong>
+                <br />
+                Hệ thống quản lý giảng dạy giảng viên
+            </div>
+            <div>
+                © @DateTime.Now.Year - University of Economics and Finance
+            </div>
+        </div>
+    </footer>
+
+    <div class="uk-modal uk-modal-dialog-replace uk-open" id="loading" aria-hidden="false" style="display:block;">
+        <div class="custom-loader" style="margin:19% 45%;"></div>
+    </div>
+
+    <script src="/Content/js/ueffile.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#loading").hide();
+        });
+
+        function loadingform() {
+            $("#loading").show();
+        }
+
+        function unloadingform() {
+            $("#loading").hide();
+        }
+    </script>
+
+    <script>
+        WebFontConfig = {
+            google: {
+                families: [
+                    'Source+Code+Pro:400,700:latin',
+                    'Roboto:400,300,500,700,400italic:latin'
+                ]
+            }
+        };
+        (function () {
+            var wf = document.createElement('script');
+            wf.src = ('https:' == document.location.protocol ? 'https' : 'http') +
+                '://ajax.googleapis.com/ajax/libs/webfont/1/webfont.js';
+            wf.type = 'text/javascript';
+            wf.async = 'true';
+            var s = document.getElementsByTagName('script')[0];
+            s.parentNode.insertBefore(wf, s);
+        })();
+    </script>
+
+    <script src="/Content/js/common.min.js"></script>
+    <script src="/Content/js/uikit_custom.min.js"></script>
+    <script src="/Content/js/altair_admin_common.min.js"></script>
+    <script src="/Content/js/kendoui_custom.min.js"></script>
+
+    <script src="~/Content/datatable/js/jquery.dataTables.js"></script>
+    <script src="~/Content/datatable/js/jquery.dataTables.min.js"></script>
+
+    @RenderSection("DoanJS", required: false)
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,446 @@
+﻿@model IEnumerable<DMSFITUEF.Models.ViewModels.DangKyLichDayIndexViewModel>
+
+@{
+    ViewBag.Title = "ĐĂNG KÝ LỊCH DẠY CỦA TÔI";
+    Layout = "~/Views/Shared/_LayoutGiangVien.cshtml";
+
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int pageSize = ViewBag.PageSize ?? 10;
+    int totalRecord = ViewBag.TotalRecord ?? 0;
+    int totalPage = (int)Math.Ceiling((double)totalRecord / pageSize);
+    int stt = (currentPage - 1) * pageSize;
+
+    var dsHocKy = ViewBag.DSHocKy as List<DMSFITUEF.Models.Academic.HocKy>
+        ?? new List<DMSFITUEF.Models.Academic.HocKy>();
+
+    var dsCapThu = ViewBag.DSCapThu as List<DMSFITUEF.Models.moigiang.CapThu>
+        ?? new List<DMSFITUEF.Models.moigiang.CapThu>();
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+        }
+
+    .badge-ca {
+        background: #009688;
+        color: #fff;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-weight: 500;
+    }
+
+    .pagination {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .pagination li {
+            float: none !important;
+        }
+
+        .pagination .page-item {
+            margin: 0 3px;
+        }
+
+        .pagination .page-link {
+            all: unset !important;
+            display: inline-flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            min-width: 28px !important;
+            height: 36px !important;
+            padding: 0 8px !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            border-radius: 4px !important;
+            border: 1px solid #dee2e6 !important;
+            background-color: #fff !important;
+            color: #007bff !important;
+            cursor: pointer;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #009688 !important;
+            border-color: #009688 !important;
+            color: #fff !important;
+        }
+
+        .pagination .page-item.disabled .page-link {
+            color: #ccc !important;
+            pointer-events: none;
+            background-color: #f8f9fa !important;
+        }
+</style>
+
+<div id="page_content">
+
+    @Html.AntiForgeryToken()
+
+    <div class="uk-grid" style="margin-top:10px">
+        <div class="uk-width-1-1">
+
+            <div class="md-card">
+
+                <div class="md-card-toolbar">
+                    <div class="md-card-toolbar-actions">
+                        <a href="/DangKyLichDayGiangVien/Create">
+                            <i class="md-icon material-icons uk-text-success"></i>
+                        </a>
+                    </div>
+
+                    <h3 class="md-card-toolbar-heading-text">
+                        ĐĂNG KÝ LỊCH DẠY CỦA TÔI
+                    </h3>
+                </div>
+
+                <div class="md-card-content">
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">@TempData["Success"]</div>
+                    }
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger">@TempData["Error"]</div>
+                    }
+
+                    <div class="panel-heading clearfix" style="margin-top:-10px;margin-bottom:5px">
+                        <div class="input-group pull-right">
+
+                            <form class="form-inline" method="get" style="width:100%">
+
+                                <div class="form-group mr-2" style="width:25%">
+                                    <input class="form-control"
+                                           type="search"
+                                           name="TuKhoa"
+                                           value="@ViewBag.TuKhoa"
+                                           placeholder="Từ khóa, ghi chú..."
+                                           style="width:100%" />
+                                </div>
+
+                                <div class="form-group mr-2">
+                                    <select name="MaHocKy" id="FilterMaHocKy" class="form-control" style="max-width:220px !important">
+                                        <option value="">-- Học kỳ --</option>
+                                        @foreach (var hk in dsHocKy)
+                                        {
+                                            <option value="@hk.Id">@hk.TenHocKy - @hk.NamHoc</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="form-group mr-2">
+                                    <select name="CapThuId" id="FilterCapThuId" class="form-control">
+                                        <option value="">-- Thứ --</option>
+                                        @foreach (var thu in dsCapThu)
+                                        {
+                                            <option value="@thu.Id">@thu.TenCapThu</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-success mr-1">
+                                    TÌM KIẾM
+                                </button>
+
+                                <a href="/DangKyLichDayGiangVien" class="btn btn-warning">
+                                    TẤT CẢ
+                                </a>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                    <div class="uk-overflow-container">
+
+                        <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+                            <thead>
+                                <tr id="hdtb">
+                                    <th style="text-align:center; width:60px">STT</th>
+                                    <th style="width:130px">MÃ GIẢNG VIÊN</th>
+                                    <th>HỌ TÊN</th>
+                                    <th>HỌC KỲ</th>
+                                    <th style="text-align:center; width:120px">THỨ</th>
+                                    <th style="text-align:center; width:100px">SỐ CA</th>
+                                    <th style="text-align:center; width:90px">#</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        stt++;
+
+                                        <tr>
+                                            <td style="text-align:center">@stt</td>
+                                            <td>@item.MaGV</td>
+                                            <td>@item.HoTenGV</td>
+                                            <td>@item.TenHocKy</td>
+                                            <td style="text-align:center">@item.TenThu</td>
+                                            <td style="text-align:center">
+                                                <span class="badge-ca">@item.SoCa ca</span>
+                                            </td>
+                                            <td align="center">
+                                                <a href="javascript:void(0)"
+                                                   class="btn-view-ca"
+                                                   data-hocky="@item.MaHocKy"
+                                                   data-capthu="@item.CapThuId"
+                                                   title="Xem chi tiết ca">
+                                                    <i class="md-icon material-icons uk-text-primary">visibility</i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="7" style="text-align:center">KHÔNG CÓ DỮ LIỆU</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        <div class="pagination-container">
+                            @if (totalPage > 1)
+                            {
+                                int maxPagesToShow = 5;
+                                int startPage = Math.Max(1, currentPage - 2);
+                                int endPage = Math.Min(totalPage, startPage + maxPagesToShow - 1);
+
+                                if (endPage - startPage + 1 < maxPagesToShow)
+                                {
+                                    startPage = Math.Max(1, endPage - maxPagesToShow + 1);
+                                }
+
+                                <ul class="pagination justify-content-center">
+
+                                    <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                                        <a class="page-link"
+                                           href="@Url.Action("Index", new {
+                                               page = 1,
+                                               TuKhoa = ViewBag.TuKhoa,
+                                               MaHocKy = ViewBag.MaHocKy,
+                                               CapThuId = ViewBag.CapThuId
+                                           })">««</a>
+                                    </li>
+
+                                    <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                                        <a class="page-link"
+                                           href="@Url.Action("Index", new {
+                                               page = currentPage - 1,
+                                               TuKhoa = ViewBag.TuKhoa,
+                                               MaHocKy = ViewBag.MaHocKy,
+                                               CapThuId = ViewBag.CapThuId
+                                           })">«</a>
+                                    </li>
+
+                                    @for (int i = startPage; i <= endPage; i++)
+                                    {
+                                        <li class="page-item @(i == currentPage ? "active" : "")">
+                                            <a class="page-link"
+                                               href="@Url.Action("Index", new {
+                                                   page = i,
+                                                   TuKhoa = ViewBag.TuKhoa,
+                                                   MaHocKy = ViewBag.MaHocKy,
+                                                   CapThuId = ViewBag.CapThuId
+                                               })">@i</a>
+                                        </li>
+                                    }
+
+                                    <li class="page-item @(currentPage >= totalPage ? "disabled" : "")">
+                                        <a class="page-link"
+                                           href="@Url.Action("Index", new {
+                                               page = currentPage + 1,
+                                               TuKhoa = ViewBag.TuKhoa,
+                                               MaHocKy = ViewBag.MaHocKy,
+                                               CapThuId = ViewBag.CapThuId
+                                           })">»</a>
+                                    </li>
+
+                                    <li class="page-item @(currentPage >= totalPage ? "disabled" : "")">
+                                        <a class="page-link"
+                                           href="@Url.Action("Index", new {
+                                               page = totalPage,
+                                               TuKhoa = ViewBag.TuKhoa,
+                                               MaHocKy = ViewBag.MaHocKy,
+                                               CapThuId = ViewBag.CapThuId
+                                           })">»»</a>
+                                    </li>
+
+                                </ul>
+                            }
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div style="margin-top:30px"
+     class="modal fade"
+     id="modalChiTietCa"
+     tabindex="-1"
+     role="dialog"
+     aria-labelledby="modalChiTietCaLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg" role="document" style="max-width:950px;">
+        <div class="modal-content" style="border-radius:0">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalChiTietCaLabel">
+                    CHI TIẾT CA ĐĂNG KÝ LỊCH DẠY
+                </h5>
+
+                <button type="button" class="close btnCloseCa" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body" id="modalChiTietCaBody">
+                <div class="text-center p-4">Đang tải dữ liệu...</div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function escapeHtml(text) {
+        if (text === null || text === undefined) return "";
+        return text.toString()
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    $(document).ready(function () {
+        const maHocKy = "@ViewBag.MaHocKy";
+        const capThuId = "@ViewBag.CapThuId";
+
+        if (maHocKy !== "") {
+            $("#FilterMaHocKy").val(maHocKy);
+        }
+
+        if (capThuId !== "") {
+            $("#FilterCapThuId").val(capThuId);
+        }
+    });
+
+    $(document).on("click", ".btn-view-ca", function () {
+        const maHocKy = $(this).data("hocky");
+        const capThuId = $(this).data("capthu");
+
+        $("#modalChiTietCaBody").html('<div class="text-center p-4">Đang tải dữ liệu...</div>');
+        $("#modalChiTietCa").modal("show");
+
+        $.ajax({
+            url: "/giang-vien/lich-chi-tiet",
+            type: "GET",
+            data: {
+                maHocKy: maHocKy,
+                capThuId: capThuId
+            },
+            success: function (res) {
+                if (!res.success) {
+                    $("#modalChiTietCaBody").html(
+                        '<div class="alert alert-danger mb-0">' + escapeHtml(res.message) + '</div>'
+                    );
+                    return;
+                }
+
+                let html = '';
+
+                html += '<div class="mb-3">';
+                html += '<strong>Mã giảng viên:</strong> ' + escapeHtml(res.maGV) + '<br/>';
+                html += '<strong>Họ tên:</strong> ' + escapeHtml(res.hoTen) + '<br/>';
+                html += '<strong>Học kỳ:</strong> ' + escapeHtml(res.hocKy) + '<br/>';
+                html += '<strong>Thứ:</strong> ' + escapeHtml(res.thu);
+                html += '</div>';
+
+                html += '<div class="table-responsive">';
+                html += '<table class="table table-bordered table-hover">';
+                html += '<thead class="thead-light">';
+                html += '<tr>';
+                html += '<th style="width:60px;text-align:center">STT</th>';
+                html += '<th>Ca học</th>';
+                html += '<th>Giờ học</th>';
+                html += '<th>Ghi chú</th>';
+                html += '<th style="width:120px;text-align:center">Trạng thái</th>';
+                html += '<th style="width:70px;text-align:center">#</th>';
+                html += '</tr>';
+                html += '</thead>';
+                html += '<tbody>';
+
+                if (res.items && res.items.length > 0) {
+                    $.each(res.items, function (index, item) {
+                        html += '<tr>';
+                        html += '<td style="text-align:center">' + (index + 1) + '</td>';
+                        html += '<td>' + escapeHtml(item.caHoc) + '</td>';
+                        html += '<td>' + escapeHtml(item.gioHoc) + '</td>';
+                        html += '<td>' + escapeHtml(item.ghiChu) + '</td>';
+
+                        if (item.trangThai == 1) {
+                            html += '<td style="text-align:center"><span style="color:#009688">HOẠT ĐỘNG</span></td>';
+                        } else {
+                            html += '<td style="text-align:center"><span style="color:darkred">TẠM NGƯNG</span></td>';
+                        }
+
+                        html += '<td style="text-align:center">';
+                        html += '<a href="/DangKyLichDayGiangVien/Edit/' + item.id + '">';
+                        html += '<i class="sm-icon material-icons uk-text-success"></i>';
+                        html += '</a>';
+                        html += '</td>';
+
+                        html += '</tr>';
+                    });
+                } else {
+                    html += '<tr><td colspan="6" class="text-center">Không có dữ liệu chi tiết.</td></tr>';
+                }
+
+                html += '</tbody>';
+                html += '</table>';
+                html += '</div>';
+
+                $("#modalChiTietCaBody").html(html);
+            },
+            error: function () {
+                $("#modalChiTietCaBody").html(
+                    '<div class="alert alert-danger mb-0">Không thể tải chi tiết ca học.</div>'
+                );
+            }
+        });
+    });
+
+    $(document).on("click", ".btnCloseCa", function () {
+        $("#modalChiTietCa").modal("hide");
+        $("#modalChiTietCaBody").html('<div class="text-center p-4">Đang tải dữ liệu...</div>');
+    });
+</script>

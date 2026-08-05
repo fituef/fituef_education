@@ -1,0 +1,183 @@
+﻿@model DMSFITUEF.Models.Profile.GiangVien
+
+@{
+    ViewBag.Title = "THÊM MỚI GIẢNG VIÊN";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var hocViList = ViewBag.HocViList as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
+    var nganhList = ViewBag.NganhList as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
+    var nguoiDungList = ViewBag.NguoiDungList as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn, textarea {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        THÊM MỚI GIẢNG VIÊN
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:85%; margin:0 auto !important">
+                    <form action="/GiangVien/Create" method="post" enctype="multipart/form-data" id="GVF">
+                        @Html.AntiForgeryToken()
+
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger validation-summary">
+                                <strong>Không thể lưu dữ liệu:</strong>
+                                @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                            </div>
+                        }
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>MÃ GIẢNG VIÊN</label>
+                                @Html.TextBoxFor(m => m.MaGV, new { @class = "form-control", @required = "required" })
+                                @Html.ValidationMessageFor(m => m.MaGV, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>HỌ TÊN</label>
+                                @Html.TextBoxFor(m => m.HoTen, new { @class = "form-control", @required = "required" })
+                                @Html.ValidationMessageFor(m => m.HoTen, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>ẢNH CÁ NHÂN</label>
+                                <input type="file" name="HinhAnhFile" class="form-control" accept="image/*" />
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>CCCD</label>
+                                @Html.TextBoxFor(m => m.CCCD, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.CCCD, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>SỐ TÀI KHOẢN</label>
+                                @Html.TextBoxFor(m => m.SoTaiKhoan, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.SoTaiKhoan, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>TÊN NGÂN HÀNG</label>
+                                @Html.TextBoxFor(m => m.TenNganHang, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.TenNganHang, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>CHI NHÁNH</label>
+                                @Html.TextBoxFor(m => m.ChiNhanh, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.ChiNhanh, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>HỌC VỊ</label>
+                                @Html.DropDownListFor(
+                                         m => m.MaHocVi,
+                                         hocViList,
+                                         "-- Chọn học vị --",
+                                         new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.MaHocVi, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>CHUYÊN NGÀNH HỌC VỊ</label>
+                                @Html.TextBoxFor(m => m.ChuyenNganhHocVi, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.ChuyenNganhHocVi, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>NƠI ĐÀO TẠO</label>
+                                @Html.TextBoxFor(m => m.NoiDaoTao, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.NoiDaoTao, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>NĂM NHẬN</label>
+                                @Html.TextBoxFor(m => m.NamNhan, new
+                                    {
+                                        @class = "form-control",
+                                        @type = "number",
+                                        @min = "1900",
+                                        @max = "2100"
+                                    })
+                                @Html.ValidationMessageFor(m => m.NamNhan, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>MINH CHỨNG HỌC VỊ</label>
+                                <input type="file" name="FileMinhChungHocViFile" class="form-control" accept=".pdf,image/*" />
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>TÀI KHOẢN LIÊN KẾT</label>
+                                @Html.DropDownListFor(
+                                         m => m.UserId,
+                                         nguoiDungList,
+                                         "-- Chọn tài khoản --",
+                                         new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.UserId, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>NGÀNH</label>
+                                @Html.DropDownListFor(
+                                         m => m.NganhId,
+                                         nganhList,
+                                         "-- Chọn ngành --",
+                                         new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.NganhId, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>SỐ HỢP ĐỒNG</label>
+                                @Html.TextBoxFor(m => m.SoHopDong, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.SoHopDong, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-md-6 form-group">
+                                    <label asp-for="NgayKyHopDong">NGÀY KÝ HỢP ĐỒNG</label>
+                                    <input asp-for="NgayKyHopDong" class="form-control" type="date" />
+                                    <span asp-validation-for="NgayKyHopDong" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>TRẠNG THÁI</label>
+                                <select name="TrangThai" class="form-control">
+                                    <option value="1" selected>Hoạt động</option>
+                                    <option value="0">Tạm ngưng</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="text-right">
+                            <button type="submit" class="btn btn-success">LƯU MỚI</button>
+                            <a href="/GiangVien" class="btn btn-primary">QUAY LẠI</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

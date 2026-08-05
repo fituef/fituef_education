@@ -1,0 +1,125 @@
+﻿@model DMSFITUEF.Models.PhuTrachMoiGiang
+
+@{
+    ViewBag.Title = "CẬP NHẬT PHỤ TRÁCH MỜI GIẢNG";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .btn, .form-control, textarea {
+        border-radius: 0 !important;
+    }
+
+    .form-note {
+        border-left: 5px solid #ffc107;
+        background: #fff3cd;
+        color: #856404;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="uk-grid" style="margin-top:10px">
+    <div class="uk-width-1-1">
+        <div class="md-card">
+
+            <div class="md-card-toolbar">
+                <h3 class="md-card-toolbar-heading-text">
+                    CẬP NHẬT PHỤ TRÁCH MỜI GIẢNG
+                </h3>
+            </div>
+
+            <div class="md-card-content">
+
+                <div class="form-note">
+                    Khi thay đổi ngành hoặc giảng viên phụ trách, các đề xuất mới sẽ được phân về người phụ trách mới.
+                </div>
+
+                <form id="frmEdit"
+                      method="post"
+                      action="/quan-tri/phu-trach-moi-giang/cap-nhat/@Model.Id">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" asp-for="Id" />
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="form-group">
+                        <label>Đợt mời giảng <span class="text-danger">*</span></label>
+                        <select asp-for="DotMoiGiangId" asp-items="ViewBag.DotMoiGiangId" class="form-control">
+                            <option value="">-- Chọn đợt mời giảng --</option>
+                        </select>
+                        <span asp-validation-for="DotMoiGiangId" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ngành <span class="text-danger">*</span></label>
+                        <select asp-for="MaNganh" asp-items="ViewBag.MaNganh" class="form-control">
+                            <option value="">-- Chọn ngành --</option>
+                        </select>
+                        <span asp-validation-for="MaNganh" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Giảng viên phụ trách <span class="text-danger">*</span></label>
+                        <select asp-for="MaGVPhuTrach" asp-items="ViewBag.MaGVPhuTrach" class="form-control">
+                            <option value="">-- Chọn giảng viên phụ trách --</option>
+                        </select>
+                        <span asp-validation-for="MaGVPhuTrach" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Trạng thái</label>
+                        <select asp-for="IsActive" class="form-control">
+                            <option value="true">Đang phụ trách</option>
+                            <option value="false">Ngưng phụ trách</option>
+                        </select>
+                    </div>
+
+                    <div class="text-right">
+                        <a href="/quan-tri/phu-trach-moi-giang" class="btn btn-secondary">
+                            Quay lại
+                        </a>
+
+                        <button type="submit" class="btn btn-success">
+                            Cập nhật
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $('#frmEdit').on('submit', function (e) {
+            e.preventDefault();
+
+            var form = this;
+
+            Swal.fire({
+                title: 'Xác nhận cập nhật?',
+                text: 'Bạn có chắc chắn muốn cập nhật thông tin phụ trách mời giảng không?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#009688',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Cập nhật',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,159 @@
+﻿@* @model DMSFITUEF.Models.moigiang.DangKyLichDay
+
+@{
+    ViewBag.Title = "ĐĂNG KÝ LỊCH DẠY";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn, textarea {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        THÊM MỚI ĐĂNG KÝ LỊCH DẠY
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto !important">
+                    <form action="/DangKyLichDay/Create" method="post" id="DKLD">
+                        @Html.AntiForgeryToken()
+
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger validation-summary">
+                                <strong>Không thể lưu dữ liệu:</strong>
+                                @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                            </div>
+                        }
+
+                        <div class="form-group">
+                            <label>GIẢNG VIÊN</label>
+                            @Html.DropDownListFor(m => m.MaGV, ViewBag.GiangVienList as SelectList, "-- Chọn giảng viên --", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.MaGV, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>HỌC KỲ</label>
+                            @Html.DropDownListFor(m => m.MaHocKy, ViewBag.HocKyList as SelectList, "-- Chọn học kỳ --", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.MaHocKy, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>CẶP THỨ</label>
+                            @Html.DropDownListFor(m => m.CapThuId, ViewBag.CapThuList as SelectList, "-- Chọn cặp thứ --", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.CapThuId, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>CA HỌC</label>
+                            @Html.DropDownListFor(m => m.CaHocId, ViewBag.CaHocList as SelectList, "-- Chọn ca học --", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.CaHocId, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>GHI CHÚ</label>
+                            @Html.TextAreaFor(m => m.GhiChu, new { @class = "form-control", @rows = "4" })
+                            @Html.ValidationMessageFor(m => m.GhiChu, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>TRẠNG THÁI</label>
+                            <select name="TrangThai" class="form-control">
+                                <option value="1" selected>Hoạt động</option>
+                                <option value="0">Tạm ngưng</option>
+                            </select>
+                        </div>
+
+                        <div class="text-right">
+                            <button type="submit" class="btn btn-success">LƯU MỚI</button>
+                            <a href="/DangKyLichDay" class="btn btn-primary">QUAY LẠI</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+} *@
+
+@model DMSFITUEF.Models.ViewModels.DangKyLichDayCreateVM
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Giảng viên</label>
+        <select asp-for="MaGV" asp-items="ViewBag.GiangViens" class="form-control">
+            <option value="">-- Chọn giảng viên --</option>
+        </select>
+        <span asp-validation-for="MaGV" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Học kỳ</label>
+        <select asp-for="MaHocKy" asp-items="ViewBag.HocKys" class="form-control">
+            <option value="">-- Chọn học kỳ --</option>
+        </select>
+        <span asp-validation-for="MaHocKy" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Cặp thứ</label>
+        <select asp-for="CapThuId" asp-items="ViewBag.CapThus" class="form-control">
+            <option value="">-- Chọn cặp thứ --</option>
+        </select>
+        <span asp-validation-for="CapThuId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Ca học</label>
+
+        <div class="row">
+            @foreach (var ca in ViewBag.CaHocs)
+            {
+                <div class="col-md-3">
+                    <label class="border p-2 d-block">
+                        <input type="checkbox"
+                               name="CaHocIds"
+                               value="@ca.Id" />
+                        Ca @ca.SoCa
+                        <br />
+                        <small>@ca.GioBatDau - @ca.GioKetThuc</small>
+                    </label>
+                </div>
+            }
+        </div>
+
+        <span asp-validation-for="CaHocIds" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Ghi chú</label>
+        <textarea asp-for="GhiChu" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Lưu đăng ký
+    </button>
+</form>

@@ -1,0 +1,317 @@
+﻿@model DMSFITUEF.Models.ViewModels.ImportTKBMoiGiangDetailViewModel
+
+@{
+    ViewBag.Title = "CHI TIẾT LỚP HỌC PHẦN";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var stt = 1;
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+        }
+
+    .table th,
+    .table td {
+        vertical-align: middle !important;
+    }
+
+    .btn,
+    .form-control,
+    .form-control-sm {
+        border-radius: 0 !important;
+    }
+
+    .section-title {
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .label-col {
+        width: 220px;
+        font-weight: 600;
+        background: #f8f9fa;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        CHI TIẾT LỚP HỌC PHẦN
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+
+            <div class="md-card">
+                <div class="md-card-toolbar">
+                    <div class="md-card-toolbar-actions">
+                        <a asp-action="KetQuaImport"
+                           asp-route-maHocKy="@Model.Import.MaHocKy"
+                           asp-route-fileName="@Model.Import.FileName"
+                           class="btn btn-primary btn-sm">
+                            QUAY LẠI
+                        </a>
+
+                        <a asp-action="ChonGiangVien"
+                           asp-route-id="@Model.Import.Id"
+                           class="btn btn-success btn-sm ml-2">
+                            CHỌN GIẢNG VIÊN
+                        </a>
+                    </div>
+
+                    <h3 class="md-card-toolbar-heading-text">
+                        THÔNG TIN CHI TIẾT LỚP HỌC PHẦN
+                    </h3>
+                </div>
+
+                <div class="md-card-content">
+
+                    <div class="card mb-3">
+                        <div class="card-header section-title">
+                            THÔNG TIN LỚP HỌC PHẦN
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-bordered mb-0">
+                                <tr>
+                                    <td class="label-col">MÃ HỌC KỲ</td>
+                                    <td>@Model.Import.MaHocKy</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-col">MÃ MÔN HỌC</td>
+                                    <td>@Model.Import.MaMH</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-col">TÊN HỌC PHẦN</td>
+                                    <td>@Model.Import.TenMH</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-col">NHÓM TỔ</td>
+                                    <td>@Model.Import.NhomTo</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-col">LỚP HỌC PHẦN</td>
+                                    <td>@Model.Import.TenLop</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-col">NGÀNH</td>
+                                    <td>@Model.Import.SheetName</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-col">NGÀY CẬP NHẬT</td>
+                                    <td>@Model.Import.NgayImport.ToString("dd/MM/yyyy HH:mm")</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-header section-title">
+                            GIẢNG VIÊN ĐƯỢC PHÂN CÔNG
+                        </div>
+                        <div class="card-body">
+                            @if (Model.DanhSachGiangVienDaPhanCong.Any())
+                            {
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-sm table-hover mb-0">
+                                        <thead>
+                                            <tr id="hdtb">
+                                                <th style="width:60px; text-align:center">#</th>
+                                                <th>MÃ GV</th>
+                                                <th>HỌ TÊN</th>
+                                                <th>VAI TRÒ</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{
+                                                var sttGV = 1;
+                                            }
+
+                                            @foreach (var gv in Model.DanhSachGiangVienDaPhanCong)
+                                            {
+                                                <tr>
+                                                    <td style="text-align:center">@sttGV</td>
+                                                    <td>@gv.MaGiangVien</td>
+                                                    <td>@gv.HoTen</td>
+                                                    <td>@gv.VaiTro</td>
+                                                </tr>
+
+                                                sttGV++;
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning">
+                                    CHƯA PHÂN CÔNG GIẢNG VIÊN. DỮ LIỆU BÊN DƯỚI CHỈ LÀ GIẢNG VIÊN BAN ĐẦU TỪ FILE EXCEL.
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-sm table-hover mb-0">
+                                        <thead>
+                                            <tr id="hdtb">
+                                                <th style="width:60px; text-align:center">#</th>
+                                                <th>MÃ GV ĐỀ XUẤT</th>
+                                                <th>HỌ TÊN ĐỀ XUẤT</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{
+                                                var sttImportGV = 1;
+                                            }
+
+                                            @foreach (var gv in Model.DanhSachGiangVien)
+                                            {
+                                                <tr>
+                                                    <td style="text-align:center">@sttImportGV</td>
+                                                    <td>@gv.MaNV</td>
+                                                    <td>@gv.TenDayDuNV</td>
+                                                </tr>
+
+                                                sttImportGV++;
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-header section-title">
+                            LỊCH HỌC CHI TIẾT
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-sm table-hover mb-0">
+                                    <thead>
+                                        <tr id="hdtb">
+                                            <th style="width:60px; text-align:center">#</th>
+                                            <th>THỨ</th>
+                                            <th>TIẾT BĐ</th>
+                                            <th>SỐ TIẾT</th>
+                                            <th>GIỜ HỌC</th>
+                                            <th>PHÒNG</th>
+                                            <th>TÊN PHÒNG</th>
+                                            <th>TUẦN HỌC</th>
+                                            <th>NGÀY BĐ</th>
+                                            <th>NGÀY KT</th>
+                                            <th>TỔNG TIẾT</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            stt = 1;
+                                            int soTietTong = 0;
+                                        }
+
+                                        @foreach (var lich in Model.DanhSachLichHoc)
+                                        {
+                                            <tr>
+                                                <td style="text-align:center">@stt</td>
+                                                <td>@lich.ThuKieuSo</td>
+                                                <td>@lich.TietBD</td>
+                                                <td>@lich.SoTiet</td>
+                                                <td>@lich.GioHoc</td>
+                                                <td>@lich.MaPH</td>
+                                                <td>@lich.TenPH</td>
+                                                <td>@lich.DSTuanHoc</td>
+                                                <td>@lich.NgayBD</td>
+                                                <td>@lich.NgayKT</td>
+                                                <td>@lich.TongTietTKB</td>
+                                            </tr>
+
+                                            soTietTong += Convert.ToInt32(lich.TongTietTKB);
+                                            stt++;
+                                        }
+
+                                        <tr style="font-weight:600; background:#f8f9fa">
+                                            <td colspan="10" style="text-align:right">TỔNG</td>
+                                            <td>@soTietTong</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-header section-title">
+                            DỮ LIỆU GỐC TỪ EXCEL
+                        </div>
+                        <div class="card-body table-responsive">
+                            @if (Model.DuLieuGoc.Any())
+                            {
+                                var headers = Model.DuLieuGoc
+                                .SelectMany(x => x.Keys)
+                                .Distinct()
+                                .ToList();
+
+                                <table class="table table-bordered table-sm table-hover mb-0">
+                                    <thead>
+                                        <tr id="hdtb">
+                                            <th style="width:60px; text-align:center">#</th>
+                                            @foreach (var header in headers)
+                                            {
+                                                <th>@header</th>
+                                            }
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            stt = 1;
+                                        }
+
+                                        @foreach (var row in Model.DuLieuGoc)
+                                        {
+                                            <tr>
+                                                <td style="text-align:center">@stt</td>
+
+                                                @foreach (var header in headers)
+                                                {
+                                                    <td>@(row.ContainsKey(header) ? row[header] : "")</td>
+                                                }
+                                            </tr>
+
+                                            stt++;
+                                        }
+                                    </tbody>
+                                </table>
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning mb-0">
+                                    KHÔNG CÓ DỮ LIỆU GỐC.
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

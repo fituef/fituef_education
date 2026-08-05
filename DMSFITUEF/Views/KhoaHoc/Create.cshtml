@@ -1,0 +1,180 @@
+﻿@model DMSFITUEF.Models.Academic.KhoaHoc
+
+@{
+    ViewBag.Title = "THÊM MỚI KHÓA HỌC";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+
+        .validation-summary ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+</style>
+
+<div id="page_content" >
+    <br />
+    <h2 class="heading_b" style="text-align:center">
+        THÊM MỚI KHÓA HỌC
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto !important" >
+
+                    <form action="/khoahoc/Create" method="post" id="MHF" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger validation-summary">
+                                <strong>Không thể lưu dữ liệu:</strong>
+                                @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                            </div>
+                        }
+
+                        <div class="modalForm">
+
+                            <!-- Tên khóa -->
+                            <div class="form-group">
+                                <label for="TenKhoa">TÊN KHÓA</label>
+                                <input required
+                                       type="text"
+                                       name="TenKhoa"
+                                       id="TenKhoa"
+                                       value="@Model?.TenKhoa"
+                                       class="form-control"
+                                       placeholder="Ví dụ: Khóa 2022" />
+                            </div>
+
+                            <!-- Ngành -->
+                            <div class="form-group">
+                                <label for="IdNganh">NGÀNH</label>
+                                @Html.DropDownList("IdNganh",
+                                         (SelectList)ViewBag.NganhList,
+                                         "-- Chọn ngành --",
+                                         new { @class = "form-control" })
+                            </div>
+
+                            <!-- Mô tả -->
+                            <div class="form-group">
+                                <label for="MoTa">MÔ TẢ</label>
+                                <textarea name="MoTa"
+                                          id="MoTa"
+                                          rows="3"
+                                          class="form-control">@Model?.MoTa</textarea>
+                            </div>
+
+                            <!-- SV đầu vào -->
+                            <div class="form-group">
+                                <label for="SoLuongSinhVienDauVao">SỐ LƯỢNG SV ĐẦU VÀO</label>
+                                <input type="number"
+                                       name="SoLuongSinhVienDauVao"
+                                       value="@Model?.SoLuongSinhVienDauVao"
+                                       class="form-control" />
+                            </div>
+
+                            <!-- SV hiện tại -->
+                            <div class="form-group">
+                                <label for="SoLuongHienTai">SỐ LƯỢNG SV HIỆN TẠI</label>
+                                <input type="number"
+                                       name="SoLuongHienTai"
+                                       value="@Model?.SoLuongHienTai"
+                                       class="form-control" />
+                            </div>
+
+                            <!-- Số môn có Slide -->
+                            <div class="form-group">
+                                <label>SỐ MÔN CÓ SLIDE</label>
+                                <input type="number"
+                                       name="SoLuongMonCoSlide"
+                                       value="@Model?.SoLuongMonCoSlide"
+                                       class="form-control" />
+                            </div>
+
+                            <!-- Số môn có giáo trình -->
+                            <div class="form-group">
+                                <label>SỐ MÔN CÓ GIÁO TRÌNH</label>
+                                <input type="number"
+                                       name="SoLuongMonCoGiaoTrinh"
+                                       value="@Model?.SoLuongMonCoGiaoTrinh"
+                                       class="form-control" />
+                            </div>
+
+                            <!-- Kế hoạch học tập -->
+                            <div class="form-group">
+                                <label>KẾ HOẠCH HỌC TẬP</label>
+                                <input type="file" name="KeHoachHocTap" class="form-control" />
+                            </div>
+
+                            <!-- Upload file -->
+                            <div class="form-group">
+                                <label>FILE MÔ TẢ CTĐT</label>
+                                <input type="file" name="UploadFile" class="form-control" />
+                            </div>
+
+                            <!-- Trạng thái -->
+                            <div class="form-group">
+                                <label>TRẠNG THÁI</label>
+                                <select name="TrangThai" class="form-control" required>
+                                    <option value="1" selected>Hoạt động</option>
+                                    <option value="0">Tạm ngưng</option>
+                                </select>
+                            </div>
+                            <div class="uk-modal-footer uk-text-right" style="max-width:100%; margin:0 auto !important; background:none; border:none">
+                                <button type="button" class="btn btn-success" id="btnConfirmCreate">
+                                    LƯU MỚI
+                                </button>
+                                <a href="/khoahoc" class="btn btn-primary">
+                                    QUAY LẠI
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    $("#btnConfirmCreate").on("click", function () {
+
+        Swal.fire({
+            title: "Xác nhận thêm mới",
+            text: "Bạn có chắc chắn muốn tạo khóa học này?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Xác nhận",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "#009688",
+            cancelButtonColor: "#d33",
+            heightAuto: false,
+            scrollbarPadding: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $("#btnConfirmCreate")
+                    .prop("disabled", true)
+                    .text("ĐANG LƯU...");
+                document.getElementById("MHF").submit();
+            }
+        });
+    });
+</script>

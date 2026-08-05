@@ -1,0 +1,311 @@
+﻿@model IEnumerable<DMSFITUEF.Models.ViewModels.KetQuaImportMoiGiangVM>
+
+@{
+    ViewData["Title"] = "KẾT QUẢ IMPORT TKB MỜI GIẢNG";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var stt = 1;
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+            text-align: center;
+        }
+
+    .filter-label {
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .badge-status {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .badge-done {
+        background-color: #009688;
+        color: white;
+    }
+
+    .badge-pending {
+        background-color: #ffc107;
+        color: #333;
+    }
+
+    .import-title {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .gv-list {
+        line-height: 1.7;
+        font-size: 13px;
+    }
+
+    .text-muted-small {
+        font-size: 13px;
+        color: #6c757d;
+    }
+
+    .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 8px;
+    }
+</style>
+
+<div id="page_content">
+
+    <div class="uk-grid" style="margin-top:10px">
+        <div class="uk-width-1-1">
+
+            <div class="md-card">
+
+                <div class="md-card-toolbar">
+                    <div class="md-card-toolbar-actions">
+                        <a asp-action="Index" title="Quay lại import">
+                            <i class="md-icon material-icons uk-text-success">arrow_back</i>
+                        </a>
+                    </div>
+
+                    <h3 class="md-card-toolbar-heading-text">
+                        KẾT QUẢ IMPORT TKB MỜI GIẢNG
+                    </h3>
+                </div>
+
+                <div class="md-card-content">
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["Success"]
+                        </div>
+                    }
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["Error"]
+                        </div>
+                    }
+
+                    <div class="panel-heading clearfix" style="margin-top:-10px;margin-bottom:10px">
+                        <form asp-action="KetQuaImport" method="get" style="width:100%">
+
+                            <div class="filter-row">
+
+                                <div style="min-width:230px">
+                                    <div class="filter-label">HỌC KỲ</div>
+                                    <select name="maHocKy"
+                                            class="form-control"
+                                            asp-items="ViewBag.HocKyList">
+                                        <option value="">-- Tất cả học kỳ --</option>
+                                    </select>
+                                </div>
+
+                                <div style="min-width:190px">
+                                    <div class="filter-label">NGÀNH</div>
+                                    <select name="sheetName" class="form-control">
+                                        <option value="">-- Tất cả ngành --</option>
+
+                                        @foreach (var sheet in ViewBag.SheetList)
+                                        {
+                                            if (sheet == ViewBag.SheetName)
+                                            {
+                                                <option value="@sheet" selected>@sheet</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@sheet">@sheet</option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+
+                                <div style="min-width:260px">
+                                    <div class="filter-label">MÔN HỌC</div>
+                                    <select name="maMon"
+                                            class="form-control"
+                                            asp-items="ViewBag.MonHocList">
+                                        <option value="">-- Tất cả môn học --</option>
+                                    </select>
+                                </div>
+
+                                <div style="min-width:260px">
+                                    <div class="filter-label">GIẢNG VIÊN PHÂN CÔNG</div>
+                                    <select name="maGVPhanCong"
+                                            class="form-control"
+                                            asp-items="ViewBag.GiangVienList">
+                                        <option value="">-- Tất cả giảng viên --</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <button type="submit" class="btn btn-success mr-1">
+                                        TÌM KIẾM
+                                    </button>
+
+                                    <a asp-action="KetQuaImport" class="btn btn-warning">
+                                        TẤT CẢ
+                                    </a>
+
+                                    <a asp-action="Index" class="btn btn-secondary ml-1">
+                                        IMPORT
+                                    </a>
+                                    <a asp-controller="ThongKeMoiGiang" asp-action="ThongKePhanCong" class="btn btn-primary ml-1">
+                                        THỐNG KÊ
+                                    </a>
+                                </div>
+
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <div class="uk-overflow-container">
+
+                        <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+
+                            <thead>
+                                <tr id="hdtb">
+                                    <th style="width:55px">STT</th>
+                                    <th style="width:150px">HỌC KỲ</th>
+                                    <th style="width:100px">MÃ MH</th>
+                                    <th style="min-width:220px">TÊN HỌC PHẦN</th>
+                                    <th style="width:90px">NHÓM TỔ</th>
+                                    <th style="min-width:160px">LỚP</th>
+                                    <th style="width:120px">NGÀNH</th>
+                                    <th style="width:90px">CẶP THỨ</th>
+                                    <th style="width:90px">TIẾT BĐ</th>
+                                    <th style="min-width:220px">GV PHÂN CÔNG</th>
+                                    <th style="width:145px">NGÀY IMPORT</th>
+                                    <th style="width:120px">TRẠNG THÁI</th>
+                                    <th style="width:80px">#</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td style="text-align:center">@stt</td>
+
+                                            <td>@item.TenHocKy</td>
+
+                                            <td style="text-align:center">
+                                                <strong>@item.MaMH</strong>
+                                            </td>
+
+                                            <td>
+                                                <span class="import-title">@item.TenMH</span>
+                                            </td>
+
+                                            <td style="text-align:center">@item.NhomTo</td>
+
+                                            <td>@item.TenLop</td>
+
+                                            <td style="text-align:center">@item.TenNganh<br /> @item.SheetName</td>
+
+                                            <td style="text-align:center">
+                                                @if (!string.IsNullOrWhiteSpace(item.CapThu))
+                                                {
+                                                    @item.CapThu
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted-small">-</span>
+                                                }
+                                            </td>
+
+                                            <td style="text-align:center">
+                                                @if (!string.IsNullOrWhiteSpace(item.TietBatDau))
+                                                {
+                                                    @item.TietBatDau
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted-small">-</span>
+                                                }
+                                            </td>
+
+                                            <td class="gv-list">
+                                                @if (!string.IsNullOrWhiteSpace(item.GiangVienPhanCong))
+                                                {
+                                                    @Html.Raw(item.GiangVienPhanCong)
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted-small">Chưa phân công</span>
+                                                }
+                                            </td>
+
+                                            <td style="text-align:center">
+                                                @item.NgayImport.ToString("dd/MM/yyyy HH:mm")
+                                            </td>
+
+                                            <td style="text-align:center">
+                                                @if (item.DaXuLy)
+                                                {
+                                                    <span class="badge-status badge-done">ĐÃ XỬ LÝ</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge-status badge-pending">CHƯA XỬ LÝ</span>
+                                                }
+                                            </td>
+
+                                            <td align="center">
+                                                <a asp-action="Details"
+                                                   asp-route-id="@item.Id"
+                                                   title="Xem chi tiết">
+                                                    <i class="md-icon material-icons uk-text-primary">visibility</i>
+                                                </a>
+                                            </td>
+                                        </tr>
+
+                                        stt++;
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="13" style="text-align:center">
+                                            KHÔNG CÓ DỮ LIỆU
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

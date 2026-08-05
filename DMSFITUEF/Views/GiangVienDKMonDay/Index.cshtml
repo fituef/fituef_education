@@ -1,0 +1,498 @@
+﻿@model List<DMSFITUEF.Models.Academic.DangKyMonDay>
+
+@{
+    ViewBag.Title = "ĐĂNG KÝ MÔN DẠY";
+    Layout = "~/Views/Shared/_LayoutGiangVien.cshtml";
+
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int pageSize = ViewBag.PageSize ?? 10;
+    int totalRecord = ViewBag.TotalRecord ?? 0;
+    int totalPage = (int)Math.Ceiling((double)totalRecord / pageSize);
+
+    var giangVien = ViewBag.GiangVien;
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+
+    input, select, button, .btn, .form-control, textarea {
+        border-radius: 0 !important;
+    }
+
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+        }
+
+    .table th,
+    .table td {
+        vertical-align: middle !important;
+    }
+
+    .badge-status {
+        min-width: 90px;
+        display: inline-block;
+        padding: 6px 10px;
+    }
+
+    .pagination {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .pagination li {
+            float: none !important;
+        }
+
+        .pagination .page-item {
+            margin: 0 3px;
+        }
+
+        .pagination .page-link {
+            all: unset !important;
+            display: inline-flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            min-width: 28px !important;
+            height: 36px !important;
+            padding: 0 8px !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            border-radius: 4px !important;
+            border: 1px solid #dee2e6 !important;
+            background-color: #fff !important;
+            color: #007bff !important;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #009688 !important;
+            border-color: #009688 !important;
+            color: #fff !important;
+        }
+
+        .pagination .page-item.disabled .page-link {
+            color: #ccc !important;
+            pointer-events: none;
+            background-color: #f8f9fa !important;
+            border-color: #dee2e6 !important;
+        }
+
+    .auto-close-alert {
+        position: relative;
+    }
+
+    .info-box {
+        border: 1px solid #e5e5e5;
+        background: #fafafa;
+        padding: 10px 15px;
+    }
+
+    .info-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #666;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+    }
+
+    .info-value {
+        font-size: 15px;
+        font-weight: 500;
+        color: #222;
+    }
+
+    .filter-box {
+        border: 1px solid #e5e5e5;
+        background: #fafafa;
+        padding: 15px;
+    }
+
+        .filter-box .form-group {
+            margin-bottom: 0;
+        }
+
+    .filter-actions {
+        display: flex;
+        align-items: end;
+        gap: 6px;
+        height: 100%;
+    }
+
+     
+</style>
+
+<div id="page_content">
+    <div id="page_content_inner">
+
+        <h2 class="heading_b" style="text-align:center">
+            ĐĂNG KÝ MÔN DẠY
+        </h2>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show auto-close-alert">
+                @TempData["Success"]
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show auto-close-alert">
+                @TempData["Error"]
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        } 
+        
+        <div class="md-card mb-3">
+            <div class="md-card-content">
+                @if (giangVien != null)
+                {
+                    <div class="info-box py-2">
+                        <div class="d-flex flex-wrap align-items-center">
+                            <div class="mr-4">
+                                <span class="font-weight-bold text-muted">MÃ GIẢNG VIÊN:</span>
+                                <span class="ml-1">@giangVien.MaGV</span>
+                            </div>
+
+                            <div class="mr-4">
+                                <span class="font-weight-bold text-muted">HỌ TÊN:</span>
+                                <span class="ml-1">@giangVien.HoTen</span>
+                            </div>
+
+                            @if (giangVien.Nganh != null)
+                            {
+                                <div class="mr-4">
+                                    <span class="font-weight-bold text-muted">NGÀNH:</span>
+                                    <span class="ml-1">@giangVien.Nganh.TenNganh</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <span class="text-muted">KHÔNG TÌM THẤY THÔNG TIN GIẢNG VIÊN.</span>
+                }
+                <form method="get" action="@Url.RouteUrl("gvdkmonday_danhsach")">
+                    <div class="filter-box">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">TỪ KHÓA</label>
+                                    <input type="text"
+                                           name="TuKhoa"
+                                           value="@ViewBag.TuKhoa"
+                                           class="form-control"
+                                           placeholder="Mã môn, tên môn..." />
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">NGÀNH</label>
+                                    @Html.DropDownList(
+                                             "MaNganh",
+                                             ViewBag.NganhList as SelectList,
+                                             "-- Tất cả ngành --",
+                                             new { @class = "form-control", @id = "MaNganh" })
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">MÔN HỌC</label>
+                                    @Html.DropDownList(
+                                             "MaMon",
+                                             ViewBag.DSMonHoc as SelectList,
+                                             "-- Tất cả môn học --",
+                                             new { @class = "form-control", @id = "MaMon" })
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">HỌC KỲ</label>
+                                    @Html.DropDownList(
+                                             "MaHocKy",
+                                             ViewBag.DSHocKy as SelectList,
+                                             "-- Tất cả học kỳ --",
+                                             new { @class = "form-control", @id = "MaHocKy" })
+                                </div>
+                            </div>
+
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">TRẠNG THÁI</label>
+                                    <select name="TrangThai" class="form-control">
+                                        <option value="">-- Tất cả --</option>
+                                        @if (ViewBag.TrangThai != null && ViewBag.TrangThai.ToString() == "1")
+                                        {
+                                            <option value="1" selected>Hoạt động</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="1">Hoạt động</option>
+                                        }
+
+                                        @if (ViewBag.TrangThai != null && ViewBag.TrangThai.ToString() == "0")
+                                        {
+                                            <option value="0" selected>Tạm ngưng</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="0">Tạm ngưng</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="filter-actions">
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fa fa-search"></i> LỌC
+                                    </button>
+
+                                    <a href="@Url.RouteUrl("gvdkmonday_danhsach")" class="btn btn-warning">
+                                        <i class="fa fa-refresh"></i>
+                                    </a>
+
+                                    <a asp-action="Create"
+                                       asp-controller="GiangVienDKMonDay"
+                                       class="btn btn-primary">
+                                        <i class="fa fa-plus"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="md-card">
+            <div class="md-card-toolbar">
+                <h3 class="md-card-toolbar-heading-text">
+                    DANH SÁCH MÔN ĐÃ ĐĂNG KÝ
+                </h3>
+            </div>
+
+            <div class="md-card-content" style="padding:0">
+                <div class="uk-overflow-container">
+                    <table class="uk-table uk-table-border table-bordered table-hover table-sm mb-0" style="width:100%">
+                        <thead>
+                            <tr id="hdtb">
+                                <th class="text-center" style="width:50px">#</th>
+                                <th style="width:110px">MÃ MÔN</th>
+                                <th>TÊN MÔN</th>
+                                <th style="width:150px">NGÀNH</th>
+                                <th style="width:150px">HỌC KỲ</th>
+                                <th class="text-center" style="width:120px">KINH NGHIỆM</th>
+                                <th>GHI CHÚ</th> 
+                                <th class="text-center" style="width:120px">CẬP NHẬT</th>
+                                <th class="text-center" style="width:110px">TRẠNG THÁI</th>
+                                <th class="text-center" style="width:90px">THAO TÁC</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                int stt = (currentPage - 1) * pageSize + 1;
+
+                                foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="text-center">@stt</td>
+                                        <td><strong>@item.MaMon</strong></td>
+                                        <td>@(item.MonHoc?.TenMon ?? "-")</td>
+                                        <td>@(item.MonHoc?.Nganh.TenNganh ?? "-")</td>
+                                        <td>@item.HocKy.TenHocKy - @item.HocKy.NamHoc</td>
+                                        <td class="text-center">@item.SoNamKinhNghiem năm</td>
+                                        <td>@(!string.IsNullOrWhiteSpace(item.GhiChu) ? item.GhiChu : "-")</td>
+                                        <td class="text-center">@item.NgayCapNhat.ToString("dd/MM/yyyy")</td>
+                                        <td class="text-center">
+                                            @if (item.TrangThai == 1)
+                                            {
+                                                <span class="badge badge-success badge-status">Hoạt động</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-danger badge-status">Tạm ngưng</span>
+                                            }
+                                        </td>
+                                        <td class="text-center">
+                                            <a asp-action="Edit"
+                                               asp-route-id="@item.Id"
+                                               asp-controller="GiangVienDKMonDay"
+                                               class="btn btn-sm btn-warning"
+                                               title="Cập nhật">
+                                                <i class="fa fa-edit"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+
+                                    stt++;
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="10" class="text-center text-muted p-4">
+                                        CHƯA CÓ DỮ LIỆU ĐĂNG KÝ MÔN DẠY.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="pagination-container mt-3">
+            @if (totalPage > 1)
+            {
+                int maxPagesToShow = 5;
+
+                int startPage = Math.Max(1, currentPage - 2);
+                int endPage = Math.Min(totalPage, startPage + maxPagesToShow - 1);
+
+                if (endPage - startPage + 1 < maxPagesToShow)
+                {
+                    startPage = Math.Max(1, endPage - maxPagesToShow + 1);
+                }
+
+                <ul class="pagination justify-content-center">
+
+                    <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                        <a class="page-link"
+                           href="@Url.RouteUrl("gvdkmonday_danhsach", new {
+                       page = 1,
+                       TuKhoa = ViewBag.TuKhoa,
+                       MaNganh = ViewBag.MaNganh,
+                       MaMon = ViewBag.MaMon,
+                       MaHocKy = ViewBag.MaHocKy,
+                       TrangThai = ViewBag.TrangThai
+                   })">««</a>
+                    </li>
+
+                    <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                        <a class="page-link"
+                           href="@Url.RouteUrl("gvdkmonday_danhsach", new {
+                       page = currentPage - 1,
+                       TuKhoa = ViewBag.TuKhoa,
+                       MaNganh = ViewBag.MaNganh,
+                       MaMon = ViewBag.MaMon,
+                       MaHocKy = ViewBag.MaHocKy,
+                       TrangThai = ViewBag.TrangThai
+                   })">«</a>
+                    </li>
+
+                    @for (int i = startPage; i <= endPage; i++)
+                    {
+                        <li class="page-item @(i == currentPage ? "active" : "")">
+                            <a class="page-link"
+                               href="@Url.RouteUrl("gvdkmonday_danhsach", new {
+                           page = i,
+                           TuKhoa = ViewBag.TuKhoa,
+                           MaNganh = ViewBag.MaNganh,
+                           MaMon = ViewBag.MaMon,
+                           MaHocKy = ViewBag.MaHocKy,
+                           TrangThai = ViewBag.TrangThai
+                       })">@i</a>
+                        </li>
+                    }
+
+                    <li class="page-item @(currentPage >= totalPage ? "disabled" : "")">
+                        <a @(currentPage >= totalPage ? "disabled" : "") class="page-link"
+                           href="@Url.RouteUrl("gvdkmonday_danhsach", new {
+                       page = currentPage + 1,
+                       TuKhoa = ViewBag.TuKhoa,
+                       MaNganh = ViewBag.MaNganh,
+                       MaMon = ViewBag.MaMon,
+                       MaHocKy = ViewBag.MaHocKy,
+                       TrangThai = ViewBag.TrangThai
+                   })">»</a>
+                    </li>
+
+                    <li class="page-item @(currentPage >= totalPage ? "disabled" : "")">
+                        <a @(currentPage >= totalPage ? "disabled" : "") class="page-link"
+                           href="@Url.RouteUrl("gvdkmonday_danhsach", new {
+                       page = totalPage,
+                       TuKhoa = ViewBag.TuKhoa,
+                       MaNganh = ViewBag.MaNganh,
+                       MaMon = ViewBag.MaMon,
+                       MaHocKy = ViewBag.MaHocKy,
+                       TrangThai = ViewBag.TrangThai
+                   })">»»</a>
+                    </li>
+
+                </ul>
+            }
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            setTimeout(function () {
+                $(".auto-close-alert").fadeOut(500);
+            }, 3000);
+
+            $('#MaNganh').on('change', function () {
+                const maNganh = $(this).val();
+                const $monHoc = $('#MaMon');
+
+                $monHoc.empty();
+                $monHoc.append('<option value="">-- Đang tải môn học... --</option>');
+
+                if (!maNganh) {
+                    $monHoc.empty();
+                    $monHoc.append('<option value="">-- Tất cả môn học --</option>');
+                    return;
+                }
+
+                $.get('@Url.Action("GetMonHocByFilter2", "GiangVienDKMonDay")', { maNganh: maNganh })
+                    .done(function (data) {
+                        $monHoc.empty();
+                        $monHoc.append('<option value="">-- Tất cả môn học --</option>');
+
+                        $.each(data, function (index, item) {
+                            $monHoc.append(
+                                $('<option></option>')
+                                    .val(item.value)
+                                    .text(item.text)
+                            );
+                        });
+                    })
+                    .fail(function () {
+                        $monHoc.empty();
+                        $monHoc.append('<option value="">-- Không tải được môn học --</option>');
+                    });
+            });
+        });
+    </script>
+}

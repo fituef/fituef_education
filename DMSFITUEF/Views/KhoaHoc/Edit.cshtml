@@ -1,0 +1,290 @@
+﻿@model DMSFITUEF.Models.Academic.KhoaHoc
+
+@{
+    ViewBag.Title = "CHỈNH SỬA THÔNG TIN KHÓA HỌC";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+<style>
+    input, select, button, .md-btn, .btn {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        border-radius: 0px !important;
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 5px 5px;
+        margin-bottom: 15px;
+    }
+
+        .validation-summary ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .validation-summary li {
+            margin-bottom: 5px;
+        }
+</style>
+
+<div id="page_content">
+    <br />
+    <h2 class="heading_b" style="text-align:center">
+        CHỈNH SỬA THÔNG TIN KHÓA HỌC
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto !important">
+
+                    <form action="/khoahoc/Edit" method="post" id="MHF" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" name="Id" value="@Model.Id" />
+
+                        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger validation-summary" })
+
+                        <div class="modalForm">
+
+                            <div class="form-group">
+                                <label for="TenKhoa">TÊN KHÓA</label>
+                                <input required type="text" name="TenKhoa" id="TenKhoa"
+                                       value="@Model.TenKhoa" class="form-control" />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="IdNganh">NGÀNH</label>
+                                @Html.DropDownList("IdNganh",
+                                         (SelectList)ViewBag.NganhList,
+                                         "-- Chọn ngành --",
+                                         new { @class = "form-control" })
+                            </div>
+
+                            <div class="form-group">
+                                <label for="MoTa">MÔ TẢ</label>
+                                <textarea name="MoTa" id="MoTa" rows="3" class="form-control">@Model.MoTa</textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>SỐ LƯỢNG SV ĐẦU VÀO</label>
+                                <input type="number" name="SoLuongSinhVienDauVao"
+                                       value="@Model.SoLuongSinhVienDauVao" class="form-control" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>SỐ LƯỢNG SV HIỆN TẠI</label>
+                                <input type="number" name="SoLuongHienTai"
+                                       value="@Model.SoLuongHienTai" class="form-control" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>SỐ MÔN CÓ SLIDE</label>
+                                <input type="number" name="SoLuongMonCoSlide"
+                                       value="@Model.SoLuongMonCoSlide" class="form-control" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>SỐ MÔN CÓ GIÁO TRÌNH</label>
+                                <input type="number" name="SoLuongMonCoGiaoTrinh"
+                                       value="@Model.SoLuongMonCoGiaoTrinh" class="form-control" />
+                            </div>
+
+                            <!-- Kế hoạch học tập (file hiện tại) -->
+                            <div class="form-group">
+                                <label>KẾ HOẠCH HỌC TẬP (FILE HIỆN TẠI)</label>
+                                @if (!string.IsNullOrEmpty(Model.KeHoachHocTap))
+                                {
+                                    <div>
+                                        <a href="javascript:void(0)"
+                                           onclick="openPdfModal('@Model.KeHoachHocTap','KẾ HOẠCH HỌC TẬP')">
+                                            Xem file
+                                        </a>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div><em>Chưa có file</em></div>
+                                }
+                            </div>
+
+                            <div class="form-group">
+                                <label>CẬP NHẬT FILE KẾ HOẠCH HỌC TẬP</label>
+                                <input type="file" name="KeHoachHocTap" class="form-control" />
+                            </div>
+
+                            <hr />
+
+                            <!-- CTĐT (file hiện tại) -->
+                            <div class="form-group">
+                                <label>FILE MÔ TẢ CTĐT (HIỆN TẠI)</label>
+                                @if (!string.IsNullOrEmpty(Model.FileMoTaCTDT))
+                                {
+                                    <div>
+                                        <a href="javascript:void(0)"
+                                           onclick="openPdfModal('@Model.FileMoTaCTDT','CHƯƠNG TRÌNH ĐÀO TẠO')">
+                                            Xem file
+                                        </a>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div><em>Chưa có file</em></div>
+                                }
+                            </div>
+
+                            <div class="form-group">
+                                <label>CẬP NHẬT FILE MÔ TẢ CTĐT</label>
+                                <input type="file" name="UploadFile" class="form-control" />
+                            </div>
+
+                            <hr />
+
+                            <div class="form-group">
+                                <label>NGÀY TẠO</label>
+                                <input type="date"
+                                       value="@(Model.NgayTao.ToString("yyyy-MM-dd"))"
+                                       class="form-control" readonly />
+                            </div>
+
+                            <div class="form-group">
+                                <label>NGÀY CẬP NHẬT</label>
+                                <input type="date"
+                                       value="@(Model.NgayCapNhat.ToString("yyyy-MM-dd"))"
+                                       class="form-control" readonly />
+                            </div>
+
+                            <div class="form-group">
+                                <label>TRẠNG THÁI</label>
+                                <select name="TrangThai" class="form-control" required>
+                                    <option value="1" selected="@(Model.TrangThai == 1)">Hoạt động</option>
+                                    <option value="0" selected="@(Model.TrangThai == 0)">Tạm ngưng</option>
+                                </select>
+                            </div>
+                            <div class="uk-modal-footer uk-text-right" style="max-width:100%; margin:0 auto !important; background:none; border:none">
+                                <button type="submit" class="btn btn-success" id="btnConfirmEdit">
+                                    CẬP NHẬT
+                                </button>
+                                <a href="/khoahoc" class="btn btn-primary">QUAY LẠI</a>
+                            </div>
+                        </div>
+
+                        
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    let allowSubmit = false;
+
+    $("#MHF").on("submit", function (e) {
+        if (!allowSubmit) {
+            e.preventDefault();
+            return false;
+        }
+    });
+
+    $("#btnConfirmEdit").on("click", function (e) {
+        e.preventDefault();
+
+        Swal.fire({
+            title: "Xác nhận cập nhật",
+            text: "Bạn có chắc chắn muốn lưu thay đổi thông tin khóa học này?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Xác nhận",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "#009688",
+            cancelButtonColor: "#d33",
+            heightAuto: false,
+            scrollbarPadding: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                allowSubmit = true;
+                $("#btnConfirmEdit").prop("disabled", true).text("ĐANG LƯU...");
+                $("#MHF").submit();
+            }
+        });
+    });
+</script> 
+
+<!-- Bootstrap 5 JS (Modal) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Modal dùng chung để xem PDF
+    function openPdfModal(url, title) {
+        const modalEl = document.getElementById('pdfModal');
+        document.getElementById("pdfFrame").src = url;
+        document.getElementById("pdfTitle").innerText = title;
+
+        const instance = bootstrap.Modal.getOrCreateInstance(modalEl);
+        instance.show();
+    }
+
+    // Clear iframe khi đóng
+    document.getElementById('pdfModal').addEventListener('hidden.bs.modal', function () {
+        document.getElementById("pdfFrame").src = "";
+    });
+</script>
+
+<!-- Modal xem PDF dùng chung -->
+<div class="modal fade" id="pdfModal" tabindex="-1" aria-hidden="true" style="margin-top:27px!important">
+    <div class="modal-dialog modal-xl" style="max-width:90%">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="pdfTitle">Xem tài liệu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body" style="height:80vh">
+                <iframe id="pdfFrame" style="width:100%; height:100%; border:none"></iframe>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="pdfModal" tabindex="-1" style="margin-top: 27px !important">
+    <div class="modal-dialog modal-xl" style="max-width:90%">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">CHƯƠNG TRÌNH ĐÀO TẠO</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body" style="height:80vh">
+                <iframe id="pdfFrame"
+                        style="width:100%; height:100%; border:none">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="pdfModal2" tabindex="-1" style="margin-top: 27px !important">
+    <div class="modal-dialog modal-xl" style="max-width:90%">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">KẾ HOẠCH HỌC TẬP</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body" style="height:80vh">
+                <iframe id="pdfFrame2"
+                        style="width:100%; height:100%; border:none">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</div>

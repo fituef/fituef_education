@@ -1,0 +1,321 @@
+﻿@model DMSFITUEF.Models.Academic.TaiLieuMonHoc
+
+@{
+    ViewBag.Title = "THÊM MỚI TÀI LIỆU MÔN HỌC";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .btn {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+</style>
+<style>
+    .select2-container--default .select2-selection--single .select2-selection__placeholder {
+        color: black !important;
+    }
+
+    .select2-container--default .select2-selection--single {
+        border: 1px solid #ced4da !important;
+        border-radius: 0px !important;
+    }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 32px !important;
+        }
+
+    .select2-container .select2-selection--single {
+        height: 32px !important;
+    }
+</style>
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b text-center">
+        THÊM MỚI TÀI LIỆU MÔN HỌC
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto">
+                    <div class="modalForm">
+                        <form action="/TaiLieuMonHoc/Create"
+                              method="post"
+                              enctype="multipart/form-data"
+                              id="frmCreate">
+
+                            @Html.AntiForgeryToken()
+
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div class="validation-summary">
+                                    <strong>Không thể lưu dữ liệu:</strong>
+                                    @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                                </div>
+                            }
+
+                            <!-- KHÓA -->
+                            <div class="form-group">
+                                <label>KHÓA HỌC</label>
+                                @Html.DropDownList(
+                                         "MaKhoa",
+                                         (SelectList)ViewBag.KhoaHocList,
+                                         "-- Chọn khóa học --",
+                                         new { @class = "form-control", id = "ddlKhoaHoc", required = "required" })
+                            </div>
+
+                            <!-- MÔN -->
+                            <div class="form-group">
+                                <label>MÔN HỌC</label>
+                                <select name="MaMon"
+                                        id="ddlMonHoc"
+                                        class="form-control"
+                                        required>
+                                    <option value="">-- Chọn môn học --</option>
+                                </select>
+                            </div>
+
+                            <!-- TÊN TÀI LIỆU -->
+                            <div class="form-group">
+                                <label>TÊN TÀI LIỆU</label>
+                                <input type="text"
+                                       name="TenTaiLieu"
+                                       class="form-control"
+                                       value="@Model?.TenTaiLieu"
+                                       required />
+                            </div>
+
+                            <!-- LOẠI TÀI LIỆU -->
+                            <div class="form-group">
+                                <label>LOẠI TÀI LIỆU</label>
+                                @Html.DropDownList(
+                                         "MaLoaiTaiLieu",
+                                         (SelectList)ViewBag.LoaiList,
+                                         "-- Chọn loại tài liệu --",
+                                         new { @class = "form-control", required = "required" })
+                            </div>
+
+                            <!-- NGUỒN GỐC -->
+                            <div class="form-group">
+                                <label>NGUỒN GỐC</label>
+                                <select name="NguonGoc" class="form-control" required>
+                                    <option value="0">UEF</option>
+                                    <option value="1">Ngoài</option>
+                                    <option value="2">Khác</option>
+                                </select>
+                            </div>
+
+                            <!-- UPLOAD FILE -->
+                            <div class="form-group">
+                                <label>UPLOAD FILE (PDF / Word / PPT / Excel)</label>
+                                <input type="file"
+                                       name="UploadFile"
+                                       class="form-control" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx" />
+                            </div>
+
+                            <!-- HOẶC LINK -->
+                            <div class="form-group">
+                                <label>HOẶC NHẬP LINK URL</label>
+                                <input type="text"
+                                       name="DuongDan"
+                                       value="@Model?.DuongDan"
+                                       class="form-control"
+                                       placeholder="https://..." />
+                            </div>
+                            <div id="previewBox" style="margin-top:15px;"></div>
+
+                            <!-- MÔ TẢ -->
+                            <div class="form-group">
+                                <label>MÔ TẢ</label>
+                                <textarea name="MoTa"
+                                          rows="3"
+                                          class="form-control">@Model?.MoTa</textarea>
+                            </div>
+
+                            <!-- TRẠNG THÁI -->
+                            <div class="form-group">
+                                <label>TRẠNG THÁI</label>
+                                <select name="TrangThai" class="form-control">
+                                    <option value="1">Hoạt động</option>
+                                    <option value="0">Tạm ngưng</option>
+                                </select>
+                            </div>
+
+                            <!-- BUTTON -->
+                            <div class="uk-modal-footer text-right"
+                                 style="background:none; border:none">
+
+                                <button type="button"
+                                        class="btn btn-success"
+                                        id="btnSave">
+                                    LƯU
+                                </button>
+
+                                <a href="/TaiLieuMonHoc"
+                                   class="btn btn-primary">
+                                    QUAY LẠI
+                                </a>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+
+    $("#ddlKhoaHoc").change(function () {
+
+        let id = $(this).val();
+
+        $("#ddlMonHoc")
+            .html('<option value="">-- Chọn môn học --</option>')
+            .prop("disabled", true);
+
+        if (!id) return;
+
+        $.ajax({
+            url: "/TaiLieuMonHoc/GetMonByKhoa",
+            type: "GET",
+            data: { idKhoa: id },
+            success: function (data) {
+
+                $.each(data, function (i, item) {
+                    $("#ddlMonHoc").append(
+                        `<option value="${item.id}">
+                            ${item.maMon} - ${item.tenMon}
+                         </option>`);
+                });
+
+                $("#ddlMonHoc").prop("disabled", false);
+            }
+        });
+
+    });
+
+
+    $("#btnSave").click(function () {
+
+        Swal.fire({
+            title: "Xác nhận",
+            text: "Lưu tài liệu môn học?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Lưu",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "#009688",
+            cancelButtonColor: "#d33"
+        }).then((r) => {
+            if (r.isConfirmed) {
+                $("#frmCreate").submit();
+            }
+        });
+
+    });
+
+</script>
+<script>
+
+    $("#frmCreate").submit(function (e) {
+
+        let file = $("input[name='UploadFile']").val();
+        let link = $("input[name='DuongDan']").val();
+
+        if (!file && !link) {
+            e.preventDefault();
+            Swal.fire("Lỗi", "Phải upload file hoặc nhập link.", "error");
+            return false;
+        }
+    });
+
+
+    // 🔥 Preview file trước khi lưu
+    $("input[name='UploadFile']").on("change", function (e) {
+
+        let file = e.target.files[0];
+        if (!file) return;
+
+        let ext = file.name.split('.').pop().toLowerCase();
+
+        let reader = new FileReader();
+
+        if (ext === "pdf") {
+
+            reader.onload = function (e) {
+                $("#previewBox").html(
+                    `<iframe src="${e.target.result}"
+                             style="width:100%;height:400px;border:1px solid #ccc"></iframe>`
+                );
+            };
+
+            reader.readAsDataURL(file);
+        }
+        else {
+            $("#previewBox").html(
+                `<div class="alert alert-info">
+                    File đã chọn: ${file.name}
+                 </div>`
+            );
+        }
+
+    });
+</script>
+<script>
+    $(document).ready(function () {
+
+        $("input[name='TenTaiLieu']").on("blur", function () {
+
+            let ten = $(this).val();
+            let maMon = $("#ddlMonHoc").val();
+            
+            if (!ten || !maMon) return;
+            
+            $.get("/TaiLieuMonHoc/CheckDuplicate",
+                { maMon: maMon, tenTaiLieu: ten },
+                function (res) { 
+                    if (res.exist) {
+                        Swal.fire(
+                            "Cảnh báo",
+                            "Tài liệu này đã tồn tại trong môn.",
+                            "warning"
+                        );
+                        $("input[name='TenTaiLieu']").val("").focus();
+                    }
+                });
+        });
+
+    });
+</script>
+@section Scripts {
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(function () {
+            $('#ddlMonHoc').select2({
+                placeholder: "-- Chọn môn học --",
+                allowClear: true,
+                width: 'resolve'
+            });
+        });
+    </script>
+
+}

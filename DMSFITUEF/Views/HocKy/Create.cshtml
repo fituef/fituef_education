@@ -1,0 +1,164 @@
+﻿@model DMSFITUEF.Models.Academic.HocKy
+
+@{
+    ViewBag.Title = "THÊM MỚI THÔNG TIN HỌC KỲ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+} 
+@{
+    int _namCurrent = DateTime.Now.Year + 1;
+}
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+<style>
+    input, select, button, .md-btn, .btn {
+        border-radius: 0px !important;
+    }
+
+    .col-xs-1 {
+        max-width: 30px;
+        text-align: center;
+        color: orangered;
+    }
+
+    .col-xs-2, .col-xs-3.active {
+        max-width: 140px;
+        background: whitesmoke;
+    }
+</style>
+<div id="page_content">
+    <br />
+    <h2 class="heading_b" style="text-align:center">THÊM MỚI THÔNG TIN HỌC KỲ</h2>
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content">
+                    <form action="/hocky/Create" method="post" id="MHF">
+                    @Html.AntiForgeryToken()
+                        <div class="modalForm">
+                            <div class="form-group">
+                                <div class="uk-input-group" style="width:100%">
+                                    <label for="TenHocKy">TÊN HỌC KỲ</label>
+                                    <div class="md-input-wrapper">
+                                        <input required
+                                               type="text"
+                                               placeholder="Nhập tên học kỳ"
+                                               name="TenHocKy"
+                                               id="TenHocKy"
+                                               class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="uk-input-group" style="width:100%">
+                                    <label for="NamHoc">NĂM HỌC</label>
+                                    <div class="md-input-wrapper">
+                                        <select name="NamHoc"
+                                                id="NamHoc"
+                                                class="form-control w-100"
+                                                required>
+                                            <!-- JS sẽ tự đổ dữ liệu -->
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="uk-input-group" style="width:100%">
+                                    <label for="NgayTao">NGÀY TẠO</label>
+                                    <div class="md-input-wrapper">
+                                        <input type="date"
+                                               name="NgayTao"
+                                               id="NgayTao"
+                                               class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="uk-input-group" style="width:100%">
+                                    <label for="NgayCapNhat">NGÀY CẬP NHẬT</label>
+                                    <div class="md-input-wrapper">
+                                        <input type="date"
+                                               name="NgayCapNhat"
+                                               id="NgayCapNhat"
+                                               class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="uk-input-group" style="width:100%">
+                                    <label for="TrangThai">TRẠNG THÁI</label>
+                                    <div class="md-input-wrapper">
+                                        <select name="TrangThai"
+                                                id="TrangThai"
+                                                class="form-control w-100"
+                                                required>
+                                            <option value="1">Hoạt động</option>
+                                            <option value="0">Tạm ngưng</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <input type="hidden" name="ID" id="MHID" />
+                        </div>
+                        <div class="uk-modal-footer uk-text-right">
+                            <button class="btn btn-success addNew">THÊM MỚI</button> 
+                            <button type="reset" class="btn btn-danger">HỦY</button>
+                            <a href="/hocky" class="btn btn-primary">
+                                QUAY LẠI
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 
+
+<script>
+    (function () {
+        const select = document.getElementById("NamHoc");
+        if (!select) return;
+
+        const currentYear = new Date().getFullYear();
+
+        for (let startYear = currentYear; startYear >= currentYear - 5; startYear--) {
+            const endYear = startYear + 1;
+            const value = `${startYear}-${endYear}`;
+
+            const option = document.createElement("option");
+            option.value = value;
+            option.text = value;
+            select.appendChild(option);
+        }
+    })();
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    // 🔐 Confirm trước khi submit
+    $("#MHF").on("submit", function (e) {
+
+        e.preventDefault();
+
+        Swal.fire({
+            title: "Xác nhận",
+            text: "Bạn có chắc chắn muốn thêm mới học kỳ này?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Xác nhận",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "#009688",
+            cancelButtonColor: "#d33",
+            heightAuto: false,
+            scrollbarPadding: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+                loadingform();
+            }
+        });
+    });
+</script>

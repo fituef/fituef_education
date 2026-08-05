@@ -1,0 +1,530 @@
+﻿@model IEnumerable<DMSFITUEF.Models.Academic.GiangVienChungChi>
+
+@{
+    ViewBag.Title = "QUẢN LÝ CHỨNG CHỈ GIẢNG VIÊN";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int stt = (ViewBag.CurrentPage - 1) * ViewBag.PageSize;
+
+    var dsGiangVien = ViewBag.DSGiangVien as List<DMSFITUEF.Models.Profile.GiangVien> ?? new List<DMSFITUEF.Models.Profile.GiangVien>();
+    var dsChungChi = ViewBag.DSChungChi as List<DMSFITUEF.Models.Academic.ChungChi> ?? new List<DMSFITUEF.Models.Academic.ChungChi>();
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+        }
+
+    .pagination {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .pagination li {
+            float: none !important;
+        }
+
+        .pagination .page-item {
+            margin: 0 3px;
+        }
+
+        .pagination .page-link {
+            all: unset !important;
+            display: inline-flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            min-width: 28px !important;
+            height: 36px !important;
+            padding: 0 3px !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            border-radius: 4px !important;
+            border: 1px solid #dee2e6 !important;
+            background-color: #fff !important;
+            color: #007bff !important;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #009688 !important;
+            border-color: #009688 !important;
+            color: #fff !important;
+        }
+
+        .pagination .page-item.disabled .page-link {
+            color: #ccc !important;
+            pointer-events: none;
+            background-color: #f8f9fa !important;
+            border-color: #dee2e6 !important;
+        }
+
+        .pagination .page-item:not(.active):not(.disabled) .page-link:hover {
+            background-color: #f1f1f1 !important;
+            color: #009688 !important;
+            transform: scale(1.05);
+        }
+</style>
+
+<div id="page_content">
+
+    @Html.AntiForgeryToken()
+
+    <div class="uk-grid" style="margin-top:10px">
+        <div class="uk-width-1-1">
+
+            <div class="md-card">
+
+                <div class="md-card-toolbar">
+                    <div class="md-card-toolbar-actions">
+                        <a href="/GiangVienChungChi/Create">
+                            <i class="md-icon material-icons uk-text-success"></i>
+                        </a>
+                    </div>
+
+                    <h3 class="md-card-toolbar-heading-text">
+                        QUẢN LÝ CHỨNG CHỈ GIẢNG VIÊN
+                    </h3>
+                </div>
+
+                <div class="md-card-content">
+
+                    <div class="panel-heading clearfix" style="margin-top:-10px;margin-bottom:5px">
+                        <div class="input-group pull-right">
+
+                            <form class="form-inline" method="get" style="width:100%">
+
+                                <div class="form-group mr-2" style="width:20%">
+                                    <input class="form-control"
+                                           type="search"
+                                           name="TuKhoa"
+                                           value="@ViewBag.TuKhoa"
+                                           placeholder="Từ khóa..."
+                                           style="width:100%" />
+                                </div>
+
+                                <div class="form-group mr-2">
+                                    <select name="MaGV" id="FilterMaGV" class="form-control">
+                                        <option value="">-- Giảng viên --</option>
+                                        @foreach (var gv in dsGiangVien)
+                                        {
+                                            <option value="@gv.MaGV">@gv.HoTen - @gv.MaGV</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="form-group mr-2">
+                                    <select name="ChungChiId" id="FilterChungChiId" class="form-control">
+                                        <option value="">-- Chứng chỉ --</option>
+                                        @foreach (var cc in dsChungChi)
+                                        {
+                                            <option value="@cc.Id">@cc.TenChungChi</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="form-group mr-2">
+                                    <select name="TrangThai" id="FilterTrangThai" class="form-control">
+                                        <option value="">-- Trạng thái --</option>
+                                        <option value="1">Hoạt động</option>
+                                        <option value="0">Tạm ngưng</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-success mr-1">
+                                    TÌM KIẾM
+                                </button>
+
+                                <a href="/GiangVienChungChi" class="btn btn-warning">
+                                    TẤT CẢ
+                                </a>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                    <div class="uk-overflow-container">
+
+                        <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+
+                            <thead>
+                                <tr id="hdtb">
+                                    <th style="text-align:center">STT</th>
+                                    <th>MÃ GIẢNG VIÊN</th>
+                                    <th>CHỨNG CHỈ</th>
+                                    <th>SỐ HIỆU</th>
+                                    <th style="text-align:center">NGÀY CẤP</th>
+                                    <th style="text-align:center">NGÀY HẾT HẠN</th>
+                                    <th style="text-align:center">XÁC MINH</th>
+                                    <th style="text-align:center">TRẠNG THÁI</th>
+                                    <th style="text-align:center">#</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @if (Model.Any())
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        stt++;
+
+                                        <tr>
+                                            <td style="text-align:center">@stt</td>
+
+                                            <td>@item.GiangVien.HoTen <br />@item.MaGV</td>
+
+                                            <td>
+                                                @item.ChungChi?.TenChungChi
+                                                @if (item.ChungChi?.LoaiChungChi != null)
+                                                {
+                                                    <br />
+                                                    <small style="color:#666">
+                                                        (@item.ChungChi.LoaiChungChi.TenLoai)
+                                                    </small>
+                                                }
+                                            </td>
+
+                                            <td>@item.SoHieu</td>
+
+                                            <td style="text-align:center">
+                                                @(item.NgayCap.HasValue ? item.NgayCap.Value.ToString("dd/MM/yyyy") : "")
+                                            </td>
+
+                                            <td style="text-align:center">
+                                                @(item.NgayHetHan.HasValue ? item.NgayHetHan.Value.ToString("dd/MM/yyyy") : "")
+                                            </td>
+
+                                            <td style="text-align:center">
+                                                @switch (item.TrangThaiXacMinh)
+                                                {
+                                                    case 1:
+                                                        @Html.Raw("<span style='color:#009688'>ĐÃ XÁC MINH</span>")
+                                                        break;
+                                                    case 2:
+                                                        @Html.Raw("<span style='color:darkred'>KHÔNG HỢP LỆ</span>")
+                                                        break;
+                                                    case 3:
+                                                        @Html.Raw("<span style='color:#ff9800'>HẾT HẠN</span>")
+                                                        break;
+                                                    default:
+                                                        @Html.Raw("<span style='color:#6c757d'>CHƯA XÁC MINH</span>")
+                                                        break;
+                                                }
+                                            </td>
+
+                                            <td style="text-align:center">
+                                                @(item.TrangThai == 1
+                                                    ? Html.Raw("<span style='color:#009688'>HOẠT ĐỘNG</span>")
+                                                    : Html.Raw("<span style='color:darkred'>TẠM NGƯNG</span>"))
+                                            </td>
+
+                                            <td align="center">
+                                                <a href="/GiangVienChungChi/Edit/@item.Id">
+                                                    <i class="md-icon material-icons uk-text-success"></i>
+                                                </a>
+                                                @if (!string.IsNullOrWhiteSpace(item.DuongDanFile))
+                                                {
+                                                    var fileUrl = item.DuongDanFile.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                                                    ? item.DuongDanFile
+                                                    : Url.Content(item.DuongDanFile);
+
+                                                    <a href="javascript:void(0)"
+                                                       class="btn-preview-file"
+                                                       data-file="@fileUrl"
+                                                       title="Xem file">
+                                                        <i class="md-icon material-icons uk-text-primary">visibility</i>
+                                                    </a>
+                                                }
+                                                <a href="javascript:void(0)"
+                                                   class="@(item.TrangThai == 1 ? "btn-delete" : "btn-activate")"
+                                                   data-id="@item.Id">
+
+                                                    <i class="md-icon material-icons @(item.TrangThai == 1 ? "uk-text-danger" : "uk-text-success")">
+                                                        @(item.TrangThai == 1 ? "delete" : "replay")
+                                                    </i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="9">KHÔNG CÓ DỮ LIỆU</td>
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                        <div class="pagination-container">
+
+                            @{
+                                int totalPage = (int)Math.Ceiling((double)ViewBag.TotalRecord / ViewBag.PageSize);
+                                int currentPage = ViewBag.CurrentPage;
+                            }
+
+                            @if (totalPage > 1)
+                            {
+                                <ul class="pagination justify-content-center">
+
+                                    <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                                        <a class="page-link"
+                                           href="@Url.Action("Index", new {
+                                               page = currentPage - 1,
+                                               TuKhoa = ViewBag.TuKhoa,
+                                               MaGV = ViewBag.MaGV,
+                                               ChungChiId = ViewBag.ChungChiId,
+                                               TrangThai = ViewBag.TrangThai
+                                           })">«</a>
+                                    </li>
+
+                                    @for (int i = 1; i <= totalPage; i++)
+                                    {
+                                        <li class="page-item @(i == currentPage ? "active" : "")">
+                                            <a class="page-link"
+                                               href="@Url.Action("Index", new {
+                                                   page = i,
+                                                   TuKhoa = ViewBag.TuKhoa,
+                                                   MaGV = ViewBag.MaGV,
+                                                   ChungChiId = ViewBag.ChungChiId,
+                                                   TrangThai = ViewBag.TrangThai
+                                               })">@i</a>
+                                        </li>
+                                    }
+
+                                    <li class="page-item @(currentPage >= totalPage ? "disabled" : "")">
+                                        <a class="page-link"
+                                           href="@Url.Action("Index", new {
+                                               page = currentPage + 1,
+                                               TuKhoa = ViewBag.TuKhoa,
+                                               MaGV = ViewBag.MaGV,
+                                               ChungChiId = ViewBag.ChungChiId,
+                                               TrangThai = ViewBag.TrangThai
+                                           })">»</a>
+                                    </li>
+
+                                </ul>
+                            }
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast"
+     style="display:none; position:fixed; top:20px; right:20px;
+padding:10px 15px; color:#fff; z-index:9999">
+</div>
+
+<script>
+    function showToast(msg, ok = true) {
+        const t = $("#toast");
+        t.text(msg)
+            .css("background", ok ? "#28a745" : "#dc3545")
+            .fadeIn(200);
+        setTimeout(() => t.fadeOut(300), 2500);
+    }
+</script>
+
+<script>
+    (function () {
+        const maGV = "@ViewBag.MaGV";
+        const chungChiId = "@ViewBag.ChungChiId";
+        const trangThai = "@ViewBag.TrangThai";
+
+        const maGVSelect = document.getElementById("FilterMaGV");
+        const chungChiSelect = document.getElementById("FilterChungChiId");
+        const trangThaiSelect = document.getElementById("FilterTrangThai");
+
+        if (maGVSelect && maGV !== "") {
+            maGVSelect.value = maGV;
+        }
+
+        if (chungChiSelect && chungChiId !== "") {
+            chungChiSelect.value = chungChiId;
+        }
+
+        if (trangThaiSelect && trangThai !== "") {
+            trangThaiSelect.value = trangThai;
+        }
+    })();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    $(document).on("click", ".btn-delete,.btn-activate", function () {
+
+        const btn = $(this);
+        const id = btn.data("id");
+        const isDelete = btn.hasClass("btn-delete");
+        const newStatus = isDelete ? 0 : 1;
+
+        Swal.fire({
+            title: "Xác nhận",
+            text: isDelete ? "Tạm ngưng chứng chỉ giảng viên?" : "Kích hoạt lại chứng chỉ giảng viên?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Đồng ý",
+            cancelButtonText: "Hủy"
+        }).then((result) => {
+
+            if (!result.isConfirmed) return;
+
+            $.ajax({
+                url: "/GiangVienChungChi/Delete",
+                type: "POST",
+                data: {
+                    id: id,
+                    status: newStatus,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function (res) {
+                    if (res.success) {
+
+                        showToast(res.message);
+
+                        const row = btn.closest("tr");
+
+                        if (newStatus === 0) {
+                            row.find("td:eq(7)").html('<span style="color:darkred">TẠM NGƯNG</span>');
+                        } else {
+                            row.find("td:eq(7)").html('<span style="color:#009688">HOẠT ĐỘNG</span>');
+                        }
+
+                        if (newStatus === 0) {
+                            btn.removeClass("btn-delete")
+                                .addClass("btn-activate")
+                                .html('<i class="md-icon material-icons uk-text-success">replay</i>');
+                        } else {
+                            btn.removeClass("btn-activate")
+                                .addClass("btn-delete")
+                                .html('<i class="md-icon material-icons uk-text-danger">delete</i>');
+                        }
+
+                    } else {
+                        showToast(res.message, false);
+                    }
+                },
+                error: function () {
+                    showToast("Không thể cập nhật trạng thái chứng chỉ giảng viên.", false);
+                }
+            });
+
+        });
+    });
+</script>
+<div class="modal fade" id="filePreviewModal" tabindex="-1" role="dialog" aria-labelledby="filePreviewModalLabel" aria-hidden="true" style="margin-top:50px">
+    <div class="modal-dialog modal-xl" role="document" style="max-width:90%;">
+        <div class="modal-content" style="border-radius:0;">
+            <div class="modal-header">
+                <h5 class="modal-title" id="filePreviewModalLabel">XEM NHANH FILE MINH CHỨNG</h5>
+                <button type="button" class="close btnClosePreview" data-dismiss="modal" aria-label="Đóng">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body" style="height:75vh;">
+                <div id="filePreviewContainer" style="width:100%; height:100%;">
+                    <iframe id="filePreviewFrame"
+                            src=""
+                            style="width:100%; height:100%; border:none; display:none;">
+                    </iframe>
+
+                    <img id="filePreviewImage"
+                         src=""
+                         style="max-width:100%; max-height:100%; display:none; margin:auto;" />
+
+                    <div id="filePreviewMessage"
+                         style="display:none; text-align:center; padding-top:40px;">
+                        <p style="font-weight:600;">Không thể xem trực tiếp file này trong modal.</p>
+                        <a id="filePreviewLink" href="#" target="_blank" class="btn btn-primary">
+                            MỞ FILE Ở TAB MỚI
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <a id="filePreviewDownload" href="#" target="_blank" class="btn btn-success">
+                    MỞ FILE
+                </a>
+                <button type="button" id="btnClosePreview" class="btn btn-secondary btnClosePreview" data-dismiss="modal">ĐÓNG</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    $(document).on("click", ".btnClosePreview", function () {
+        $("#filePreviewModal").modal("hide");
+        resetPreviewModal();
+    });
+    function resetPreviewModal() {
+        $("#filePreviewFrame").hide().attr("src", "");
+        $("#filePreviewImage").hide().attr("src", "");
+        $("#filePreviewMessage").hide();
+        $("#filePreviewLink").attr("href", "#");
+        $("#filePreviewDownload").attr("href", "#");
+    }
+
+    function getFileExtension(url) {
+        if (!url) return "";
+        const cleanUrl = url.split('?')[0].split('#')[0];
+        const parts = cleanUrl.split('.');
+        return parts.length > 1 ? parts.pop().toLowerCase() : "";
+    }
+
+    $(document).on("click", ".btn-preview-file", function () {
+        const fileUrl = $(this).data("file");
+        const ext = getFileExtension(fileUrl);
+
+        resetPreviewModal();
+
+        $("#filePreviewDownload").attr("href", fileUrl);
+        $("#filePreviewLink").attr("href", fileUrl);
+
+        const imageExts = ["jpg", "jpeg", "png", "gif", "bmp", "webp"];
+        const pdfExts = ["pdf"];
+
+        if (imageExts.includes(ext)) {
+            $("#filePreviewImage").attr("src", fileUrl).show();
+        }
+        else if (pdfExts.includes(ext)) {
+            $("#filePreviewFrame").attr("src", fileUrl).show();
+        }
+        else {
+            $("#filePreviewMessage").show();
+        }
+
+        $("#filePreviewModal").modal("show");
+    });
+
+    $('#filePreviewModal').on('hidden.bs.modal', function () {
+        resetPreviewModal();
+    });
+</script>

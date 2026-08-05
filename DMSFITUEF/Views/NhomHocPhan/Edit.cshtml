@@ -1,0 +1,180 @@
+﻿@model DMSFITUEF.Models.Academic.NhomHocPhan
+
+@{
+    ViewBag.Title = "CHỈNH SỬA NHÓM HỌC PHẦN";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .btn {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        CHỈNH SỬA NHÓM HỌC PHẦN
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%;margin:0 auto">
+
+                    <div class="modalForm">
+                        <form action="/NhomHocPhan/Edit" method="post" id="MHF">
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="Id" value="@Model.Id" />
+
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div class="alert alert-danger validation-summary">
+                                    <strong>Không thể lưu dữ liệu:</strong>
+                                    @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                                </div>
+                            }
+
+                            <!-- KHÓA -->
+                            <div class="form-group">
+                                <label>KHÓA HỌC</label>
+                                @Html.DropDownList(
+                                         "MaKhoa",
+                                         (SelectList)ViewBag.KhoaHocList,
+                                         "-- Chọn khóa --",
+                                         new { @class = "form-control", id = "MaKhoa", required = "required" })
+                            </div>
+
+                            <!-- TÊN NHÓM -->
+                            <div class="form-group">
+                                <label>TÊN NHÓM</label>
+                                <input required
+                                       type="text"
+                                       name="TenNhom"
+                                       value="@Model.TenNhom"
+                                       class="form-control"
+                                       placeholder="Ví dụ: Kiến thức chuyên ngành" />
+                            </div>
+
+                            <!-- DUP CHECK -->
+                            <div id="dupBox"
+                                 class="alert"
+                                 style="display:none;border-radius:0px;margin-top:10px">
+                            </div>
+
+                            <!-- MÔ TẢ -->
+                            <div class="form-group">
+                                <label>MÔ TẢ</label>
+<textarea name="MoTa" rows="3" class="form-control">@Model.MoTa</textarea>
+                            </div>
+
+                            <!-- TRẠNG THÁI -->
+                            <div class="form-group">
+                                <label>TRẠNG THÁI</label>
+                                <select name="TrangThai" class="form-control">
+                                    <option value="1" selected="@(Model.TrangThai==1)">Hoạt động</option>
+                                    <option value="0" selected="@(Model.TrangThai==0)">Tạm ngưng</option>
+                                </select>
+                            </div>
+
+                            <div class="uk-modal-footer uk-text-right"
+                                 style="max-width:100%;margin:0 auto;background:none;border:none">
+
+                                <button type="button" class="btn btn-success" id="btnConfirmEdit">
+                                    LƯU CẬP NHẬT
+                                </button>
+
+                                <a href="/NhomHocPhan" class="btn btn-primary">
+                                    QUAY LẠI
+                                </a>
+
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+
+    function setDupUI(ok, message) {
+
+        const box = $("#dupBox");
+
+        box.show();
+
+        if (ok) {
+            box.removeClass("alert-danger").addClass("alert-success");
+            box.text("Tên nhóm hợp lệ.");
+            $("#btnConfirmEdit").prop("disabled", false);
+        }
+        else {
+            box.removeClass("alert-success").addClass("alert-danger");
+            box.text(message);
+            $("#btnConfirmEdit").prop("disabled", true);
+        }
+    }
+
+    function checkDuplicate() {
+
+        let ten = $('input[name="TenNhom"]').val();
+        let maKhoa = $("#MaKhoa").val();
+        let id = @Model.Id;
+
+        if (!ten || !maKhoa) {
+            $("#dupBox").hide();
+            $("#btnConfirmEdit").prop("disabled", false);
+            return;
+        }
+
+        $.get("/NhomHocPhan/CheckDuplicateEdit",
+            {
+                tenNhom: ten,
+                maKhoa: maKhoa,
+                id: id
+            },
+            function (res) {
+                setDupUI(res.ok, res.message);
+            });
+    }
+
+    $('input[name="TenNhom"]').on("input", checkDuplicate);
+    $("#MaKhoa").on("change", checkDuplicate);
+
+    $("#btnConfirmEdit").click(function () {
+
+        Swal.fire({
+            title: "Xác nhận",
+            text: "Cập nhật nhóm học phần?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Lưu"
+        }).then(r => {
+            if (r.isConfirmed) {
+                $("#btnConfirmEdit")
+                    .prop("disabled", true)
+                    .text("ĐANG LƯU...");
+                $("#MHF").submit();
+            }
+        });
+
+    });
+
+</script>

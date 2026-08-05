@@ -1,0 +1,365 @@
+﻿@model IEnumerable<DMSFITUEF.Models.Profile.GiangVien>
+
+@{
+    ViewBag.Title = "QUẢN LÝ GIẢNG VIÊN";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int pageSize = ViewBag.PageSize ?? 10;
+    int totalRecord = ViewBag.TotalRecord ?? 0;
+    int totalPage = (int)Math.Ceiling((double)totalRecord / pageSize);
+    int stt = (currentPage - 1) * pageSize;
+
+    var dsNganh = ViewBag.DSNganh as List<DMSFITUEF.Models.Academic.Nganh> ?? new List<DMSFITUEF.Models.Academic.Nganh>();
+    var dsHocVi = ViewBag.DSHocVi as List<DMSFITUEF.Models.Academic.HocVi> ?? new List<DMSFITUEF.Models.Academic.HocVi>();
+    var dsNguoiDung = ViewBag.DSNguoiDung as List<DMSFITUEF.Models.ApplicationUser> ?? new List<DMSFITUEF.Models.ApplicationUser>();
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+        }
+
+    .img-thumb {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border: 1px solid #ddd;
+    }
+
+    .pagination {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .pagination li {
+            float: none !important;
+        }
+
+        .pagination .page-item {
+            margin: 0 3px;
+        }
+
+        .pagination .page-link {
+            all: unset !important;
+            display: inline-flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            min-width: 28px !important;
+            height: 36px !important;
+            padding: 0 8px !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            border-radius: 4px !important;
+            border: 1px solid #dee2e6 !important;
+            background-color: #fff !important;
+            color: #007bff !important;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #009688 !important;
+            border-color: #009688 !important;
+            color: #fff !important;
+        }
+
+        .pagination .page-item.disabled .page-link {
+            color: #ccc !important;
+            pointer-events: none;
+            background-color: #f8f9fa !important;
+            border-color: #dee2e6 !important;
+        }
+</style>
+
+<div id="page_content">
+
+    @Html.AntiForgeryToken()
+
+    <div class="uk-grid" style="margin-top:10px">
+        <div class="uk-width-1-1">
+
+            <div class="md-card">
+
+                <div class="md-card-toolbar">
+                    <div class="md-card-toolbar-actions">
+                        <a href="/GiangVien/Create">
+                            <i class="md-icon material-icons uk-text-success"></i>
+                        </a>
+                    </div>
+
+                    <h3 class="md-card-toolbar-heading-text">
+                        QUẢN LÝ GIẢNG VIÊN
+                    </h3>
+                </div>
+
+                <div class="md-card-content">
+
+                    <div class="panel-heading clearfix" style="margin-top:-10px;margin-bottom:5px">
+                        <div class="input-group pull-right">
+                            <form class="form-inline" method="get" style="width:100%">
+
+                                <div class="form-group mr-2" style="width:20%">
+                                    <input class="form-control"
+                                           type="search"
+                                           name="TuKhoa"
+                                           value="@ViewBag.TuKhoa"
+                                           placeholder="Mã GV, họ tên, CCCD..."
+                                           style="width:100%" />
+                                </div>
+
+                                <div class="form-group mr-2">
+                                    <select name="NganhId" id="FilterNganhId" class="form-control">
+                                        <option value="">-- Ngành --</option>
+                                        @foreach (var nganh in dsNganh)
+                                        {
+                                            <option value="@nganh.MaNganh">@nganh.TenNganh</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="form-group mr-2">
+                                    <select name="MaHocVi" id="FilterMaHocVi" class="form-control">
+                                        <option value="">-- Học vị --</option>
+                                        @foreach (var hv in dsHocVi)
+                                        {
+                                            <option value="@hv.MaHocVi">@hv.TenHocVi</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="form-group mr-2">
+                                    <select name="UserId" id="FilterUserId" class="form-control">
+                                        <option value="">-- Tài khoản --</option>
+                                        @foreach (var user in dsNguoiDung)
+                                        {
+                                            <option value="@user.Id">@user.UserName</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="form-group mr-2">
+                                    <select name="TrangThai" id="FilterTrangThai" class="form-control">
+                                        <option value="">-- Trạng thái --</option>
+                                        <option value="1">Hoạt động</option>
+                                        <option value="0">Tạm ngưng</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-success mr-1">TÌM KIẾM</button>
+                                <a href="/GiangVien" class="btn btn-warning">TẤT CẢ</a>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="uk-overflow-container">
+
+                        <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+                            <thead>
+                                <tr id="hdtb">
+                                    <th style="text-align:center">STT</th>
+                                    <th>ẢNH</th>
+                                    <th>MÃ GV</th>
+                                    <th>HỌ TÊN</th>
+                                    <th>NGÀNH</th>
+                                    <th>HỌC VỊ</th>
+                                    <th>TÀI KHOẢN</th>
+                                    <th>CCCD</th>
+                                    <th>SỐ TÀI KHOẢN</th>
+                                    <th style="text-align:center">TRẠNG THÁI</th>
+                                    <th style="text-align:center">#</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        stt++;
+
+                                        <tr>
+                                            <td style="text-align:center">@stt</td>
+                                            <td style="text-align:center">
+                                                @if (!string.IsNullOrWhiteSpace(item.HinhAnh))
+                                                {
+                                                    <img src="@item.HinhAnh" class="img-thumb" />
+                                                }
+                                            </td>
+                                            <td>@item.MaGV</td>
+                                            <td>@item.HoTen</td>
+                                            <td>@item.Nganh?.TenNganh</td>
+                                            <td>@item.HocVi?.TenHocVi</td>
+                                            <td>@item.User?.UserName</td>
+                                            <td>@item.CCCD</td>
+                                            <td>@item.SoTaiKhoan</td>
+                                            <td style="text-align:center">
+                                                @(item.TrangThai == 1
+                                                    ? Html.Raw("<span style='color:#009688'>HOẠT ĐỘNG</span>")
+                                                    : Html.Raw("<span style='color:darkred'>TẠM NGƯNG</span>"))
+                                            </td>
+                                            <td align="center">
+                                                <a href="/GiangVien/Edit/@item.MaGV">
+                                                    <i class="md-icon material-icons uk-text-success"></i>
+                                                </a>
+
+                                                <a href="javascript:void(0)"
+                                                   class="@(item.TrangThai == 1 ? "btn-delete" : "btn-activate")"
+                                                   data-id="@item.MaGV">
+
+                                                    <i class="md-icon material-icons @(item.TrangThai == 1 ? "uk-text-danger" : "uk-text-success")">
+                                                        @(item.TrangThai == 1 ? "delete" : "replay")
+                                                    </i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="11" style="text-align:center">KHÔNG CÓ DỮ LIỆU</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        <div class="pagination-container">
+                            @if (totalPage > 1)
+                            {
+                                <ul class="pagination justify-content-center">
+                                    <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                                        <a class="page-link"
+                                           href="@Url.Action("Index", new {
+                                               page = currentPage - 1,
+                                               TuKhoa = ViewBag.TuKhoa,
+                                               NganhId = ViewBag.NganhId,
+                                               MaHocVi = ViewBag.MaHocVi,
+                                               UserId = ViewBag.UserId,
+                                               TrangThai = ViewBag.TrangThai
+                                           })">«</a>
+                                    </li>
+
+                                    @for (int i = 1; i <= totalPage; i++)
+                                    {
+                                        <li class="page-item @(i == currentPage ? "active" : "")">
+                                            <a class="page-link"
+                                               href="@Url.Action("Index", new {
+                                                   page = i,
+                                                   TuKhoa = ViewBag.TuKhoa,
+                                                   NganhId = ViewBag.NganhId,
+                                                   MaHocVi = ViewBag.MaHocVi,
+                                                   UserId = ViewBag.UserId,
+                                                   TrangThai = ViewBag.TrangThai
+                                               })">@i</a>
+                                        </li>
+                                    }
+
+                                    <li class="page-item @(currentPage >= totalPage ? "disabled" : "")">
+                                        <a class="page-link"
+                                           href="@Url.Action("Index", new {
+                                               page = currentPage + 1,
+                                               TuKhoa = ViewBag.TuKhoa,
+                                               NganhId = ViewBag.NganhId,
+                                               MaHocVi = ViewBag.MaHocVi,
+                                               UserId = ViewBag.UserId,
+                                               TrangThai = ViewBag.TrangThai
+                                           })">»</a>
+                                    </li>
+                                </ul>
+                            }
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast"
+     style="display:none; position:fixed; top:20px; right:20px; padding:10px 15px; color:#fff; z-index:9999">
+</div>
+
+<script>
+    function showToast(msg, ok = true) {
+        const t = $("#toast");
+        t.text(msg)
+            .css("background", ok ? "#28a745" : "#dc3545")
+            .fadeIn(200);
+        setTimeout(() => t.fadeOut(300), 2500);
+    }
+
+    (function () {
+        const nganhId = "@ViewBag.NganhId";
+        const maHocVi = "@ViewBag.MaHocVi";
+        const userId = "@ViewBag.UserId";
+        const trangThai = "@ViewBag.TrangThai";
+
+        if ($("#FilterNganhId").length && nganhId !== "") $("#FilterNganhId").val(nganhId);
+        if ($("#FilterMaHocVi").length && maHocVi !== "") $("#FilterMaHocVi").val(maHocVi);
+        if ($("#FilterUserId").length && userId !== "") $("#FilterUserId").val(userId);
+        if ($("#FilterTrangThai").length && trangThai !== "") $("#FilterTrangThai").val(trangThai);
+    })();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    $(document).on("click", ".btn-delete,.btn-activate", function () {
+
+        const btn = $(this);
+        const id = btn.data("id");
+        const isDelete = btn.hasClass("btn-delete");
+        const newStatus = isDelete ? 0 : 1;
+
+        Swal.fire({
+            title: "Xác nhận",
+            text: isDelete ? "Tạm ngưng giảng viên?" : "Kích hoạt lại giảng viên?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Đồng ý",
+            cancelButtonText: "Hủy"
+        }).then((result) => {
+
+            if (!result.isConfirmed) return;
+
+            $.ajax({
+                url: "/GiangVien/Delete",
+                type: "POST",
+                data: {
+                    id: id,
+                    status: newStatus,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function (res) {
+                    if (res.success) {
+                        showToast(res.message);
+                        location.reload();
+                    } else {
+                        showToast(res.message, false);
+                    }
+                },
+                error: function () {
+                    showToast("Không thể cập nhật trạng thái giảng viên.", false);
+                }
+            });
+        });
+    });
+</script>

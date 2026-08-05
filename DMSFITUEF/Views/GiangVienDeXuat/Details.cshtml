@@ -1,0 +1,440 @@
+﻿@model DMSFITUEF.Models.GiangVienClient.DeXuatGiangVien
+
+@{
+    ViewBag.Title = "CHI TIẾT ĐỀ XUẤT";
+    Layout = "~/Views/Shared/_LayoutGiangVien.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .btn, .form-control, textarea {
+        border-radius: 0 !important;
+    }
+
+    .proposal-page {
+        margin-top: 10px;
+    }
+
+    .proposal-info-box {
+        border: 1px solid #e5e5e5;
+        border-left: 4px solid #009688;
+        background: #fff;
+        padding: 12px 15px;
+        margin-bottom: 10px;
+        min-height: 74px;
+    }
+
+    .proposal-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #777;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .proposal-value {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        line-height: 1.5;
+    }
+
+    .proposal-section {
+        border: 1px solid #e5e5e5;
+        background: #fff;
+        margin-bottom: 10px;
+    }
+
+    .proposal-section-header {
+        padding: 10px 15px;
+        border-bottom: 1px solid #e5e5e5;
+        background: #fafafa;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #333;
+    }
+
+    .proposal-section-body {
+        padding: 12px;
+    }
+
+    .proposal-content-box {
+        border: 1px solid #e5e5e5;
+        border-left: 4px solid #009688;
+        background: #fbfbfb;
+        padding: 14px;
+        line-height: 1.7;
+        min-height: 95px;
+        color: #222;
+        white-space: pre-line;
+    }
+
+    .faculty-response-card {
+        border: 1px solid #d7eadf;
+        background: #fff;
+        margin-bottom: 10px;
+    }
+
+    .faculty-response-header {
+        padding: 10px 15px;
+        border-bottom: 1px solid #d7eadf;
+        background: #f7fffa;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: #155724;
+        border-left: 4px solid #28a745;
+    }
+
+    .faculty-response-body {
+        padding: 12px;
+    }
+
+    .response-message-box {
+        border: 1px solid #bfe5d2;
+        border-left: 4px solid #28a745;
+        background: #f8fff9;
+        padding: 14px;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 10px;
+        min-height: 95px;
+    }
+
+    .response-icon {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        border-radius: 50%;
+        background: #28a745;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: 700;
+        margin-top: 2px;
+    }
+
+    .response-text {
+        flex: 1;
+        font-size: 15px;
+        color: #222;
+        line-height: 1.7;
+        white-space: pre-line;
+    }
+
+    .response-meta-row {
+        border-top: 1px dashed #d8d8d8;
+        border-bottom: 1px dashed #d8d8d8;
+        padding: 8px 0;
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+
+    .response-meta-item {
+        width: 50%;
+        display: flex;
+        align-items: center;
+        padding: 6px 18px;
+    }
+
+        .response-meta-item:first-child {
+            border-right: 1px solid #e5e5e5;
+        }
+
+    .meta-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        border-radius: 50%;
+        background: #e9f7f5;
+        color: #009688;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+        font-weight: 700;
+    }
+
+    .meta-label {
+        font-size: 12px;
+        color: #555;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .meta-value {
+        font-size: 14px;
+        color: #222;
+        margin-top: 2px;
+    }
+
+    .response-note-box {
+        border: 1px solid #b8daff;
+        background: #f5faff;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #1f4f7a;
+        font-size: 14px;
+    }
+
+    .response-note-icon {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        border-radius: 50%;
+        background: #e7f1ff;
+        color: #007bff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+    }
+
+    .empty-response-box {
+        border: 1px solid #ffeeba;
+        border-left: 4px solid #ffc107;
+        background: #fff8e1;
+        padding: 12px;
+        color: #856404;
+        font-weight: 600;
+    }
+
+    .admin-transfer-box {
+        border: 1px solid #f5c6cb;
+        border-left: 4px solid #dc3545;
+        background: #fff5f5;
+        padding: 12px;
+        color: #721c24;
+        margin-bottom: 10px;
+        white-space: pre-line;
+    }
+
+    .proposal-action-box {
+        text-align: right;
+        margin-top: 6px;
+    }
+
+    @@media (max-width: 768px) {
+        .response-meta-item {
+            width: 100%;
+            border-right: 0 !important;
+            padding: 6px 0;
+        }
+
+        .response-message-box {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="uk-grid proposal-page">
+    <div class="uk-width-1-1">
+
+        <div class="md-card">
+            <div class="md-card-toolbar">
+                <h3 class="md-card-toolbar-heading-text">
+                    CHI TIẾT ĐỀ XUẤT
+                </h3>
+            </div>
+
+            <div class="md-card-content">
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="proposal-info-box">
+                            <div class="proposal-label">Học kỳ</div>
+                            <div class="proposal-value">
+                                @(Model.HocKy?.TenHocKy ?? "Không xác định")
+                                @if (Model.HocKy != null)
+                                {
+                                    <span> - @Model.HocKy.NamHoc</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="proposal-info-box">
+                            <div class="proposal-label">Danh mục</div>
+                            <div class="proposal-value">
+                                @(Model.DanhMucDeXuat?.TenDanhMuc ?? "Không xác định")
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="proposal-info-box">
+                            <div class="proposal-label">Đợt mời giảng</div>
+                            <div class="proposal-value">
+                                @(Model.DotMoiGiang?.TenDot ?? "Không xác định")
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="proposal-info-box">
+                            <div class="proposal-label">Ngành đề xuất</div>
+                            <div class="proposal-value">
+                                @(Model.Nganh?.TenNganh ?? "Không xác định")
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="proposal-info-box">
+                            <div class="proposal-label">Người xử lý</div>
+                            <div class="proposal-value">
+                                @if (Model.CapXuLy == 1)
+                                {
+                                    <span>@(Model.GiangVienPhuTrachXuLy?.HoTen ?? "Đang xử lý")</span>
+                                }
+                                else
+                                {
+                                    <span class="text-danger">Khoa Công nghệ thông tin</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="proposal-info-box">
+                            <div class="proposal-label">Trạng thái</div>
+                            <div class="proposal-value">
+                                @if (Model.TrangThai == 1)
+                                {
+                                    <span class="text-warning">Chờ phản hồi</span>
+                                }
+                                else if (Model.TrangThai == 2)
+                                {
+                                    <span class="text-success">Đã phản hồi</span>
+                                }
+                                else if (Model.TrangThai == 3)
+                                {
+                                    <span class="text-secondary">Đã đóng</span>
+                                }
+                                else
+                                {
+                                    <span class="text-danger">Đang phản hồi</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @if (Model.CapXuLy == 2 && !string.IsNullOrWhiteSpace(Model.LyDoChuyenAdmin))
+                {
+                    <div class="admin-transfer-box">
+                        <strong>Đề xuất được chuyển đến Khoa Công nghệ thông tin:</strong>
+                        <div>@Model.LyDoChuyenAdmin</div>
+
+                        @if (Model.NgayChuyenAdmin.HasValue)
+                        {
+                            <small>Ngày chuyển: @Model.NgayChuyenAdmin.Value.ToString("dd/MM/yyyy HH:mm")</small>
+                        }
+                    </div>
+                }
+
+                <div class="proposal-info-box">
+                    <div class="proposal-label">Tiêu đề đề xuất</div>
+                    <div class="proposal-value">
+                        @Model.TieuDe
+                    </div>
+                </div>
+
+                <div class="proposal-section">
+                    <div class="proposal-section-header">
+                        Nội dung đề xuất
+                    </div>
+
+                    <div class="proposal-section-body">
+                        <div class="proposal-content-box">
+                            @Model.NoiDung
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faculty-response-card">
+                    <div class="faculty-response-header">
+                        Phản hồi từ khoa
+                    </div>
+
+                    <div class="faculty-response-body">
+                        @if (!string.IsNullOrWhiteSpace(Model.PhanHoi))
+                        {
+                            <div class="response-message-box">
+                                <div class="response-icon">✓</div>
+
+                                <div class="response-text">
+                                    @Model.PhanHoi
+                                </div>
+                            </div>
+
+                            <div class="response-meta-row">
+                                <div class="response-meta-item">
+                                    <div class="meta-icon">👤</div>
+
+                                    <div>
+                                        <div class="meta-label">Người phản hồi</div>
+                                        <div class="meta-value">
+                                            @(Model.NguoiPhanHoi ?? "Không xác định")
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="response-meta-item">
+                                    <div class="meta-icon">📅</div>
+
+                                    <div>
+                                        <div class="meta-label">Thời gian phản hồi</div>
+                                        <div class="meta-value">
+                                            @(Model.NgayPhanHoi.HasValue
+                                                ? Model.NgayPhanHoi.Value.ToString("dd/MM/yyyy HH:mm")
+                                                : "Không xác định")
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="response-note-box">
+                                <div class="response-note-icon">i</div>
+                                <div>
+                                    Nếu cần trao đổi thêm, vui lòng liên hệ trực tiếp với Khoa.
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="empty-response-box">
+                                Đề xuất hiện chưa được phản hồi.
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="proposal-action-box">
+                    <a type="button" href="/giang-vien/de-xuat" class="btn btn-success">
+                        QUAY LẠI
+                    </a>
+
+                    @if (Model.TrangThai == 1
+                    && string.IsNullOrWhiteSpace(Model.PhanHoi)
+                    && Model.HocKy != null
+                    && Model.HocKy.HienTai == true)
+                    {
+                        <a class="btn btn-warning" href="/giang-vien/de-xuat/cap-nhat/@Model.Id" title="Cập nhật">
+                            CẬP NHẬT
+                        </a>
+                    }
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

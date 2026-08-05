@@ -1,0 +1,536 @@
+﻿@model IEnumerable<DMSFITUEF.Models.Academic.TaiLieuMonHoc>
+
+@{
+    ViewBag.Title = "QUẢN LÝ TÀI LIỆU MÔN HỌC";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int stt = (ViewBag.CurrentPage - 1) * ViewBag.PageSize;
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+        }
+
+    .pagination {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .pagination li {
+            float: none !important;
+        }
+
+        .pagination .page-item {
+            margin: 0 3px;
+        }
+
+        .pagination .page-link {
+            all: unset !important;
+            display: inline-flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            min-width: 28px !important;
+            height: 36px !important;
+            padding: 0 3px !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            border-radius: 4px !important;
+            border: 1px solid #dee2e6 !important;
+            background: #fff !important;
+            color: #007bff !important;
+            cursor: pointer;
+        }
+
+        .pagination .page-item.active .page-link {
+            background: #009688 !important;
+            border-color: #009688 !important;
+            color: #fff !important;
+        }
+
+    .bg-uef {
+        background: #e6fffa !important;
+    }
+</style>
+
+<div id="page_content">
+    @Html.AntiForgeryToken()
+
+    <div class="uk-grid" style="margin-top:10px">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+
+                <!-- HEADER -->
+                <div class="md-card-toolbar">
+                    <div class="md-card-toolbar-actions">
+                        <a href="/tailieumonhoc/create">
+                            <i class="md-icon material-icons uk-text-success"></i>
+                        </a>
+                    </div>
+                    <h3 class="md-card-toolbar-heading-text">
+                        QUẢN LÝ TÀI LIỆU MÔN HỌC
+                    </h3>
+                </div>
+
+                <div class="md-card-content">
+
+                    <!-- FILTER -->
+                    <div class="panel-heading clearfix"
+                         style="margin-top:-10px;margin-bottom:5px">
+                        <div class="input-group pull-right">
+                            <form class="form-inline" method="get"
+                                  style="width:100%">
+                                <!-- TỪ KHÓA -->
+                                <div class="form-group mr-2"
+                                     style="width:30%">
+                                    <input class="form-control"
+                                           type="search"
+                                           name="TuKhoa"
+                                           value="@ViewBag.TuKhoa"
+                                           placeholder="Tên tài liệu..."
+                                           style="width:100%" />
+                                </div>
+                                <!-- KHÓA -->
+                                <div class="form-group mr-2">
+                                    <select name="IdKhoaHoc"
+                                            id="ddlKhoaHoc"
+                                            class="form-control">
+                                        <option value="">-- Khóa học --</option>
+                                        @foreach (var kh in ViewBag.ListKhoaHoc)
+                                        {
+                                            <option value="@kh.Id"
+                                                    selected="@(ViewBag.IdKhoaHoc?.ToString()==kh.Id.ToString())">
+                                                @kh.TenKhoa
+                                            </option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <!-- MÔN -->
+                                <div class="form-group mr-2">
+                                    <select name="MaMon"
+                                            id="ddlMonHoc"
+                                            class="form-control">
+                                        <option value="">-- Môn học --</option>
+                                        @foreach (var mon in ViewBag.ListMon)
+                                        {
+                                            <option value="@mon.MaMon"
+                                                    selected="@(ViewBag.MaMon==mon.MaMon)">
+                                                @mon.TenMon
+                                            </option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="form-group mr-2">
+                                    <select name="MaLoaiTaiLieu"
+                                            class="form-control">
+
+                                        <option value="">-- Loại tài liệu --</option>
+
+                                        @foreach (var loai in ViewBag.ListLoaiTaiLieu)
+                                        {
+                                            <option value="@loai.Id"
+                                                    selected="@(ViewBag.MaLoaiTaiLieu?.ToString()==loai.Id.ToString())">
+                                                @loai.TenLoai
+                                            </option>
+                                        }
+
+                                    </select>
+                                </div>
+                                
+
+                                <button type="submit"
+                                        class="btn btn-success mr-1">
+                                    TÌM KIẾM
+                                </button>
+
+                                <a href="/tailieumonhoc"
+                                   class="btn btn-warning">
+                                    TẤT CẢ
+                                </a>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- TABLE -->
+                    <div class="uk-overflow-container">
+                        <table class="uk-table uk-table-border table-bordered table-hover"
+                               style="width:100%">
+                            <thead>
+                                <tr id="hdtb">
+                                    <th style="text-align:center">STT</th>
+                                    <th>KHÓA</th>
+                                    <th>MÃ HP</th>
+                                    <th>TÊN HP</th>
+                                    <th>TÊN TÀI LIỆU</th>
+                                    <th>LOẠI</th>
+                                    <th style="text-align:center">NGUỒN</th>
+                                    <th style="text-align:center">LƯỢT XEM</th>
+                                    <th style="text-align:center">TRẠNG THÁI</th>
+                                    <th style="text-align:center">#</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @if (Model.Any())
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        stt++;
+                                        <tr class="@(item.NguonGoc==0?"bg-uef":"")">
+
+                                            <td style="text-align:center">@stt</td>
+                                            <td>@item.MonHoc.KhoaHoc?.TenKhoa</td>
+                                            <td>@item.MonHoc.MaMon</td>
+                                            <td>@item.MonHoc.TenMon</td>
+                                            <td>@item.TenTaiLieu</td>
+                                            <td>@item.LoaiTaiLieu.TenLoai</td>
+
+                                            <td style="text-align:center">
+                                                @(item.NguonGoc == 0 ? "UEF" :
+                                                    item.NguonGoc == 1 ? "NGOÀI" : "KHÁC")
+                                            </td>
+
+                                            <td class="view-count"
+                                                style="text-align:center">
+                                                @item.SoLuotXem
+                                            </td>
+
+                                            <td style="text-align:center">
+                                                @(item.TrangThai == 1
+                                                    ? Html.Raw("<span style='color:#009688'>HOẠT ĐỘNG</span>")
+                                                    : Html.Raw("<span style='color:darkred'>TẠM NGƯNG</span>"))
+                                            </td>
+
+                                            <td align="center">
+                                                @if (item.DuongDan != null)
+                                                {
+                                                    <!-- XEM PDF -->
+                                                    <a href="javascript:void(0)"
+                                                       class="btn-view"
+                                                       data-id="@item.Id"
+                                                       data-url="@item.DuongDan">
+                                                        <i class="md-icon material-icons uk-text-primary">
+                                                            launch
+                                                        </i>
+                                                    </a>
+                                                }
+                                                <!-- EDIT -->
+                                                <a href="/tailieumonhoc/edit/@item.Id">
+                                                    <i class="md-icon material-icons uk-text-success">
+                                                        
+                                                    </i>
+                                                </a>
+
+                                                <!-- DELETE -->
+                                                <a href="javascript:void(0)"
+                                                   class="@(item.TrangThai==1?"btn-delete":"btn-activate")"
+                                                   data-id="@item.Id">
+                                                    <i class="md-icon material-icons
+                                        @(item.TrangThai==1?"uk-text-danger":"uk-text-success")">
+                                                        @(item.TrangThai == 1 ? "delete" : "replay")
+                                                    </i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="9">
+                                            KHÔNG CÓ DỮ LIỆU
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        <!-- PAGINATION -->
+                        @{
+                            int totalPage = (int)Math.Ceiling(
+                            (double)ViewBag.TotalRecord /
+                            ViewBag.PageSize);
+                            int currentPage = ViewBag.CurrentPage;
+                        }
+
+                        @if (totalPage > 1)
+                        {
+                            <ul class="pagination justify-content-center">
+                                @for (int i = 1; i <= totalPage; i++)
+                                {
+                                    <li class="page-item
+                            @(i==currentPage?"active":"")">
+                                        <a class="page-link"
+                                           href="@Url.Action("Index", new {
+                                   page=i,
+                                   IdKhoaHoc=ViewBag.IdKhoaHoc,
+                                   MaMon=ViewBag.MaMon,
+                                   TuKhoa=ViewBag.TuKhoa
+                               })">@i</a>
+                                    </li>
+                                }
+                            </ul>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ================= PDF MODAL ================= -->
+<div class="modal fade"
+     id="pdfModal"
+     tabindex="-1"
+     role="dialog"
+     aria-labelledby="pdfModalLabel"
+     aria-hidden="true" style="margin-top:30px">
+
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="pdfModalLabel">
+                    XEM TÀI LIỆU
+                </h5>
+
+                <!-- NÚT X CHUẨN -->
+                <button type="button"
+                        class="close btn-close-modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body p-0"
+                 style="height:80vh">
+
+                <iframe id="pdfFrame"
+                        width="100%"
+                        height="100%"
+                        style="border:none">
+                </iframe>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="toast"
+     style="display:none;
+            position:fixed;
+            top:20px;
+            right:20px;
+            padding:10px 15px;
+            color:#fff;
+            z-index:9999">
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function showToast(msg, ok = true) {
+        const t = $("#toast");
+        t.text(msg)
+            .css("background", ok ? "#28a745" : "#dc3545")
+            .fadeIn(200);
+
+        setTimeout(() => t.fadeOut(300), 2500);
+    }
+    $("#ddlKhoaHoc").change(function () {
+
+        const idKhoa = $(this).val();
+
+        $("#ddlMonHoc")
+            .html('<option value="">-- Môn học --</option>')
+            .prop("disabled", true);
+
+        if (!idKhoa) return;
+
+        $.get("/TaiLieuMonHoc/GetMonByKhoa",
+            { idKhoa: idKhoa },
+            function (data) {
+
+                $.each(data, function (i, item) {
+                    $("#ddlMonHoc").append(
+                        `<option value="${item.maMon}">
+                                ${item.tenMon}
+                             </option>`);
+                });
+
+                $("#ddlMonHoc").prop("disabled", false);
+            });
+    });
+    $(document).on("click", ".btn-view", function () {
+
+        const id = $(this).data("id");
+        const url = $(this).data("url");
+        const row = $(this).closest("tr");
+
+        if (!url) {
+            Swal.fire(
+                "Cảnh báo",
+                "Chưa có tài liệu",
+                "warning"
+            );
+            return;
+        }
+        $.post("/TaiLieuMonHoc/TangLuotXem",
+            {
+                id: id,
+                __RequestVerificationToken:
+                    $('input[name="__RequestVerificationToken"]').val()
+            },
+            function (res) {
+
+                if (res.success) {
+                    row.find(".view-count").text(res.view);
+                }
+            });
+        var extension = url.split('.').pop().toLowerCase();
+       
+        if (extension === "pdf")
+        { 
+            $("#pdfModal").modal("show");
+        }
+        else
+        {
+            showToast("Tài liệu sẽ được tải xuống...vui lòng chờ",true)
+        }
+        $("#pdfFrame").attr("src", url);
+    });
+
+    $('#pdfModal').on('hidden.bs.modal', function () {
+        $("#pdfFrame").attr("src", "");
+    });
+
+
+    // ================= SOFT DELETE =================
+    $(document).on("click",
+        ".btn-delete, .btn-activate",
+        function () {
+
+            const btn = $(this);
+            const id = btn.data("id");
+            const isDelete = btn.hasClass("btn-delete");
+            const newStatus = isDelete ? 0 : 1;
+
+            const confirmMsg = isDelete
+                ? "Bạn có chắc chắn muốn tạm ngưng tài liệu này?"
+                : "Bạn có chắc chắn muốn kích hoạt lại tài liệu này?";
+
+            Swal.fire({
+                title: "Xác nhận",
+                text: confirmMsg,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Đồng ý",
+                cancelButtonText: "Hủy",
+                confirmButtonColor: "#009688",
+                cancelButtonColor: "#d33",
+                heightAuto: false,
+                scrollbarPadding: false
+            }).then((result) => {
+
+                if (!result.isConfirmed) return;
+
+                $.ajax({
+                    url: "/TaiLieuMonHoc/Delete",
+                    type: "POST",
+                    data: {
+                        id: id,
+                        status: newStatus,
+                        __RequestVerificationToken:
+                            $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function (res) {
+
+                        if (!res.success) {
+                            showToast(res.message, false);
+                            return;
+                        }
+
+                        showToast(res.message);
+
+                        const row = btn.closest("tr");
+
+                        // 1️⃣ CẬP NHẬT TRẠNG THÁI (cột thứ 7 nếu tính từ 0)
+                        const statusCell = row.find("td:eq(7)");
+
+                        if (newStatus === 0) {
+                            statusCell.html(
+                                "<span style='color:darkred'>TẠM NGƯNG</span>"
+                            );
+                        } else {
+                            statusCell.html(
+                                "<span style='color:#009688'>HOẠT ĐỘNG</span>"
+                            );
+                        }
+
+                        // 2️⃣ ĐỔI ICON + CLASS
+                        if (newStatus === 0) {
+                            btn
+                                .removeClass("btn-delete")
+                                .addClass("btn-activate")
+                                .attr("title", "Kích hoạt lại")
+                                .html('<i class="md-icon material-icons uk-text-success">replay</i>');
+                        } else {
+                            btn
+                                .removeClass("btn-activate")
+                                .addClass("btn-delete")
+                                .attr("title", "Tạm ngưng")
+                                .html('<i class="md-icon material-icons uk-text-danger">delete</i>');
+                        }
+
+                    },
+                    error: function () {
+                        showToast("Có lỗi xảy ra.", false);
+                    }
+                });
+            });
+        });
+
+</script>
+
+
+<script>
+    // Đóng khi nhấn X
+    $(document).on("click", ".btn-close-modal", function () {
+        closePdfModal();
+    });
+
+    // Đóng khi click ra ngoài
+    $(document).on("click", "#pdfModal", function (e) {
+        if ($(e.target).hasClass("modal")) {
+            closePdfModal();
+        }
+    });
+
+    // Đóng bằng ESC
+    $(document).keyup(function (e) {
+        if (e.key === "Escape") {
+            closePdfModal();
+        }
+    });
+
+    function closePdfModal() {
+        $("#pdfModal").modal("hide");
+        $("#pdfFrame").attr("src", "");
+    }
+</script>

@@ -1,0 +1,73 @@
+﻿@model DMSFITUEF.Models.moigiang.CapThu
+
+@{
+    ViewBag.Title = "CẬP NHẬT CẶP THỨ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn, textarea {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        CẬP NHẬT CẶP THỨ
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:70%; margin:0 auto !important">
+                    <form action="/CapThu/Edit/@Model.Id" method="post" id="CTF">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.Id)
+
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger validation-summary">
+                                <strong>Không thể lưu dữ liệu:</strong>
+                                @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                            </div>
+                        }
+
+                        <div class="form-group">
+                            <label>MÃ CẶP THỨ</label>
+                            @Html.TextBoxFor(m => m.MaCapThu, new { @class = "form-control", @required = "required" })
+                            @Html.ValidationMessageFor(m => m.MaCapThu, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>TÊN CẶP THỨ</label>
+                            @Html.TextBoxFor(m => m.TenCapThu, new { @class = "form-control", @required = "required" })
+                            @Html.ValidationMessageFor(m => m.TenCapThu, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="text-right">
+                            <button type="submit" class="btn btn-success">CẬP NHẬT</button>
+                            <a href="/CapThu" class="btn btn-primary">QUAY LẠI</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

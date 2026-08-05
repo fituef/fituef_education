@@ -1,0 +1,161 @@
+﻿@model DMSFITUEF.Models.ViewModels.DangKyLichDayCreateVM
+
+@{
+    ViewBag.Title = "ĐĂNG KÝ LỊCH DẠY";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn, textarea {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+
+    .ca-box {
+        border: 1px solid #dee2e6;
+        padding: 12px;
+        display: block;
+        cursor: pointer;
+        min-height: 90px;
+        background: #fff;
+    }
+
+        .ca-box:hover {
+            border-color: #009688;
+            background: #f8fffd;
+        }
+
+        .ca-box input {
+            margin-right: 6px;
+        }
+
+    .ca-title {
+        font-weight: 600;
+        color: #009688;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        ĐĂNG KÝ LỊCH DẠY
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto !important">
+
+                    <form asp-action="Create" asp-controller="DangKyLichDayGiangVien" method="post" id="DKLD">
+                        @Html.AntiForgeryToken()
+
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger validation-summary">
+                                <strong>Không thể lưu dữ liệu:</strong>
+                                @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                            </div>
+                        }
+
+                        <input asp-for="MaGV" type="hidden" />
+
+                        <div class="form-group">
+                            <label>GIẢNG VIÊN</label>
+                            <input type="text"
+                                   class="form-control"
+                                   value="@ViewBag.MaGV - @ViewBag.HoTenGV"
+                                   readonly />
+                            <span asp-validation-for="MaGV" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>HỌC KỲ</label>
+                            <select asp-for="MaHocKy" asp-items="ViewBag.HocKys" class="form-control">
+                                <option value="">-- Chọn học kỳ --</option>
+                            </select>
+                            <span asp-validation-for="MaHocKy" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>CẶP THỨ</label>
+                            <select asp-for="CapThuId" asp-items="ViewBag.CapThus" class="form-control">
+                                <option value="">-- Chọn cặp thứ --</option>
+                            </select>
+                            <span asp-validation-for="CapThuId" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>CA HỌC</label>
+
+                            <div class="row">
+                                @if (ViewBag.CaHocs != null)
+                                {
+                                    foreach (var ca in ViewBag.CaHocs)
+                                    {
+                                        bool isChecked = Model.CaHocIds != null && Model.CaHocIds.Contains(ca.Id);
+
+                                        <div class="col-md-2 col-sm-6 mb-3">
+                                            <label class="ca-box" style="text-align:center">
+                                                <input type="checkbox"
+                                                       name="CaHocIds"
+                                                       value="@ca.Id"
+                                                @(isChecked ? "checked" : "") />
+
+                                                <span class="ca-title" style="font-size:15px">
+                                                    @ca.TenCa
+                                                </span>
+                                                <br />
+
+                                                <small style="font-size:15px">
+                                                    @ca.GioBatDau - @ca.GioKetThuc
+                                                </small>
+                                            </label>
+                                        </div>
+                                    }
+                                }
+                            </div>
+
+                            <span asp-validation-for="CaHocIds" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>GHI CHÚ</label>
+                            <textarea asp-for="GhiChu"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Nhập ghi chú nếu có..."></textarea>
+                            <span asp-validation-for="GhiChu" class="text-danger"></span>
+                        </div>
+
+                        <div class="text-right">
+                            <button type="submit" class="btn btn-success">
+                                LƯU ĐĂNG KÝ
+                            </button>
+
+                            <a href="/DangKyLichDayGiangVien" class="btn btn-primary">
+                                QUAY LẠI
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

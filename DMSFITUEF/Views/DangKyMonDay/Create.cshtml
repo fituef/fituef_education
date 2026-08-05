@@ -1,0 +1,449 @@
+﻿@model DMSFITUEF.Models.Academic.DangKyMonDay
+
+@{
+    ViewBag.Title = "THÊM MỚI ĐĂNG KÝ MÔN DẠY";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    string selectedMaNganh = ViewBag.SelectedMaNganh ?? "";
+    string selectedMaMon = Model?.MaMon ?? "";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn, textarea {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        THÊM MỚI ĐĂNG KÝ MÔN DẠY
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto !important">
+                    <div class="modalForm">
+                        <form action="/DangKyMonDay/Create" method="post" id="MHF">
+                            @Html.AntiForgeryToken()
+
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div class="alert alert-danger validation-summary">
+                                    <strong>Không thể lưu dữ liệu:</strong>
+                                    @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                                </div>
+                            }
+
+                            <div class="row">
+                                <!-- CỘT TRÁI -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>GIẢNG VIÊN</label>
+                                        @Html.DropDownList(
+                                                 "MaGV",
+                                                 ViewBag.DSGiangVien as SelectList,
+                                                 "-- Chọn giảng viên --",
+                                                 new { @class = "form-control", @required = "required", @id = "MaGV" })
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>NGÀNH</label>
+                                        @Html.DropDownList(
+                                                 "MaNganh",
+                                                 ViewBag.NganhList as SelectList,
+                                                 "-- Chọn ngành --",
+                                                 new { @class = "form-control", @id = "MaNganh" })
+                                    </div>
+                                    <div class="form-group">
+                                        <label asp-for="MaHocKy">HỌC KỲ</label>
+                                        <select asp-for="MaHocKy" asp-items="ViewBag.DSHocKy" class="form-control">
+                                            <option value="">-- Chọn học kỳ --</option>
+                                        </select>
+                                        <span asp-validation-for="MaHocKy" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>MÔN HỌC</label>
+                                        @Html.DropDownList(
+                                                 "MaMon",
+                                                 ViewBag.DSMonHoc as SelectList,
+                                                 "-- Chọn môn học --",
+                                                 new { @class = "form-control", @required = "required", @id = "MaMon" })
+                                        <small class="text-muted">Chọn Ngành để lọc danh sách môn học.</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>SỐ NĂM KINH NGHIỆM</label>
+                                        @Html.TextBoxFor(m => m.SoNamKinhNghiem, new
+                                            {
+                                                @class = "form-control",
+                                                @type = "number",
+                                                @min = "0"
+                                            })
+                                        @Html.ValidationMessageFor(m => m.SoNamKinhNghiem, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <!-- CỘT PHẢI -->
+                                <div class="col-md-6">
+                                    
+                                    <div class="form-group">
+                                        <label>GHI CHÚ</label>
+                                        @Html.TextAreaFor(m => m.GhiChu, new
+                                            {
+                                                @class = "form-control",
+                                                @rows = "6"
+                                            })
+                                        @Html.ValidationMessageFor(m => m.GhiChu, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="form-group">
+                                        <label>TRẠNG THÁI</label>
+                                        <select name="TrangThai" class="form-control" required>
+                                            <option value="1" selected>Hoạt động</option>
+                                            <option value="0">Tạm ngưng</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="uk-modal-footer uk-text-right"
+                                 style="max-width:100%; margin:0 auto !important; background:none; border:none">
+
+                                <button type="button" class="btn btn-success" id="btnConfirmCreate">
+                                    LƯU MỚI
+                                </button>
+
+                                <a href="/DangKyMonDay" class="btn btn-primary">
+                                    QUAY LẠI
+                                </a>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    let isDirty = false;
+    let allowLeave = false;
+
+    function loadMonHoc(selectedValue = null) {
+        let maNganh = $("#MaNganh").val();
+
+        $.ajax({
+            url: "/DangKyMonDay/GetMonHocByFilter",
+            type: "GET",
+            data: {
+                maNganh: maNganh
+            },
+            success: function (res) {
+                let ddl = $("#MaMon");
+                ddl.empty();
+                ddl.append('<option value="">-- Chọn môn học --</option>');
+
+                $.each(res, function (index, item) {
+                    if (selectedValue && selectedValue === item.value) {
+                        ddl.append('<option value="' + item.value + '" selected>' + item.text + '</option>');
+                    } else {
+                        ddl.append('<option value="' + item.value + '">' + item.text + '</option>');
+                    }
+                });
+            },
+            error: function () {
+                console.log("Không thể tải danh sách môn học.");
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        const selectedMaNganh = "@selectedMaNganh";
+        const selectedMaMon = "@selectedMaMon";
+
+        if (selectedMaNganh !== "") {
+            $("#MaNganh").val(selectedMaNganh);
+            loadMonHoc(selectedMaMon);
+        }
+    });
+
+    $("#MaNganh").on("change", function () {
+        loadMonHoc();
+        isDirty = true;
+    });
+
+    $("#btnConfirmCreate").on("click", function () {
+        Swal.fire({
+            title: "Xác nhận thêm mới",
+            text: "Bạn có chắc chắn muốn tạo đăng ký môn dạy?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Xác nhận",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "#009688",
+            cancelButtonColor: "#d33",
+            heightAuto: false,
+            scrollbarPadding: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                allowLeave = true;
+                $("#btnConfirmCreate")
+                    .prop("disabled", true)
+                    .text("ĐANG LƯU...");
+                $("#MHF").submit();
+            }
+        });
+    });
+
+    $("input, textarea, select").on("change input", function () {
+        isDirty = true;
+    });
+
+    window.onbeforeunload = function () {
+        if (allowLeave) return;
+        if (isDirty) return "Bạn có thay đổi chưa lưu.";
+    };
+</script>
+@* @model DMSFITUEF.Models.Academic.DangKyMonDay
+
+@{
+    ViewBag.Title = "THÊM MỚI ĐĂNG KÝ MÔN DẠY";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    string selectedMaNganh = ViewBag.SelectedMaNganh ?? "";
+    string selectedMaKhoa = ViewBag.SelectedMaKhoa ?? "";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn, textarea {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        THÊM MỚI ĐĂNG KÝ MÔN DẠY
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto !important">
+                    <div class="modalForm">
+                        <form action="/DangKyMonDay/Create" method="post" id="MHF">
+                            @Html.AntiForgeryToken()
+
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div class="alert alert-danger validation-summary">
+                                    <strong>Không thể lưu dữ liệu:</strong>
+                                    @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                                </div>
+                            }
+
+                            <div class="form-group">
+                                <label>GIẢNG VIÊN</label>
+                                @Html.DropDownList(
+                                         "MaGV",
+                                         ViewBag.DSGiangVien as SelectList,
+                                         "-- Chọn giảng viên --",
+                                         new { @class = "form-control", @required = "required", @id = "MaGV" })
+                            </div>
+
+                            <div class="form-group">
+                                <label>NGÀNH</label>
+                                @Html.DropDownList(
+                                         "MaNganh",
+                                         ViewBag.NganhList as SelectList,
+                                         "-- Chọn ngành --",
+                                         new { @class = "form-control", @id = "MaNganh" })
+                            </div>
+
+                            <div class="form-group">
+                                <label>KHÓA</label>
+                                @Html.DropDownList(
+                                         "MaKhoa",
+                                         ViewBag.KhoaList as SelectList,
+                                         "-- Chọn khóa --",
+                                         new { @class = "form-control", @id = "MaKhoa" })
+                            </div>
+
+                            <div class="form-group">
+                                <label>MÔN HỌC</label>
+                                @Html.DropDownList(
+                                         "MaMon",
+                                         ViewBag.DSMonHoc as SelectList,
+                                         "-- Chọn môn học --",
+                                         new { @class = "form-control", @required = "required", @id = "MaMon" })
+                                <small class="text-muted">Chọn Ngành và/hoặc Khóa để lọc danh sách môn học.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label>SỐ NĂM KINH NGHIỆM</label>
+                                @Html.TextBoxFor(m => m.SoNamKinhNghiem, new
+                                    {
+                                        @class = "form-control",
+                                        @type = "number",
+                                        @min = "0"
+                                    })
+                                @Html.ValidationMessageFor(m => m.SoNamKinhNghiem, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="form-group">
+                                <label>GHI CHÚ</label>
+                                @Html.TextAreaFor(m => m.GhiChu, new
+                                    {
+                                        @class = "form-control",
+                                        @rows = "4"
+                                    })
+                                @Html.ValidationMessageFor(m => m.GhiChu, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="form-group">
+                                <label>TRẠNG THÁI</label>
+                                <select name="TrangThai" class="form-control" required>
+                                    <option value="1" selected>Hoạt động</option>
+                                    <option value="0">Tạm ngưng</option>
+                                </select>
+                            </div>
+
+                            <div class="uk-modal-footer uk-text-right"
+                                 style="max-width:100%; margin:0 auto !important; background:none; border:none">
+
+                                <button type="button" class="btn btn-success" id="btnConfirmCreate">
+                                    LƯU MỚI
+                                </button>
+
+                                <a href="/DangKyMonDay" class="btn btn-primary">
+                                    QUAY LẠI
+                                </a>
+
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    let isDirty = false;
+    let allowLeave = false;
+
+    function loadMonHoc(selectedValue = null) {
+        let maNganh = $("#MaNganh").val();
+        let maKhoa = $("#MaKhoa").val();
+
+        $.ajax({
+            url: "/DangKyMonDay/GetMonHocByFilter",
+            type: "GET",
+            data: {
+                maNganh: maNganh,
+                maKhoa: maKhoa
+            },
+            success: function (res) {
+                let ddl = $("#MaMon");
+                ddl.empty();
+                ddl.append('<option value="">-- Chọn môn học --</option>');
+
+                $.each(res, function (index, item) {
+                    if (selectedValue && selectedValue === item.value) {
+                        ddl.append('<option value="' + item.value + '" selected>' + item.text + '</option>');
+                    } else {
+                        ddl.append('<option value="' + item.value + '">' + item.text + '</option>');
+                    }
+                });
+            },
+            error: function () {
+                console.log("Không thể tải danh sách môn học.");
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        const selectedMaNganh = "@selectedMaNganh";
+        const selectedMaKhoa = "@selectedMaKhoa";
+        const selectedMaMon = "@Model.MaMon";
+
+        if (selectedMaNganh !== "") {
+            $("#MaNganh").val(selectedMaNganh);
+        }
+
+        if (selectedMaKhoa !== "") {
+            $("#MaKhoa").val(selectedMaKhoa);
+        }
+
+        if (selectedMaNganh !== "" || selectedMaKhoa !== "") {
+            loadMonHoc(selectedMaMon);
+        }
+    });
+
+    $("#MaNganh, #MaKhoa").on("change", function () {
+        loadMonHoc();
+        isDirty = true;
+    });
+
+    $("#btnConfirmCreate").on("click", function () {
+        Swal.fire({
+            title: "Xác nhận thêm mới",
+            text: "Bạn có chắc chắn muốn tạo đăng ký môn dạy?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Xác nhận",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "#009688",
+            cancelButtonColor: "#d33",
+            heightAuto: false,
+            scrollbarPadding: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                allowLeave = true;
+                $("#btnConfirmCreate")
+                    .prop("disabled", true)
+                    .text("ĐANG LƯU...");
+                $("#MHF").submit();
+            }
+        });
+    });
+
+    $("input, textarea, select").on("change input", function () {
+        isDirty = true;
+    });
+
+    window.onbeforeunload = function () {
+        if (allowLeave) return;
+        if (isDirty) return "Bạn có thay đổi chưa lưu.";
+    };
+</script> *@

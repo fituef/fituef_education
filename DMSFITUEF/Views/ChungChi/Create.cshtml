@@ -1,0 +1,144 @@
+﻿@model DMSFITUEF.Models.Academic.ChungChi
+
+@{
+    ViewBag.Title = "THÊM MỚI CHỨNG CHỈ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        THÊM MỚI CHỨNG CHỈ
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto !important">
+                    <div class="modalForm">
+                        <form action="/ChungChi/Create" method="post" id="MHF">
+                            @Html.AntiForgeryToken()
+
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div class="alert alert-danger validation-summary">
+                                    <strong>Không thể lưu dữ liệu:</strong>
+                                    @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                                </div>
+                            }
+
+                            <!-- LOẠI CHỨNG CHỈ -->
+                            <div class="form-group">
+                                <label>LOẠI CHỨNG CHỈ</label>
+                                @Html.DropDownList(
+                                         "LoaiChungChiId",
+                                         ViewBag.LoaiChungChiList as SelectList,
+                                         "-- Chọn loại chứng chỉ --",
+                                         new { @class = "form-control", @required = "required", @id = "LoaiChungChiId" })
+                            </div>
+
+                            <!-- TÊN CHỨNG CHỈ -->
+                            <div class="form-group">
+                                <label>TÊN CHỨNG CHỈ</label>
+                                <input required
+                                       type="text"
+                                       id="TenChungChi"
+                                       name="TenChungChi"
+                                       value="@Model?.TenChungChi"
+                                       class="form-control"
+                                       placeholder="Ví dụ: IELTS 6.5, MOS Word, TOEIC 700..." />
+                            </div>
+
+                            <!-- TRẠNG THÁI -->
+                            <div class="form-group">
+                                <label>TRẠNG THÁI</label>
+                                <select name="TrangThai" class="form-control" required>
+                                    <option value="1" selected>Hoạt động</option>
+                                    <option value="0">Tạm ngưng</option>
+                                </select>
+                            </div>
+
+                            <div class="uk-modal-footer uk-text-right"
+                                 style="max-width:100%; margin:0 auto !important; background:none; border:none">
+
+                                <button type="button" class="btn btn-success" id="btnConfirmCreate">
+                                    LƯU MỚI
+                                </button>
+
+                                <a href="/ChungChi" class="btn btn-primary">
+                                    QUAY LẠI
+                                </a>
+
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    let isDirty = false;
+    let allowLeave = false;
+
+    $("#btnConfirmCreate").on("click", function () {
+        Swal.fire({
+            title: "Xác nhận thêm mới",
+            text: "Bạn có chắc chắn muốn tạo chứng chỉ?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Xác nhận",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "#009688",
+            cancelButtonColor: "#d33",
+            heightAuto: false,
+            scrollbarPadding: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                allowLeave = true;
+                $("#btnConfirmCreate")
+                    .prop("disabled", true)
+                    .text("ĐANG LƯU...");
+                $("#MHF").submit();
+            }
+        });
+    });
+
+    $("#TenChungChi, #LoaiChungChiId").on("input change", function () {
+        isDirty = true;
+    });
+
+    $("input, textarea, select").on("change input", function () {
+        isDirty = true;
+    });
+
+    window.onbeforeunload = function () {
+        if (allowLeave) return;
+
+        if (isDirty) {
+            return "Bạn có thay đổi chưa lưu.";
+        }
+    };
+</script>

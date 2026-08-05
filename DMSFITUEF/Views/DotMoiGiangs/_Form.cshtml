@@ -1,0 +1,126 @@
+﻿@model DMSFITUEF.Models.moigiang.DotMoiGiang
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="MaHocKy"></label>
+            <select asp-for="MaHocKy" class="form-control" asp-items="ViewBag.HocKys">
+                <option value="">-- Chọn học kỳ --</option>
+            </select>
+            <span asp-validation-for="MaHocKy" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="TenDot"></label>
+            <input asp-for="TenDot" class="form-control" placeholder="VD: Đợt mời giảng HK2 - 2025-2026" />
+            <span asp-validation-for="TenDot" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="form-group">
+            <label asp-for="StartCompletedAt"></label>
+            <input asp-for="StartCompletedAt" class="form-control" type="date" />
+            <span asp-validation-for="StartCompletedAt" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="form-group">
+            <label asp-for="DateCompletedAt"></label>
+            <input asp-for="DateCompletedAt" class="form-control" type="date" />
+            <span asp-validation-for="DateCompletedAt" class="text-danger"></span>
+        </div>
+    </div>
+   
+
+    <div class="col-md-3">
+        <div class="form-group">
+            <label asp-for="NgayKyPhuLuc"></label>
+            <input asp-for="NgayKyPhuLuc" class="form-control" type="date" />
+            <span asp-validation-for="NgayKyPhuLuc" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="form-group">
+            <label asp-for="NgayNopDeThi"></label>
+            <input asp-for="NgayNopDeThi" class="form-control" type="date" />
+            <span asp-validation-for="NgayNopDeThi" class="text-danger"></span>
+        </div>
+    </div>
+   
+    <div class="col-md-3">
+        <div class="form-group">
+            <label asp-for="TruongDonVi"></label>
+            <input asp-for="TruongDonVi" class="form-control" placeholder="VD: TS. Nguyễn Văn A" />
+            <span asp-validation-for="TruongDonVi" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="form-group">
+            <label asp-for="HieuTruong"></label>
+            <input asp-for="HieuTruong" class="form-control" placeholder="VD: PGS.TS. Nguyễn Văn B" />
+            <span asp-validation-for="HieuTruong" class="text-danger"></span>
+        </div>
+    </div> 
+    <div class="col-md-3">
+        <div class="form-group">
+            <label asp-for="SoPhuLuc"></label>
+            <input asp-for="SoPhuLuc" class="form-control" placeholder="01PL" />
+            <span asp-validation-for="SoPhuLuc" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="form-group">
+            <label asp-for="TenDVVietTat"></label>
+            <input asp-for="TenDVVietTat" class="form-control" placeholder="K.CNTT" />
+            <span asp-validation-for="TenDVVietTat" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="form-group">
+            @if (Model.Id != 0)
+            {
+                <label>Trạng thái</label>
+                <select name="IsActive" class="form-control">
+                    <option value="true" selected="@(Model.IsActive==true)">Đang sử dụng</option>
+                    <option value="false" selected="@(Model.IsActive==false)">Tạm ngưng</option>
+                </select>
+            }
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Biểu mẫu phụ lục hợp đồng (.docx)</label>
+            <input type="file" name="templateFile" class="form-control-file" accept=".docx" />
+
+            @if (!string.IsNullOrWhiteSpace(Model.TemplateFilePath))
+            {
+                <div class="mt-2">
+                    <span class="text-muted">File hiện tại:</span>
+                    <a href="@Model.TemplateFilePath" target="_blank">
+                        @Model.TemplateFileName
+                    </a>
+                </div>
+            }
+
+            <small class="form-text text-muted">
+                Chỉ upload file Word định dạng .docx. Nếu upload file mới, hệ thống sẽ thay thế file cũ.
+            </small>
+        </div>
+    </div>
+   
+   
+    <div class="col-md-12">
+        <div class="form-group">
+            <label asp-for="GhiChu"></label>
+            <textarea asp-for="GhiChu" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="GhiChu" class="text-danger"></span>
+        </div>
+    </div>
+</div>

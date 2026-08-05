@@ -1,0 +1,314 @@
+﻿@model IEnumerable<DMSFITUEF.Models.ViewModels.moigiang.ThongKePhanCongTheoNganhVM>
+
+@{
+    ViewData["Title"] = "THỐNG KÊ PHÂN CÔNG GIẢNG VIÊN";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var stt = 1;
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+            text-align: center;
+        }
+
+    .filter-label {
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .summary-box {
+        border-radius: 0;
+        border: 1px solid #dee2e6;
+        padding: 15px;
+        background: #fff;
+        margin-bottom: 12px;
+    }
+
+    .summary-title {
+        font-size: 13px;
+        color: #666;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .summary-value {
+        font-size: 26px;
+        font-weight: 700;
+        color: #009688;
+    }
+
+    .badge-status {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .badge-done {
+        background-color: #009688;
+        color: white;
+    }
+
+    .badge-pending {
+        background-color: #ffc107;
+        color: #333;
+    }
+
+    .badge-danger-custom {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .progress {
+        height: 18px;
+        border-radius: 0;
+        background-color: #e9ecef;
+    }
+
+    .progress-bar {
+        background-color: #009688;
+        font-size: 12px;
+        font-weight: 600;
+    }
+</style>
+
+<div id="page_content">
+
+    <div class="uk-grid" style="margin-top:10px">
+        <div class="uk-width-1-1">
+
+            <div class="md-card">
+
+                <div class="md-card-toolbar">
+                    <div class="md-card-toolbar-actions">
+                        <a asp-action="KetQuaImport" title="Quay lại kết quả import">
+                            <i class="md-icon material-icons uk-text-success">arrow_back</i>
+                        </a>
+                    </div>
+
+                    <h3 class="md-card-toolbar-heading-text">
+                        THỐNG KÊ PHÂN CÔNG GIẢNG VIÊN THEO NGÀNH
+                    </h3>
+                </div>
+
+                <div class="md-card-content">
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["Error"]
+                        </div>
+                    }
+
+                    <div class="panel-heading clearfix" style="margin-top:-10px;margin-bottom:12px">
+                        <form asp-action="ThongKePhanCong" method="get" class="form-inline" style="width:100%">
+
+                            <div class="form-group mr-2" style="min-width:260px">
+                                <div style="width:100%">
+                                    <div class="filter-label">HỌC KỲ</div>
+                                    <select name="maHocKy"
+                                            class="form-control"
+                                            asp-items="ViewBag.HocKyList">
+                                        <option value="">-- Tất cả học kỳ --</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group mr-2 align-self-end" style="margin-top:21px">
+                                <button type="submit" class="btn btn-success mr-1">
+                                    TÌM KIẾM
+                                </button>
+
+                                <a asp-action="ThongKePhanCong" class="btn btn-warning">
+                                    TẤT CẢ
+                                </a>
+
+                                <a asp-controller="/ImportTKBMoiGiang" asp-action="KetQuaImport"
+                                   asp-route-maHocKy="@ViewBag.MaHocKy"
+                                   class="btn btn-secondary ml-1">
+                                    DỮ LIỆU MỜI GIẢNG MỚI NHẤT
+                                </a>
+                            </div>
+
+                        </form>
+                    </div>
+
+                    @{
+                        var tongLop = Model?.Sum(x => x.TongLop) ?? 0;
+                        var tongDaPhanCong = Model?.Sum(x => x.DaPhanCong) ?? 0;
+                        var tongChuaPhanCong = Model?.Sum(x => x.ChuaPhanCong) ?? 0;
+                        var tyLeChung = tongLop == 0 ? 0 : Math.Round((double)tongDaPhanCong / tongLop * 100, 1);
+                    }
+
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <div class="summary-box">
+                                <div class="summary-title">Tổng ngành</div>
+                                <div class="summary-value">@(Model?.Count() ?? 0)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="summary-box">
+                                <div class="summary-title">Tổng lớp</div>
+                                <div class="summary-value">@tongLop</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="summary-box">
+                                <div class="summary-title">Đã phân công</div>
+                                <div class="summary-value">@tongDaPhanCong</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="summary-box">
+                                <div class="summary-title">Chưa phân công</div>
+                                <div class="summary-value" style="color:#dc3545">@tongChuaPhanCong</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="summary-box">
+                        <div class="summary-title mb-2">
+                            Tỷ lệ hoàn thành chung: @tyLeChung%
+                        </div>
+
+                        <div class="progress">
+                            <div class="progress-bar"
+                                 role="progressbar"
+                                 style="width:@tyLeChung%">
+                                @tyLeChung%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uk-overflow-container mt-3">
+
+                        <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+
+                            <thead>
+                                <tr id="hdtb">
+                                    <th style="width:60px">STT</th>
+                                    <th>NGÀNH</th>
+                                    <th style="width:120px">TỔNG LỚP</th>
+                                    <th style="width:140px">ĐÃ PHÂN CÔNG</th>
+                                    <th style="width:150px">CHƯA PHÂN CÔNG</th>
+                                    <th style="width:180px">TỶ LỆ HOÀN THÀNH</th>
+                                    <th style="width:140px">TRẠNG THÁI</th>
+                                    <th style="width:90px">#</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td style="text-align:center">@stt</td>
+
+                                            <td>
+                                                <strong>@item.SheetName - @item.TenNganh</strong>
+                                            </td>
+
+                                            <td style="text-align:center">
+                                                @item.TongLop
+                                            </td>
+
+                                            <td style="text-align:center">
+                                                <span style="color:#009688; font-weight:600">
+                                                    @item.DaPhanCong
+                                                </span>
+                                            </td>
+
+                                            <td style="text-align:center">
+                                                <span style="color:#dc3545; font-weight:600">
+                                                    @item.ChuaPhanCong
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <div class="progress">
+                                                    <div class="progress-bar"
+                                                         role="progressbar"
+                                                         style="width:@item.TyLe%">
+                                                        @item.TyLe%
+                                                    </div>
+                                                </div>
+                                            </td>
+
+                                            <td style="text-align:center">
+                                                @if (item.ChuaPhanCong == 0)
+                                                {
+                                                    <span class="badge-status badge-done">
+                                                        HOÀN TẤT
+                                                    </span>
+                                                }
+                                                else if (item.DaPhanCong == 0)
+                                                {
+                                                    <span class="badge-status badge-danger-custom">
+                                                        CHƯA LÀM
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge-status badge-pending">
+                                                        ĐANG LÀM
+                                                    </span>
+                                                }
+                                            </td>
+
+                                            <td align="center">
+                                                <a asp-action="KetQuaImport"
+                                                   asp-route-maHocKy="@ViewBag.MaHocKy"
+                                                   asp-route-sheetName="@item.SheetName"
+                                                   title="Xem danh sách lớp">
+                                                    <i class="md-icon material-icons uk-text-primary">visibility</i>
+                                                </a>
+                                            </td>
+                                        </tr>
+
+                                        stt++;
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="8" style="text-align:center">
+                                            KHÔNG CÓ DỮ LIỆU
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

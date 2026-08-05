@@ -1,0 +1,83 @@
+﻿@model IEnumerable<DMSFITUEF.Models.exam.HinhThucThiMonHoc>
+
+<table class="table table-bordered table-hover">
+
+    <thead>
+        <tr>
+            <th>Loại</th>
+            <th>Hình thức thi</th>
+            <th>Trọng số (%)</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach(var item in Model)
+        {
+            <tr>
+
+                <td>@item.TenHinhThuc</td>
+
+                <td>
+                    <select class="form-control hinhthuc"
+                            data-id="@item.Id">
+                        @foreach(var ht in ViewBag.HinhThucList)
+                        {
+                            <option value="@ht.Value" selected="@(ht.Value == item.MaHinhThucThi.ToString()?true:false)">
+                                @ht.Text
+                            </option>
+                        }
+                    </select>
+                </td>
+
+                <td>
+                    <input type="number"
+                           class="form-control trongs"
+                           data-id="@item.Id"
+                           value="@item.TrongSo" min="5" max="100" />
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+<div class="mt-2">
+    <b>Tổng trọng số:</b>
+    <span id="sumTrongSo" style="font-weight:700">0%</span>
+    <span id="sumWarn" style="margin-left:10px"></span>
+</div>
+<script>
+    function calcSum() {
+        let sum = 0;
+        $(".trongs").each(function () {
+            sum += parseInt($(this).val() || 0);
+        });
+
+        $("#sumTrongSo").text(sum + "%");
+
+        if (sum === 100) {
+            $("#sumWarn").html("<span style='color:#009688;font-weight:600'>Hợp lệ</span>");
+            $("#btnSaveConfig").prop("disabled", false);
+        } else {
+            $("#sumWarn").html("<span style='color:darkred;font-weight:600'>Tổng phải = 100%</span>");
+            $("#btnSaveConfig").prop("disabled", true);
+        }
+    }
+    $(document).on("keyup change", ".trongs", calcSum);
+    $(document).ready(calcSum);
+
+
+    $(document).on("change", ".trongs", function () {
+
+        let val = parseInt($(this).val());
+
+        if (isNaN(val) || val < 5) {
+
+            showToast("Trọng số tối thiểu là 5%", false);
+
+            $(this).val(5);
+        }
+    });
+</script>

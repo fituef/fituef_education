@@ -1,0 +1,246 @@
+﻿@model DMSFITUEF.Models.Academic.GiangVienChungChi
+
+@{
+    ViewBag.Title = "CẬP NHẬT CHỨNG CHỈ GIẢNG VIÊN";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn, textarea {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        CẬP NHẬT CHỨNG CHỈ GIẢNG VIÊN
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto !important">
+                    <div class="modalForm">
+                        <form action="/GiangVienChungChi/Edit/@Model.Id" method="post" id="MHF" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="Id" value="@Model.Id" />
+
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div class="alert alert-danger validation-summary">
+                                    <strong>Không thể lưu dữ liệu:</strong>
+                                    @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                                </div>
+                            }
+
+                            <!-- GIẢNG VIÊN -->
+                            <div class="form-group">
+                                <label>GIẢNG VIÊN</label>
+                                @Html.DropDownList(
+                                    "MaGV",
+                                    ViewBag.GiangVienList as SelectList,
+                                    "-- Chọn giảng viên --",
+                                    new { @class = "form-control", @required = "required", @id = "MaGV" })
+                            </div>
+
+                            <!-- CHỨNG CHỈ -->
+                            <div class="form-group">
+                                <label>CHỨNG CHỈ</label>
+                                @Html.DropDownList(
+                                    "ChungChiId",
+                                    ViewBag.ChungChiList as SelectList,
+                                    "-- Chọn chứng chỉ --",
+                                    new { @class = "form-control", @required = "required", @id = "ChungChiId" })
+                            </div>
+
+                            <!-- SỐ HIỆU -->
+                            <div class="form-group">
+                                <label>SỐ HIỆU</label>
+                                <input type="text"
+                                       id="SoHieu"
+                                       name="SoHieu"
+                                       value="@Model?.SoHieu"
+                                       class="form-control"
+                                       placeholder="Ví dụ: CC-2026-001" />
+                            </div>
+
+                            <!-- NGÀY CẤP -->
+                            <div class="form-group">
+                                <label>NGÀY CẤP</label>
+                                <input type="date"
+                                       id="NgayCap"
+                                       name="NgayCap"
+                                       value="@(Model?.NgayCap?.ToString("yyyy-MM-dd"))"
+                                       class="form-control" />
+                            </div>
+
+                            <!-- NGÀY HẾT HẠN -->
+                            <div class="form-group">
+                                <label>NGÀY HẾT HẠN</label>
+                                <input type="date"
+                                       id="NgayHetHan"
+                                       name="NgayHetHan"
+                                       value="@(Model?.NgayHetHan?.ToString("yyyy-MM-dd"))"
+                                       class="form-control" />
+                            </div>
+
+                            <!-- ĐIỂM SỐ -->
+                            <div class="form-group">
+                                <label>ĐIỂM SỐ</label>
+                                <input type="text"
+                                       id="DiemSo"
+                                       name="DiemSo"
+                                       value="@Model?.DiemSo"
+                                       class="form-control"
+                                       placeholder="Ví dụ: 850, 7.5..." />
+                            </div>
+
+                            <!-- XẾP LOẠI -->
+                            <div class="form-group">
+                                <label>XẾP LOẠI</label>
+                                <input type="text"
+                                       id="XepLoai"
+                                       name="XepLoai"
+                                       value="@Model?.XepLoai"
+                                       class="form-control"
+                                       placeholder="Ví dụ: Giỏi, Khá, A..." />
+                            </div>
+
+                            <!-- NƠI CẤP -->
+                            <div class="form-group">
+                                <label>NƠI CẤP</label>
+                                <input type="text"
+                                       id="NoiCap"
+                                       name="NoiCap"
+                                       value="@Model?.NoiCap"
+                                       class="form-control"
+                                       placeholder="Ví dụ: ETS, British Council..." />
+                            </div>
+
+                            <!-- TRẠNG THÁI XÁC MINH -->
+                            <div class="form-group">
+                                <label>TRẠNG THÁI XÁC MINH</label>
+                                <select name="TrangThaiXacMinh" id="TrangThaiXacMinh" class="form-control" required>
+                                    <option value="0" selected="@(Model.TrangThaiXacMinh==0)">Chưa xác minh</option>
+                                    <option value="1" selected="@(Model.TrangThaiXacMinh==1)">Đã xác minh</option>
+                                    <option value="2" selected="@(Model.TrangThaiXacMinh==2)">Không hợp lệ</option>
+                                    <option value="3" selected="@(Model.TrangThaiXacMinh==3)">Hết hạn</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>FILE MINH CHỨNG</label>
+                                <input type="file"
+                                       id="FileUpload"
+                                       name="FileUpload"
+                                       class="form-control"
+                                       accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
+
+                                @if (!string.IsNullOrWhiteSpace(Model?.DuongDanFile))
+                                {
+                                    <div style="margin-top:8px;">
+                                        <a href="@Url.Content(Model.DuongDanFile)" target="_blank" class="btn btn-sm btn-info">
+                                            XEM FILE HIỆN TẠI
+                                        </a>
+                                    </div>
+                                }
+
+                                <small class="form-text text-muted">
+                                    Chọn file mới nếu muốn thay thế file hiện tại.
+                                </small>
+                            </div>
+
+                            <!-- GHI CHÚ -->
+                            <div class="form-group">
+                                <label>GHI CHÚ</label>
+                                <textarea name="GhiChu"
+                                          id="GhiChu"
+                                          rows="4"
+                                          class="form-control">@Model?.GhiChu</textarea>
+                            </div>
+
+                            <!-- TRẠNG THÁI -->
+                            <div class="form-group">
+                                <label>TRẠNG THÁI</label>
+                                <select name="TrangThai" class="form-control" required>
+                                    <option value="1" selected="@(Model.TrangThai==1)">Hoạt động</option>
+                                    <option value="0" selected="@(Model.TrangThai==0)">Tạm ngưng</option>
+                                </select>
+                            </div>
+
+                            <div class="uk-modal-footer uk-text-right"
+                                 style="max-width:100%; margin:0 auto !important; background:none; border:none">
+
+                                <button type="button" class="btn btn-success" id="btnConfirmEdit">
+                                    CẬP NHẬT
+                                </button>
+
+                                <a href="/GiangVienChungChi" class="btn btn-primary">
+                                    QUAY LẠI
+                                </a>
+
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    let isDirty = false;
+    let allowLeave = false;
+
+    $("#btnConfirmEdit").on("click", function () {
+        Swal.fire({
+            title: "Xác nhận cập nhật",
+            text: "Bạn có chắc chắn muốn cập nhật chứng chỉ giảng viên?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Xác nhận",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "#009688",
+            cancelButtonColor: "#d33",
+            heightAuto: false,
+            scrollbarPadding: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                allowLeave = true;
+                $("#btnConfirmEdit")
+                    .prop("disabled", true)
+                    .text("ĐANG LƯU...");
+                $("#MHF").submit();
+            }
+        });
+    });
+
+    $("input, textarea, select").on("change input", function () {
+        isDirty = true;
+    });
+
+    window.onbeforeunload = function () {
+        if (allowLeave) return;
+
+        if (isDirty) {
+            return "Bạn có thay đổi chưa lưu.";
+        }
+    };
+</script>

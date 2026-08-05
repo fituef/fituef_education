@@ -1,0 +1,105 @@
+﻿@model DMSFITUEF.Models.moigiang.LopHocPhan
+
+<div class="modal-header bg-info text-white">
+    <h5 class="modal-title">
+        CHI TIẾT LỚP HỌC PHẦN
+    </h5>
+    <button type="button" class="close text-white" data-bs-dismiss="modal">
+        <span>&times;</span>
+    </button>
+</div>
+
+<div class="modal-body">
+    <table class="table table-bordered">
+        <tr>
+            <th style="width:180px">Học kỳ</th>
+            <td>@Model.HocKy?.TenHocKy - @Model.HocKy?.NamHoc</td>
+        </tr>
+        <tr>
+            <th>Đợt phụ lục</th>
+            <td>@Model.MaDotPhuLuc</td>
+        </tr>
+        <tr>
+            <th>Mã môn</th>
+            <td>@Model.MaMH</td>
+        </tr>
+        <tr>
+            <th>Tên môn</th>
+            <td>@(Model.MonHoc?.TenMon ?? Model.TenMH)</td>
+        </tr>
+        <tr>
+            <th>Nhóm/Tổ</th>
+            <td>@Model.NhomTo</td>
+        </tr>
+        <tr>
+            <th>Tên lớp</th>
+            <td>@Model.TenLop</td>
+        </tr>
+        <tr>
+            <th>Sĩ số đăng ký</th>
+            <td>@Model.SiSoDangKy</td>
+        </tr>
+        <tr>
+            <th>Tổng số sinh viên</th>
+            <td>@Model.TongSoSinhVien</td>
+        </tr>
+    </table>
+
+    <h5 class="mt-3">LỊCH HỌC</h5>
+
+    <table class="table table-bordered table-hover">
+        <thead class="thead-light">
+            <tr>
+                <th>Thứ</th>
+                <th>Tiết BĐ</th>
+                <th>Số tiết</th>
+                <th>Giờ học</th>
+                <th>Phòng</th>
+                <th>Tuần học</th>
+                <th>Ngày BĐ</th>
+                <th>Ngày KT</th>
+                <th>Tổng tiết</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.LichHocPhans != null && Model.LichHocPhans.Any())
+            {
+                int sotiet = 0;
+                foreach (var lich in Model.LichHocPhans.OrderBy(x => x.ThuKieuSo).ThenBy(x => x.TietBD))
+                {
+                    sotiet += lich.TongTietTKB.Value;
+                    <tr>
+                        <td>@lich.ThuKieuSo</td>
+                        <td>@lich.TietBD</td>
+                        <td>@lich.SoTiet</td>
+                        <td>@lich.GioHoc</td>
+                        <td>@lich.MaPH - @lich.TenPH</td>
+                        <td>@lich.DSTuanHoc</td>
+                        <td>@lich.NgayBD</td>
+                        <td>@lich.NgayKT</td>
+                        <td>@lich.TongTietTKB</td>
+                    </tr>
+
+                }
+                <tr>
+                    <td colspan="8" style="text-align:right">TỔNG SỐ TIẾT</td>
+                    <td>@sotiet</td>
+                </tr>
+            }
+            else
+            {
+                <tr>
+                    <td colspan="9" class="text-center text-muted">
+                        Chưa có dữ liệu lịch học.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+        Đóng
+    </button>
+</div>

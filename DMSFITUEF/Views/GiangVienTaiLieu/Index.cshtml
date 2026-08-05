@@ -1,0 +1,402 @@
+﻿@model IEnumerable<DMSFITUEF.Models.Academic.TaiLieuMonHoc>
+
+@{
+    ViewBag.Title = "TÀI LIỆU HỌC TẬP";
+    Layout = "~/Views/Shared/_LayoutGiangVien.cshtml";
+
+    int stt = 0;
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+        }
+
+    .document-name {
+        font-weight: 600;
+    }
+
+    .document-desc {
+        font-size: 13px;
+        color: #6c757d;
+        margin-top: 3px;
+    }
+</style>
+
+<div id="page_content">
+    <div class="uk-grid" style="margin-top:10px">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-toolbar">
+                    <h3 class="md-card-toolbar-heading-text">
+                        TÀI LIỆU HỌC TẬP
+                    </h3>
+                </div>
+
+                <div class="md-card-content">
+                    <div class="panel-heading clearfix" style="margin-top:-10px;margin-bottom:5px">
+                        <div class="input-group pull-right">
+                            <form class="form-inline" method="get" style="width:100%">
+                                <div class="form-group mr-2" style="width:25%">
+                                    @Html.DropDownList(
+                                             "MaMon",
+                                             ViewBag.MonHocList as SelectList,
+                                             "-- Tất cả môn học --",
+                                             new { @class = "form-control", style = "width:100%" }
+                                             )
+                                </div>
+
+                                <div class="form-group mr-2" style="width:25%">
+                                    @Html.DropDownList(
+                                             "MaLoaiTaiLieu",
+                                             ViewBag.LoaiTaiLieuList as SelectList,
+                                             "-- Tất cả loại tài liệu --",
+                                             new { @class = "form-control", style = "width:100%" }
+                                             )
+                                </div>
+
+                                <div class="form-group mr-2" style="width:25%">
+                                    <input class="form-control"
+                                           type="search"
+                                           name="TuKhoa"
+                                           value="@ViewBag.TuKhoa"
+                                           placeholder="Tên tài liệu, mô tả..."
+                                           style="width:100%" />
+                                </div>
+
+                                <button type="submit" class="btn btn-success mr-1">
+                                    TÌM KIẾM
+                                </button>
+
+                                <a href="/giang-vien/tai-lieu-hoc-tap" class="btn btn-warning">
+                                    TẤT CẢ
+                                </a>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:10px">
+                        <strong>HỌC KỲ HIỆN TẠI:</strong>
+                        <span style="text-transform:uppercase">@(ViewBag.HocKyHienTai ?? "Chưa thiết lập")</span>
+                    </div>
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-warning">
+                            @TempData["Error"]
+                        </div>
+                    }
+
+                    <div class="uk-overflow-container">
+                        <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+                            <thead>
+                                <tr id="hdtb">
+                                    <th style="text-align:center; width:60px;">STT</th>
+                                    <th style="text-align:center; width:130px;">MÃ MÔN</th>
+                                    <th>MÔN HỌC</th>
+                                    <th>TÀI LIỆU</th>
+                                    <th style="width:170px;">LOẠI TÀI LIỆU</th>
+                                    <th style="text-align:center; width:120px;">NGUỒN GỐC</th>
+                                    <th style="text-align:center; width:100px;">LƯỢT XEM</th>
+                                    <th style="text-align:center; width:90px;">#</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        stt++;
+
+                                        string nguonGoc = item.NguonGoc switch
+                                        {
+                                            0 => "UEF",
+                                            1 => "Ngoài",
+                                            2 => "Khác",
+                                            _ => "Không xác định"
+                                        };
+
+                                        <tr>
+                                            <td style="text-align:center">@stt</td>
+                                            <td style="text-align:center">@item.MaMon</td>
+                                            <td>@item.MonHoc?.TenMon</td>
+                                            <td>
+                                                <div class="document-name">@item.TenTaiLieu</div>
+
+                                                @if (!string.IsNullOrWhiteSpace(item.MoTa))
+                                                {
+                                                    <div class="document-desc">
+                                                        @item.MoTa
+                                                    </div>
+                                                }
+                                            </td>
+                                            <td>@item.LoaiTaiLieu?.TenLoai</td>
+                                            <td style="text-align:center">@nguonGoc</td>
+                                            <td style="text-align:center" id="luot-xem-@item.Id">
+                                                @item.SoLuotXem
+                                            </td>
+                                            <td style="text-align:center">
+                                                @if (!string.IsNullOrWhiteSpace(item.DuongDan))
+                                                {
+                                                    <a href="javascript:void(0)"
+                                                       class="btn-xem-tai-lieu"
+                                                       data-id="@item.Id">
+                                                        <i class="md-icon material-icons uk-text-success"></i>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="8" style="text-align:center">
+                                            KHÔNG CÓ DỮ LIỆU
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .modal-info-box {
+        border: 1px solid #dee2e6;
+        background-color: #f8f9fa;
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+    .modal-info-row {
+        flex-wrap: wrap;
+        margin-left: -5px;
+        margin-right: -5px;
+    }
+
+    .modal-info-item {
+        padding: 5px;
+        width:100%;
+    }
+
+    .modal-info-card {
+        border: 1px solid #dee2e6;
+        background-color: #ffffff;
+        padding: 12px;
+        min-height: 85px;
+    }
+
+    .modal-info-label {
+        font-size: 13px;
+        color: #6c757d;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+    }
+
+    .modal-info-value {
+        font-size: 15px;
+        font-weight: 600;
+        color: #212529;
+        word-break: break-word;
+    }
+
+    .modal-view-badge {
+        display: inline-block;
+        background-color: #009688;
+        color: #fff;
+        padding: 5px 12px;
+        font-weight: 600;
+    }
+</style>
+<div class="modal fade" style="margin-top:25px" id="modalTaiLieu" tabindex="-1" role="dialog" aria-labelledby="modalTaiLieuLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content" style="border-radius:0">
+            <div class="modal-header" style="background-color:#009688;color:white">
+                <h5 class="modal-title" id="modalTaiLieuLabel" style="color:white">
+                    XEM TÀI LIỆU HỌC TẬP
+                </h5>
+                <button type="button"
+                        class="close btn-close-modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info-box">
+                    <div class="modal-info-row">
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <div class="modal-info-item">
+                                    <div class="modal-info-card">
+                                        <div class="modal-info-label">Môn học</div>
+                                        <div class="modal-info-value modal-view-badge" id="modalTenMon"></div>
+                                    </div>
+                                </div>
+                            </div>  
+                            <div class="col-sm-3">
+                                <div class="modal-info-item">
+                                    <div class="modal-info-card">
+                                        <div class="modal-info-label">Loại tài liệu</div>
+                                        <div class="modal-info-value modal-view-badge" id="modalLoaiTaiLieu"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="modal-info-item">
+                                    <div class="modal-info-card">
+                                        <div class="modal-info-label">Mô tả</div>
+                                        <div class="modal-info-value">
+                                            <span class="modal-view-badge" id="modalMoTa"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="pdfImageContainer"
+                     style="height:720px; overflow:auto; border:1px solid #dee2e6; padding:10px; background:#f5f5f5;">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+@section Scripts {
+    <script>
+        var currentViewToken = 0;
+        $(document).on("click", ".btn-xem-tai-lieu", function () {
+            var id = $(this).data("id");
+            currentViewToken++;
+            var token = currentViewToken;
+            $("#pdfImageContainer").html(
+                "<div style='text-align:center;padding:20px'>Đang tải tài liệu...</div>"
+            );
+            $.ajax({
+                url: "/giang-vien/tai-lieu-hoc-tap/xem-modal/" + id,
+                type: "GET",
+                success: function (res) {
+                    if (token !== currentViewToken) return;
+
+                    if (!res.success) {
+                        alert(res.message);
+                        return;
+                    }
+
+                    $("#modalTenTaiLieu").text(res.tenTaiLieu || "");
+                    $("#modalTenMon").text(res.tenMon || "");
+                    $("#modalLoaiTaiLieu").text(res.loaiTaiLieu || "");
+                    $("#modalMoTa").text(res.moTa || "Không có mô tả");
+                    $("#modalSoLuotXem").text(res.soLuotXem || 0);
+
+                    $("#luot-xem-" + res.id).text(res.soLuotXem || 0);
+
+                    $("#pdfImageContainer").html("");
+                    $("#modalTaiLieu").modal("show");
+
+                    loadPdfPages(res.id, token);
+                },
+                error: function () {
+                    if (token !== currentViewToken) return;
+                    alert("Không thể mở tài liệu. Vui lòng thử lại sau.");
+                }
+            });
+        });
+
+        function loadPdfPages(id, token) {
+            var page = 1;
+
+            function loadNextPage() {
+                if (token !== currentViewToken) return;
+
+                var img = new Image();
+
+                img.onload = function () {
+                    if (token !== currentViewToken) return;
+
+                    $(img).css({
+                        "width": "100%",
+                        "margin-bottom": "15px",
+                        "border": "1px solid #ddd",
+                        "background": "white"
+                    });
+
+                    $("#pdfImageContainer").append(img);
+
+                    page++;
+                    loadNextPage();
+                };
+
+                img.onerror = function () {
+                    if (token !== currentViewToken) return;
+
+                    if (page === 1) {
+                        $("#pdfImageContainer").html(
+                            "<div style='text-align:center;color:red;padding:20px'>Không thể hiển thị tài liệu.</div>"
+                        );
+                    }
+                };
+
+                img.src = "/giang-vien/tai-lieu-hoc-tap/pdf-page/" + id + "/" + page + "?v=" + token;
+            }
+
+            loadNextPage();
+        }
+
+        $("#modalTaiLieu").on("hidden.bs.modal", function () {
+            currentViewToken++;
+            $("#pdfImageContainer").html("");
+        });
+    </script>
+    <script>
+        // Đóng khi nhấn X
+        $(document).on("click", ".btn-close-modal", function () {
+            closePdfModal();
+        });
+
+        // Đóng khi click ra ngoài
+        $(document).on("click", "#modalTaiLieu", function (e) {
+            if ($(e.target).hasClass("modal")) {
+                closePdfModal();
+            }
+        });
+
+        // Đóng bằng ESC
+        $(document).keyup(function (e) {
+            if (e.key === "Escape") {
+                closePdfModal();
+            }
+        });
+
+        function closePdfModal() {
+            $("#modalTaiLieu").modal("hide");
+        }
+    </script>
+}

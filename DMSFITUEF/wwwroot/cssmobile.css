@@ -1,0 +1,18 @@
+﻿@media only screen and (max-width: 500px) {
+    #menuTopBarF {
+        margin-top: 11px !important;
+        margin-left: 37px;
+        font-weight: 600 !important;
+        color: white;
+        font-size: 10px !important;
+        width: 47% !important;
+    }
+
+    #menuTopBarS {
+        margin-right: -25px;
+    }
+    .uk-modal-dialog
+    {
+        top:145px !important;
+    }
+}

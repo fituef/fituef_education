@@ -1,0 +1,279 @@
+﻿@model DMSFITUEF.Models.Academic.MonHoc
+
+@{
+    ViewBag.Title = "CẬP NHẬT MÔN HỌC";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        CẬP NHẬT MÔN HỌC
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto !important">
+                    <div class="modalForm">
+                        <form action="/MonHoc/Edit" method="post" id="MHF">
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="Id" value="@Model.Id" />
+
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div class="alert alert-danger validation-summary">
+                                    <strong>Không thể lưu dữ liệu:</strong>
+                                    @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                                </div>
+                            }
+
+                            <!-- KHÓA -->
+                            <div class="form-group">
+                                <label>KHÓA HỌC</label>
+                                @Html.DropDownList(
+                                         "MaKhoa",
+                                         (SelectList)ViewBag.KhoaHocList,
+                                         "-- Chọn khóa học --",
+                                         new { @class = "form-control", id = "MaKhoa" })
+                            </div>
+
+                            <!-- MÃ MÔN -->
+                            <div class="form-group">
+                                <label>MÃ MÔN</label>
+                                <input name="MaMon"
+                                       type="text"
+                                       id="MaMon"
+                                       value="@Model.MaMon"
+                                       class="form-control" />
+                            </div>
+
+                            <!-- TÊN MÔN -->
+                            <div class="form-group">
+                                <label>TÊN MÔN</label>
+                                <input required
+                                       type="text"
+                                       name="TenMon"
+                                       value="@Model.TenMon"
+                                       class="form-control" />
+                            </div>
+
+                            <!-- MÔN TIÊN QUYẾT -->
+                            <div class="form-group">
+                                <label>MÔN HỌC TIÊN QUYẾT</label>
+                                <select name="MonHocTQ" id="ddlMonHocTQ" class="form-control">
+                                    <option value="">-- Không có --</option>
+                                </select>
+
+                                <div id="prqBox" class="alert"
+                                     style="display:none; border-radius:0px; margin-top:10px"></div>
+
+                                <div id="prqChain"
+                                     style="display:none; margin-top:-5px; padding:10px; border:1px solid #dee2e6;">
+                                    <div style="font-weight:600;margin-bottom:6px">
+                                        MÃ HỌC PHẦN TIÊN QUYẾT
+                                    </div>
+                                    <div id="prqChainText"></div>
+                                </div>
+                            </div>
+
+                            <!-- NHÓM HỌC PHẦN -->
+                            <div class="form-group">
+                                <label>NHÓM HỌC PHẦN</label>
+                                <select name="NhomHocPhanId" id="ddlNhomHocPhan" class="form-control">
+                                    <option value="">-- Chọn nhóm học phần --</option>
+                                </select>
+                            </div>
+
+                            <!-- TÍN CHỈ -->
+                            <div class="form-group">
+                                <label>SỐ TÍN CHỈ LÝ THUYẾT</label>
+                                <input type="number"
+                                       name="SoTinChiLT"
+                                       value="@Model.SoTinChiLT"
+                                       class="form-control" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>SỐ TÍN CHỈ THỰC HÀNH</label>
+                                <input type="number"
+                                       name="SoTinChiTH"
+                                       value="@Model.SoTinChiTH"
+                                       class="form-control" />
+                            </div>
+
+                            <!-- SLIDE -->
+                            <div class="form-group">
+                                <label>SLIDE UEF</label>
+                                <select name="Slide" class="form-control">
+                                    <option value="1" selected="@(Model.Slide==1)">ĐÃ CÓ</option>
+                                    <option value="0" selected="@(Model.Slide==0)">CHƯA CÓ</option>
+                                </select>
+                            </div>
+
+                            <!-- GIÁO TRÌNH -->
+                            <div class="form-group">
+                                <label>GIÁO TRÌNH UEF</label>
+                                <select name="GiaoTrinhUEF" class="form-control">
+                                    <option value="1" selected="@(Model.GiaoTrinhUEF==1)">ĐÃ CÓ</option>
+                                    <option value="0" selected="@(Model.GiaoTrinhUEF==0)">CHƯA CÓ</option>
+                                </select>
+                            </div>
+
+                            <!-- MÔ TẢ -->
+                            <div class="form-group">
+                                <label>MÔ TẢ</label>
+                                <textarea name="MoTa"
+                                          rows="3"
+                                          class="form-control">@Model.MoTa</textarea>
+                            </div>
+
+                            <!-- TRẠNG THÁI -->
+                            <div class="form-group">
+                                <label>TRẠNG THÁI</label>
+                                <select name="TrangThai" class="form-control">
+                                    <option value="1" selected="@(Model.TrangThai==1)">Hoạt động</option>
+                                    <option value="0" selected="@(Model.TrangThai==0)">Tạm ngưng</option>
+                                </select>
+                            </div>
+
+                            <div class="uk-modal-footer uk-text-right"
+                                 style="max-width:100%; margin:0 auto !important; background:none; border:none">
+
+                                <button type="button"
+                                        class="btn btn-success"
+                                        id="btnConfirmEdit">
+                                    CẬP NHẬT
+                                </button>
+
+                                <a href="/MonHoc" class="btn btn-primary">
+                                    QUAY LẠI
+                                </a>
+                            </div>
+
+                        </form>
+                    </div> 
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const selectedMonTQ = "@Model.MonHocTQ";
+    const selectedNhom = "@Model.NhomHocPhanId";
+
+    function loadMonTQ() {
+
+        let id = $("#MaKhoa").val();
+        let currentMaMon = $("#MaMon").val();
+
+        $("#ddlMonHocTQ").html('<option value="">-- Không có --</option>');
+
+        if (!id) return;
+
+        $.get("/MonHoc/GetMonByKhoa",
+            { maKhoa: id, currentMaMon: currentMaMon },
+            function (data) {
+
+                $.each(data, function (i, item) {
+
+                    let selected = item.maMon === selectedMonTQ ? "selected" : "";
+                    let disabled = item.disable ? "disabled" : "";
+
+                    $("#ddlMonHocTQ").append(
+                        `<option ${selected} ${disabled} value="${item.maMon}">
+                            ${item.maMon} - ${item.tenMon}
+                        </option>`
+                    );
+                });
+            });
+    }
+
+    function loadNhomHocPhan() {
+
+        let id = $("#MaKhoa").val();
+
+        $("#ddlNhomHocPhan").html('<option value="">-- Chọn nhóm học phần --</option>');
+
+        if (!id) return;
+
+        $.get("/MonHoc/GetNhomHocPhanByKhoa",
+            { maKhoa: id },
+            function (data) {
+
+                $.each(data, function (i, item) {
+
+                    let selected = item.id == selectedNhom ? "selected" : "";
+
+                    $("#ddlNhomHocPhan").append(
+                        `<option ${selected} value="${item.id}">
+                            ${item.tenNhom}
+                        </option>`
+                    );
+                });
+            });
+    }
+
+    $("#MaKhoa").change(function () {
+        loadMonTQ();
+        loadNhomHocPhan();
+    });
+
+    $(document).ready(function () {
+        loadMonTQ();
+        loadNhomHocPhan();
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    let allowSubmit = false;
+
+    $("#MHF").on("submit", function (e) {
+        if (!allowSubmit) {
+            e.preventDefault();
+            return false;
+        }
+    });
+
+    $("#btnConfirmEdit").on("click", function (e) {
+        e.preventDefault();
+
+        Swal.fire({
+            title: "Xác nhận cập nhật",
+            text: "Bạn có chắc chắn muốn lưu thay đổi thông tin khóa học này?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Xác nhận",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "#009688",
+            cancelButtonColor: "#d33",
+            heightAuto: false,
+            scrollbarPadding: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                allowSubmit = true;
+                $("#btnConfirmEdit").prop("disabled", true).text("ĐANG LƯU...");
+                $("#MHF").submit();
+            }
+        });
+    });
+</script>

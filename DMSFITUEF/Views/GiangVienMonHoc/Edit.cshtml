@@ -1,0 +1,215 @@
+﻿@model DMSFITUEF.Models.GiangVienClient.GiangVienMonHoc
+
+@{
+    ViewBag.Title = "CẬP NHẬT GIẢNG VIÊN - MÔN HỌC";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    string selectedMaGV = ViewBag.SelectedMaGV ?? Model.MaGV ?? "";
+    string selectedMaNganh = ViewBag.SelectedMaNganh ?? Model.MaNganh ?? "";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    .select2-container--default .select2-selection--single .select2-selection__placeholder {
+        color: black !important;
+    }
+
+    .select2-container--default .select2-selection--single {
+        border: 1px solid #aaa;
+        border-radius: 0px !important;
+    }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 38px !important;
+        }
+
+    .select2-container .select2-selection--single {
+        height: 38px !important;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+    <h2 class="heading_b" style="text-align:center">CẬP NHẬT GIẢNG VIÊN - MÔN HỌC</h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto !important">
+
+                    <form action="/GiangVienMonHoc/Edit/@Model.Id" method="post" id="MHF">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.Id)
+
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger">
+                                @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                            </div>
+                        }
+
+                        <div class="form-group">
+                            <label>GIẢNG VIÊN</label>
+                            @Html.DropDownListFor(
+                                     m => m.MaGV,
+                                     ViewBag.GiangVienList as SelectList,
+                                     "-- Chọn giảng viên --",
+                                     new { @class = "form-control select2", @id = "MaGV" }
+                                     )
+                            @Html.ValidationMessageFor(m => m.MaGV, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>NGÀNH</label>
+                            @Html.DropDownListFor(
+                                     m => m.MaNganh,
+                                     ViewBag.NganhList as SelectList,
+                                     "-- Chọn ngành --",
+                                     new { @class = "form-control select2", @id = "MaNganh" }
+                                     )
+                            @Html.ValidationMessageFor(m => m.MaNganh, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>MÔN HỌC</label>
+                            @Html.DropDownListFor(
+                                     m => m.MaMon,
+                                     ViewBag.MonHocList as SelectList,
+                                     "-- Chọn môn học --",
+                                     new { @class = "form-control select2", @id = "MaMon" }
+                                     )
+                            @Html.ValidationMessageFor(m => m.MaMon, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>TRẠNG THÁI</label>
+                            <select name="TrangThai" class="form-control">
+                                @if (Model.TrangThai == 1)
+                                {
+                                    <option value="1" selected>Hoạt động</option>
+                                    <option value="0">Tạm ngưng</option>
+                                }
+                                else
+                                {
+                                    <option value="1">Hoạt động</option>
+                                    <option value="0" selected>Tạm ngưng</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="text-right">
+                            <button type="button" id="btnConfirmCreate" class="btn btn-success">CẬP NHẬT</button>
+                            <a href="/GiangVienMonHoc" class="btn btn-primary">QUAY LẠI</a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        
+
+        function loadNganhByGiangVien(selectedValue = null) {
+            let maGV = $("#MaGV").val();
+            let ddl = $("#MaNganh");
+
+            ddl.empty();
+            ddl.append('<option value="">-- Chọn ngành --</option>');
+            $("#MaMon").empty().append('<option value="">-- Chọn môn học --</option>');
+
+            if (!maGV) return;
+
+            $.get('/GiangVienMonHoc/GetNganhByGiangVien', { maGV: maGV }, function (res) {
+                $.each(res, function (index, item) {
+                    let selected = selectedValue && selectedValue === item.value ? 'selected' : '';
+                    ddl.append('<option value="' + item.value + '" ' + selected + '>' + item.text + '</option>');
+                });
+
+                ddl.trigger('change.select2');
+            });
+        }
+
+        function loadMonHocByNganh(selectedValue = null) {
+            let maNganh = $("#MaNganh").val();
+            let ddl = $("#MaMon");
+
+            ddl.empty();
+            ddl.append('<option value="">-- Chọn môn học --</option>');
+
+            if (!maNganh) return;
+
+            $.get('/GiangVienMonHoc/GetMonHocByNganh', { maNganh: maNganh }, function (res) {
+                $.each(res, function (index, item) {
+                    let selected = selectedValue && selectedValue === item.value ? 'selected' : '';
+                    ddl.append('<option value="' + item.value + '" ' + selected + '>' + item.text + '</option>');
+                });
+
+                ddl.trigger('change.select2');
+            });
+        }
+
+        $(document).ready(function () {
+
+            $("#btnConfirmCreate").on("click", function () {
+                Swal.fire({
+                    title: "Xác nhận cập nhật",
+                    text: "Bạn có chắc chắn muốn thực hiện không?",
+                    icon: "question",
+                    showCancelButton: true,
+                    confirmButtonText: "Xác nhận",
+                    cancelButtonText: "Hủy",
+                    confirmButtonColor: "#009688",
+                    cancelButtonColor: "#d33",
+                    heightAuto: false,
+                    scrollbarPadding: false
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $("#btnConfirmCreate")
+                            .prop("disabled", true)
+                            .text("ĐANG LƯU...");
+                        $("#MHF").submit();
+                    }
+                });
+            });
+
+            $('#MaGV, #MaNganh, #MaMon').select2({
+                width: '100%',
+                allowClear: true
+            });
+
+            const selectedMaGV = "@selectedMaGV";
+            const selectedMaNganh = "@selectedMaNganh";
+            const selectedMaMon = "@Model.MaMon";
+
+            if (selectedMaGV !== "") {
+                $("#MaGV").val(selectedMaGV).trigger('change.select2');
+
+                loadNganhByGiangVien(selectedMaNganh);
+
+                if (selectedMaNganh !== "") {
+                    setTimeout(function () {
+                        $("#MaNganh").val(selectedMaNganh).trigger('change.select2');
+                        loadMonHocByNganh(selectedMaMon);
+                    }, 300);
+                }
+            }
+
+            $("#MaGV").on("change", function () {
+                loadNganhByGiangVien();
+            });
+
+            $("#MaNganh").on("change", function () {
+                loadMonHocByNganh();
+            });
+        });
+    </script>
+}

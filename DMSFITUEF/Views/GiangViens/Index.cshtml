@@ -1,0 +1,192 @@
+﻿@model IEnumerable<DMSFITUEF.Models.moigiang.LopHocPhan>
+
+@{
+    ViewBag.Title = "LỊCH DẠY HIỆN TẠI";
+    Layout = "~/Views/Shared/_LayoutGiangVien.cshtml";
+
+    var maHocKy = ViewBag.MaHocKy;
+    int stt = 1;
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    td, th {
+        border: 1px solid #dee2e6;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+    #hdtb {
+        background-color: #009688;
+        border: 2px solid #009688;
+    }
+
+        #hdtb > th {
+            color: white;
+        }
+
+    input, select, button, .btn, .form-control {
+        border-radius: 0 !important;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        LỊCH DẠY HIỆN TẠI
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1"> 
+            <div class="md-card">
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["Error"]
+                    </div>
+                }
+                <div class="md-card-toolbar">
+                    <h3 class="md-card-toolbar-heading-text">
+                        DANH SÁCH MÔN HỌC / LỚP HỌC PHẦN ĐƯỢC PHÂN CÔNG
+                    </h3>
+                </div>
+
+                <div class="md-card-content">
+
+                    <div class="panel-heading clearfix" style="margin-top:-10px;margin-bottom:5px">
+                        <div class="input-group pull-right">
+                            <form method="get" asp-action="Index" class="form-inline" style="width:100%">
+                                <div class="form-group mr-2">
+                                    <label class="mr-2 mb-0"><strong>HỌC KỲ</strong></label>
+                                    <select name="maHocKy" class="form-control">
+                                        <option value="">-- Tất cả học kỳ --</option>
+
+                                        @if (ViewBag.HocKys != null)
+                                        {
+                                            foreach (var hk in ViewBag.HocKys)
+                                            {
+                                                if (maHocKy == hk.Id)
+                                                {
+                                                    <option value="@hk.Id" selected>@hk.TenHocKy - @hk.NamHoc</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@hk.Id">@hk.TenHocKy - @hk.NamHoc</option>
+                                                }
+                                            }
+                                        }
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-success mr-1">
+                                    LỌC
+                                </button>
+
+                                <a asp-action="Index" class="btn btn-warning">
+                                    LÀM MỚI
+                                </a>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="uk-overflow-container">
+                        <table class="uk-table uk-table-border table-bordered table-hover" style="width:100%">
+                            <thead>
+                                <tr id="hdtb">
+                                    <th style="width:60px; text-align:center">#</th>
+                                    <th>HỌC KỲ</th>
+                                    <th>ĐỢT</th>
+                                    <th>MÃ MÔN</th>
+                                    <th>TÊN MÔN</th>
+                                    <th>NHÓM/TỔ</th>
+                                    <th>TÊN LỚP</th>
+                                    <th>HÌNH THỨC</th>
+                                    <th style="text-align:center">SĨ SỐ ĐK</th>
+                                    <th style="text-align:center">TỔNG SV</th>
+                                    <th style="text-align:center">TỔNG SỐ TIẾT</th>
+                                    <th style="width:100px; text-align:center">THAO TÁC</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td style="text-align:center">@stt</td>
+                                            <td>@(item.HocKy?.TenHocKy) - @item.HocKy.NamHoc</td>
+                                            <td>@item.MaDotPhuLuc</td>
+                                            <td>@item.MaMH</td>
+                                            <td>@(item.MonHoc?.TenMon ?? item.TenMH)</td>
+                                            <td>@item.NhomTo</td>
+                                            <td>@item.TenLop</td>
+                                            <td>@string.Join(";", item.LichHocPhans.Select(x => x.TenPH).Distinct().ToList().ToArray())</td>
+                                            <td style="text-align:center">@item.SiSoDangKy</td>
+                                            <td style="text-align:center">@item.TongSoSinhVien</td>
+                                            <td style="text-align:center">@item.LichHocPhans.Sum(x=>x.TongTietTKB)</td>
+                                            <td style="text-align:center">
+                                                <button type="button"
+                                                        class="btn btn-info btn-sm btn-xem-chi-tiet"
+                                                        data-id="@item.Id">
+                                                    Xem
+                                                </button>
+                                            </td>
+                                        </tr>
+
+                                        stt++;
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="12" style="text-align:center" class="text-muted">
+                                            CHƯA CÓ MÔN HỌC / LỚP HỌC PHẦN NÀO ĐƯỢC PHÂN CÔNG.
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalChiTietLop" tabindex="-1" role="dialog" aria-hidden="true" style="margin-top:25px">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content" id="modalChiTietLopContent">
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+@section Scripts {
+    <script>
+        $(document).on('click', '.btn-xem-chi-tiet', function () {
+            var id = $(this).data('id');
+
+            $.ajax({
+                url: '@Url.Action("Details", "GiangViens")',
+                type: 'GET',
+                data: { id: id },
+                success: function (html) {
+                    $('#modalChiTietLopContent').html(html);
+                    $('#modalChiTietLop').modal('show');
+                },
+                error: function () {
+                    alert('Không thể tải thông tin chi tiết lớp học phần.');
+                }
+            });
+        });
+    </script>
+}

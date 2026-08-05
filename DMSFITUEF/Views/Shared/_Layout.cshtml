@@ -1,0 +1,566 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="msapplication-tap-highlight" content="no" />
+    <link rel="icon" type="image/png" href="/Content/img/favicon-16x16.png" sizes="16x16">
+    <link rel="icon" type="image/png" href="/Content/img/favicon-32x32.png" sizes="32x32">
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="/Content/bower_components/kendo-ui/styles/kendo.common-material.min.css" />
+    <link rel="stylesheet" href="/Content/bower_components/kendo-ui/styles/kendo.material.min.css" />
+    <link rel="stylesheet" href="/Content/bower_components/weather-icons/css/weather-icons.min.css" media="all">
+    <link rel="stylesheet" href="/Content/bower_components/metrics-graphics/dist/metricsgraphics.css">
+    <link rel="stylesheet" href="/Content/bower_components/chartist/dist/chartist.min.css">
+    <link rel="stylesheet" href="/Content/bower_components/uikit/css/uikit.almost-flat.min.css" media="all">
+    <link rel="stylesheet" href="/Content/icons/flags/flags.min.css" media="all">
+    <link rel="stylesheet" href="/Content/css/main.min.css" media="all">
+    <link href="/Content/css/UEFNotify.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link href="~/cssmobile.css" rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="~/Content/css/StyleLoaderUEF.css" rel="stylesheet" />
+    <link href="~/Content/datatable/css/jquery.dataTables.min.css" rel="stylesheet" />
+
+    <style>
+        html, body {
+            height: 100%;
+        }
+
+            body.sidebar_main_swipe {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+        .app-main-content {
+            flex: 1 0 auto;
+            margin-left: 0 !important;
+            padding-left: 0 !important;
+            transition: none !important;
+        }
+
+        body.sidebar_main_open .app-main-content,
+        body.sidebar_main_active .app-main-content,
+        body.sidebar_main_expanded .app-main-content {
+            margin-left: 0 !important;
+            padding-left: 0 !important;
+            transform: none !important;
+        }
+
+        textarea {
+            background: white;
+            resize: none !important;
+        }
+
+        input, select, button, .md-btn, .btn, textarea {
+            border-radius: 0 !important;
+        }
+
+        li {
+            border: 1px solid #bbb1b11f;
+        }
+
+        .md-card .md-card-toolbar-heading-text {
+            font-size: 20px !important;
+        }
+
+        .uk-modal-dialog {
+            border: 1px solid #ca0c0c;
+        }
+
+        .uk-modal-content.uk-text-danger {
+            font-weight: bold;
+        }
+
+        .modalForm {
+            margin-top: -15px;
+            border: 1px solid #00acc1;
+            padding: 13px;
+        }
+
+        .uk-modal-content.uk-text-danger.addNew,
+        .uk-modal-content.uk-text-danger.Update {
+            text-align: center;
+        }
+
+        input[type=file] {
+            line-height: 1.2;
+        }
+
+        .table td, .table th {
+            padding: 0.4rem !important;
+            vertical-align: middle !important;
+        }
+
+        .form-control:disabled,
+        .form-control[readonly] {
+            background-color: #f7f7f7 !important;
+        }
+
+        .disabled {
+            pointer-events: none;
+            cursor: default;
+            color: gray;
+            text-decoration: none;
+        }
+
+        .app-footer {
+            margin-top: auto;
+            padding: 12px 20px;
+            background: #ffffff;
+            border-top: 1px solid #e0e0e0;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .app-footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .system-title {
+            margin-top: 8px;
+            margin-left: 36px;
+            font-weight: bold;
+            color: white;
+            font-size: 20px;
+        }
+
+        @@media (max-width: 960px) {
+            .app-footer {
+                margin-left: 0;
+                text-align: center;
+            }
+
+            .app-footer-content {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .system-title {
+                font-size: 15px;
+                margin-left: 32px;
+            }
+        }
+    </style>
+    <style>
+        .form-control:disabled, .form-control[readonly] {
+            background-color: #f7f7f7 !important;
+        }
+    </style>
+    <style>
+        .disabled {
+            pointer-events: none; /* Prevents clicking */
+            cursor: default; /* Removes the hand/pointer icon */
+            color: gray; /* Visual indicator */
+            text-decoration: none;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+            body.sidebar_main_swipe {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+        .app-main-content {
+            flex: 1 0 auto;
+        }
+
+        .app-footer {
+            margin-top: auto;
+            padding: 12px 20px;
+            background: #ffffff;
+            border-top: 1px solid #e0e0e0;
+            color: #555;
+            font-size: 13px;
+        }
+
+        #page_content,
+        #page_content_inner,
+        .app-main-content,
+        body.sidebar_main_open #page_content,
+        body.sidebar_main_open #page_content_inner,
+        body.sidebar_main_open .app-main-content,
+        body.sidebar_main_swipe #page_content,
+        body.sidebar_main_swipe #page_content_inner,
+        body.sidebar_main_swipe .app-main-content {
+            margin-left: 0 !important;
+            padding-left: 0 !important;
+            transform: none !important;
+            transition: none !important;
+        }
+    </style>
+</head>
+<body class="sidebar_main_swipe">
+    @{
+        var currentPath = Context.Request.Path.Value?.ToLower() ?? "";
+
+        Func<string, string> activeClass = (url) =>
+        currentPath.StartsWith(url.ToLower()) ? "active_menu" : "";
+    }
+    <header id="header_main">
+        <div class="header_main_content">
+            <nav class="uk-navbar">
+                <a href="#" id="sidebar_main_toggle" class="sSwitch sSwitch_left">
+                    <span class="sSwitchIcon"></span>
+                </a>
+                <a href="#" id="sidebar_secondary_toggle" class="sSwitch sSwitch_right sidebar_secondary_check">
+                    <span class="sSwitchIcon"></span>
+                </a>
+                <div style="margin-top:8px; margin-left:36px; font-weight:bold; color:white; font-size:20px" id="menuTopBarF">
+                    HỆ THỐNG QUẢN LÝ THÔNG TIN KHOA CNTT
+                </div>
+                <div class="uk-navbar-flip" style="margin-top:-40px" id="menuTopBarS">
+                    <ul class="uk-navbar-nav user_actions">
+                        <li data-uk-dropdown="{mode:'click',pos:'bottom-right'}">
+                            <a href="#" class="user_action_image">
+                                <img class="md-user-image" src="@User.FindFirst("Img")?.Value" alt="" />
+                            </a>
+                            <div class="uk-dropdown uk-dropdown-small" style="min-width:255px">
+                                <ul class="uk-nav js-uk-prevent">
+                                    <li>
+                                        <a href="#">
+                                            Xin chào! @User.FindFirst("FullName")?.Value
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/Identity/Account/Logout">Thoát</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <aside id="sidebar_main">
+        <div class="sidebar_main_header" style="background:none; padding:2px; height:190px; text-align:center">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs2YSQkKUnRHnLz234Ebpfr6Abx9LyuLEZSGuk6g8J3-LkFlSNA_0I31kI&s=10"
+                 alt="UEF Logo" />
+        </div>
+
+        <div class="menu_section" style="margin-top:-20px">
+            <ul>
+                <li class="@activeClass("/quan-ly")" title="Trang chủ">
+                    <a href="/quan-ly" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/home.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title" style="color:#212121">TRANG CHỦ</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/GiangVien")" title="Quản lý giảng viên">
+                    <a href="/GiangVien" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/icon-techer.jpg" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">GIẢNG VIÊN</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/nganh")" title="Quản lý ngành">
+                    <a href="/nganh" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/nganh.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">NGÀNH</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/quan-ly/mon-hoc")" title="Quản lý môn học">
+                    <a href="/quan-ly/mon-hoc" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/subject.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">MÔN HỌC</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/hocky")" title="Quản lý học kỳ">
+                    <a href="/hocky" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/hocky.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">HỌC KỲ</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/LopHocPhan")" title="Lớp học phần">
+                    <a href="/LopHocPhan" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/Education.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">LỚP HỌC PHẦN</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/CaHoc")" title="Ca học">
+                    <a href="/CaHoc" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/event.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">CA HỌC</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/CapThu")" title="Cặp thứ">
+                    <a href="/CapThu" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/event.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">CẶP THỨ</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/DangKyMonDay")" title="Đăng ký môn dạy">
+                    <a href="/DangKyMonDay" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/subject.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">ĐĂNG KÝ MÔN DẠY</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/DotMoiGiangs")" title="Đợt mời giảng">
+                    <a href="/DotMoiGiangs" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/event.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">ĐỢT MỜI GIẢNG</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/ImportTKBMoiGiang")" title="Import TKB mời giảng">
+                    <a href="/ImportTKBMoiGiang" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/exdl.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">IMPORT TKB</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/importTKBMoiGiang/ketquaimport")" title="Phân công giảng viên">
+                    <a href="/importTKBMoiGiang/ketquaimport" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/danhsach.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">PHÂN CÔNG GV</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/TaiLieuMonHoc")" title="Tài liệu học tập">
+                    <a href="/TaiLieuMonHoc" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/book.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">TÀI LIỆU HỌC TẬP</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/LoaiTaiLieu")" title="Loại tài liệu">
+                    <a href="/LoaiTaiLieu" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/book.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">LOẠI TÀI LIỆU</span>
+                    </a>
+                </li>
+
+                <li class="@activeClass("/nguoi-dung")" title="Người dùng">
+                    <a href="/nguoi-dung" onclick="loadingform()">
+                        <span class="menu_icon">
+                            <img src="/Content/img/user.png" style="width:25px !important" />
+                        </span>
+                        <span class="menu_title">NGƯỜI DÙNG</span>
+                    </a>
+                </li>
+                <li></li>
+                <li></li>
+            </ul>
+        </div>
+    </aside>
+    <div class="app-main-content">
+        @RenderBody()
+    </div>
+
+    <footer class="app-footer">
+        <div class="app-footer-content">
+            <div>
+                <strong>KHOA CÔNG NGHỆ THÔNG TIN - UEF</strong>
+                <br />
+                Hệ thống quản lý thông tin khoa CNTT
+            </div>
+            <div>
+                © @DateTime.Now.Year - University of Economics and Finance
+            </div>
+        </div>
+    </footer>
+    <div class="uk-modal uk-modal-dialog-replace uk-open" id="changepassword" aria-hidden="false" style="display:none; overflow-y: auto; margin-top:-150px">
+        <div class="uk-modal-dialog" style="min-height: 0px; top: 100px; width:500px">
+            <div>
+                <div class="uk-modal-content uk-text-danger addNew">THAY ĐỔI MẬT KHẨU</div>
+                <hr />
+                <form action="/nguoi-dung/doi-mat-khau" method="post" onsubmit="return checkForm(this);">
+                    <div class="modalForm">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label class="control-label" for="MatKhauCu">Mật khẩu cũ</label>
+                                    <input type="text" class="form-control " name="passold" id="MatKhauCu" placeholder="Nhập mật khẩu cũ..." validate-on="blur" required="" required-message="'Số người tham gia'">
+                                </div>
+                                <div class="col-sm-12">
+                                    <label class="control-label" for="MatKhauMoi">Mật khẩu mới</label>
+                                    <input type="text" class="form-control " name="passnew" id="MatKhauMoi" placeholder="Nhập mật khẩu mới..." validate-on="blur" required="" required-message="'Số người tham gia'">
+                                </div>
+                                <div class="col-sm-12">
+                                    <label class="control-label" for="MatKhauCu">Nhập lại mật khẩu mới </label>
+                                    <input type="text" class="form-control " name="ReMatKhauMoi" id="ReMatKhauMoi" placeholder="Nhập lại mật khẩu mới..." validate-on="blur" required="" required-message="'Số người tham gia'">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="uk-modal-footer uk-text-right">
+                        <button class="btn btn-danger" type="reset" onclick="Changepassword(0)">HỦY</button>
+                        <button type="submit" class="btn btn-success">CẬP NHẬT</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="uk-modal uk-modal-dialog-replace uk-open" id="loading" aria-hidden="false" style="display:block;">
+        @*<div style="margin:19% 45%;">
+        <img src="~/Content/img/loading.gif" style="border-radius:50%;width:100%;">
+        </div>*@
+        <div class="custom-loader" style="margin:19% 45%;"></div>
+    </div>
+
+
+    <script src="/Content/js/ueffile.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#loading").hide();
+        });
+        function Goto() {
+            if (confirm("Bạn có chắc thực hiện?")) {
+                return true;
+            }
+            return false;
+        }
+        function Changepassword(id) {
+            if (id == 1) {
+                $("#changepassword").show();
+            }
+            else {
+                $("#changepassword").hide();
+            }
+        }
+        function loadingform() {
+            $("#loading").show();
+        }
+        function unloadingform() {
+            $("#loading").hide();
+        }
+        function checkForm(form) {
+            if (form.MatKhauMoi.value != "" && form.MatKhauMoi.value == form.ReMatKhauMoi.value) {
+                if (form.MatKhauMoi.value.length < 8) {
+                    alert("Lỗi! Mật khẩu ít nhất 8 kí tự");
+                    form.MatKhauMoi.focus();
+                    return false;
+                }
+                re = /[0-9]/;
+                if (!re.test(form.MatKhauMoi.value)) {
+                    alert("Lỗi! Mật khẩu phải chứ nhất nhất 1 số (0-9)!");
+                    form.MatKhauMoi.focus();
+                    return false;
+                }
+                re = /[a-z]/;
+                if (!re.test(form.MatKhauMoi.value)) {
+                    alert("Lỗi! Mật khẩu phải chứ ít nhất 1 kí tự thường (a-z)!");
+                    form.MatKhauMoi.focus();
+                    return false;
+                }
+                re = /[A-Z]/;
+                if (!re.test(form.MatKhauMoi.value)) {
+                    alert("Lỗi! Mật khẩu phải chứ ít nhất 1 kí tự hoa (A-Z)!");
+                    form.MatKhauMoi.focus();
+                    return false;
+                }
+            }
+            else {
+                alert("Lỗi! Nhập lại mật khẩu không trùng! Vui lòng nhập lại");
+                form.MatKhauMoi.focus();
+                return false;
+            }
+            return true;
+        }
+    </script>
+    <script>
+        WebFontConfig = {
+            google: {
+                families: [
+                    'Source+Code+Pro:400,700:latin',
+                    'Roboto:400,300,500,700,400italic:latin'
+                ]
+            }
+        };
+        (function () {
+            var wf = document.createElement('script');
+            wf.src = ('https:' == document.location.protocol ? 'https' : 'http') +
+                '://ajax.googleapis.com/ajax/libs/webfont/1/webfont.js';
+            wf.type = 'text/javascript';
+            wf.async = 'true';
+            var s = document.getElementsByTagName('script')[0];
+            s.parentNode.insertBefore(wf, s);
+        })();
+    </script>
+    <script src="/Content/js/common.min.js"></script>
+    <script src="/Content/js/uikit_custom.min.js"></script>
+    <script src="/Content/js/altair_admin_common.min.js"></script>
+    <script src="/Content/bower_components/d3/d3.min.js"></script>
+    <script src="/Content/bower_components/metrics-graphics/dist/metricsgraphics.min.js"></script>
+    @*<script src="/Content/bower_components/chartist/dist/chartist.min.js"></script>*@
+    <script src="/Content/bower_components/peity/jquery.peity.min.js"></script>
+    <script src="/Content/bower_components/jquery.easy-pie-chart/dist/jquery.easypiechart.min.js"></script>
+    <script src="/Content/bower_components/countUp.js/countUp.min.js"></script>
+    <script src="/Content/bower_components/handlebars/handlebars.min.js"></script>
+    <script src="/Content/js/custom/handlebars_helpers.min.js"></script>
+    <script src="/Content/bower_components/clndr/src/clndr.js"></script>
+    <script src="/Content/bower_components/fitvids/jquery.fitvids.js"></script>
+    <script src="/Content/js/pages/dashboard.min.js"></script>
+    <script src="/Content/js/kendoui_custom.min.js"></script>
+
+    <script src="~/Content/datatable/js/jquery.dataTables.js"></script>
+    <script src="~/Content/datatable/js/jquery.dataTables.min.js"></script>
+    <!--  kendoui functions -->
+    <script src="/Content/js/pages/kendoui.min.js"></script>
+    <script src="/Content/js/notify.js"></script>
+    <script src="/Content/js/notify-metro.js"></script>
+    <script type="text/javascript">
+        function notify(style, content) {
+            $.notify({
+                title: 'Thông báo',
+                text: content,
+                image: "<img src='/Content/img/nf.png'/>"
+            }, {
+                style: 'metro',
+                className: style,
+                autoHide: false,
+                clickToHide: true
+            });
+        }
+    </script>
+    @RenderSection("DoanJS", required: false)
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html> 

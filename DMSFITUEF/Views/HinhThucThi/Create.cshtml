@@ -1,0 +1,128 @@
+﻿@model DMSFITUEF.Models.exam.HinhThucThi
+
+@{
+    ViewBag.Title = "THÊM MỚI HÌNH THỨC THI";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+    input, select, button, .md-btn, .btn {
+        border-radius: 0px !important;
+    }
+
+    .validation-summary {
+        font-weight: 600;
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div id="page_content">
+    <br />
+
+    <h2 class="heading_b" style="text-align:center">
+        THÊM MỚI HÌNH THỨC THI
+    </h2>
+
+    <div class="uk-grid" style="margin-top:10px !important">
+        <div class="uk-width-1-1">
+            <div class="md-card">
+                <div class="md-card-content" style="max-width:80%; margin:0 auto !important">
+
+                    <div class="modalForm">
+                        <form action="/HinhThucThi/Create" method="post" id="MHF">
+                            @Html.AntiForgeryToken()
+
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div class="alert alert-danger validation-summary" style="border-radius:0px">
+                                    <strong>Không thể lưu dữ liệu:</strong>
+                                    @Html.ValidationSummary(true, "", new { @class = "mb-0" })
+                                </div>
+                            }
+
+                            <div class="modalForm">
+
+                                <div class="form-group">
+                                    <label>MÃ HÌNH THỨC</label>
+                                    <input required
+                                           type="text"
+                                           name="MaHinhThuc"
+                                           value="@Model?.MaHinhThuc"
+                                           class="form-control"
+                                           placeholder="Ví dụ: TL, TN, TH" />
+                                </div>
+
+                                <div class="form-group">
+                                    <label>TÊN HÌNH THỨC</label>
+                                    <input required
+                                           type="text"
+                                           name="TenHinhThuc"
+                                           value="@Model?.TenHinhThuc"
+                                           class="form-control"
+                                           placeholder="Ví dụ: Tự luận, Trắc nghiệm" />
+                                </div>
+
+                                <div class="form-group">
+                                    <label>MÔ TẢ</label>
+<textarea name="MoTa"
+          rows="3"
+          class="form-control">@Model?.MoTa</textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>TRẠNG THÁI</label>
+                                    <select name="TrangThai" class="form-control" required>
+                                        <option value="1" selected>Hoạt động</option>
+                                        <option value="0">Tạm ngưng</option>
+                                    </select>
+                                </div>
+                                <div class="uk-modal-footer uk-text-right" style="max-width:100%; margin:0 auto !important; background:none; border:none">
+                                    <button type="button" class="btn btn-success" id="btnConfirmCreate">
+                                        LƯU MỚI
+                                    </button>
+                                    <a href="/hinhthucthi" class="btn btn-primary">
+                                        QUAY LẠI
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    $("#btnConfirmCreate").on("click", function () {
+
+        Swal.fire({
+            title: "Xác nhận thêm mới",
+            text: "Bạn có chắc chắn muốn tạo hình thức thi?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Xác nhận",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "#009688",
+            cancelButtonColor: "#d33",
+            heightAuto: false,
+            scrollbarPadding: false
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+                $("#btnConfirmCreate")
+                    .prop("disabled", true)
+                    .text("ĐANG LƯU...");
+                $("#MHF").submit();
+            }
+        });
+    });
+</script>
